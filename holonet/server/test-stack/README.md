@@ -43,7 +43,7 @@ Everything lives in one folder you choose. Deleting that folder removes the whol
 
 ## Step 1: Make a folder for it
 
-In the TrueNAS web UI, create a dataset for the test stack, for example `apps/holonet-test` on your pool. Its path will be something like `/mnt/tank/apps/holonet-test`.
+In the TrueNAS web UI (**Datasets → Add Dataset**), create a dataset for the test stack, for example `holonet-test` on your pool. Set **Dataset Preset** to **Generic**, not Apps or SMB: PostgreSQL and Synapse need ordinary Linux file permissions, which the ACL-based presets can block. Its path will be something like `/mnt/tank/holonet-test`.
 
 ## Step 2: Get the script onto TrueNAS
 
@@ -57,7 +57,7 @@ curl -fsSLO https://raw.githubusercontent.com/Scorch-94/Holonet/holonet/holonet/
 ## Step 3: Run it
 
 ```bash
-sudo bash setup.sh /mnt/tank/apps/holonet-test
+sudo bash setup.sh /mnt/tank/holonet-test
 ```
 
 Use your real dataset path. The script:
@@ -97,14 +97,14 @@ What to report back: did both sides hear each other, did joining and leaving upd
 
 ```bash
 # Stop (keeps everything)
-docker compose -f /mnt/tank/apps/holonet-test/compose.yaml down
+docker compose -f /mnt/tank/holonet-test/compose.yaml down
 
 # Start again
-docker compose -f /mnt/tank/apps/holonet-test/compose.yaml up -d
+docker compose -f /mnt/tank/holonet-test/compose.yaml up -d
 
 # Remove completely
-docker compose -f /mnt/tank/apps/holonet-test/compose.yaml down
-sudo rm -rf /mnt/tank/apps/holonet-test
+docker compose -f /mnt/tank/holonet-test/compose.yaml down
+sudo rm -rf /mnt/tank/holonet-test
 ```
 
 Then remove the router port forwards.
