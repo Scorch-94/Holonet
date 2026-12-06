@@ -132,7 +132,7 @@ jobs:
               run: pnpm install --frozen-lockfile --filter element-desktop
 
             # Auto-updates only install a higher version, so every build gets its own:
-            # 1.<build number>.0. The Element version it's based on goes in the release notes.
+            # 2.<build number>.0 (above the 1.12.x Element-based versions installed before). The Element version it's based on goes in the release notes.
             - name: Set Holonet version
               id: version
               working-directory: apps/desktop
@@ -140,7 +140,7 @@ jobs:
                   RUN_NUMBER: ${{ github.run_number }}
               run: |
                   element_version=$(node -p "require('../web/package.json').version")
-                  holonet_version="1.${RUN_NUMBER}.0"
+                  holonet_version="2.${RUN_NUMBER}.0"
                   node -e "const f='package.json',p=require('./'+f);p.version='$holonet_version';require('fs').writeFileSync(f,JSON.stringify(p,null,4)+'\n')"
                   echo "holonet_version=$holonet_version" >> "$GITHUB_OUTPUT"
                   echo "element_version=$element_version" >> "$GITHUB_OUTPUT"
