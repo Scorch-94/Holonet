@@ -244,6 +244,8 @@ services:
             LIVEKIT_KEY: "$LIVEKIT_KEY"
             LIVEKIT_SECRET: "$LIVEKIT_SECRET"
             LIVEKIT_FULL_ACCESS_HOMESERVERS: "$MATRIX_DOMAIN"
+            # Talk to Synapse directly: most home routers drop a machine's connections to its own public IP
+            LIVEKIT_CS_API_URL_OVERRIDES: "$MATRIX_DOMAIN=http://synapse:8008"
         ports:
             - "127.0.0.1:8090:8080"
 
