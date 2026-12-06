@@ -99,6 +99,19 @@ Add the `org.matrix.msc4143.rtc_foci` entry from `well-known-client.json` to the
 
 Newer clients use the Synapse endpoint from step 4. This entry keeps older clients working.
 
+**Also required: lk-jwt-service must be able to verify members.** Before letting someone into a call, lk-jwt-service checks their identity by calling `https://trevors.cloud/_matrix/federation/v1/openid/userinfo`. That needs two things, or every call fails with `OPEN_ID_ERROR` (found while testing on the TrueNAS test stack):
+
+1. Synapse's listener in `homeserver.yaml` must include the `openid` resource (or `federation`, which includes it), e.g. `names: [client, federation]` or `names: [client, openid]`.
+2. `https://trevors.cloud/.well-known/matrix/server` must return `{"m.server": "matrix.trevors.cloud:443"}`, unless federation already works on port 8448. Step 0 showed this file currently returns nothing.
+
+Check with:
+
+```bash
+curl -s "https://matrix.trevors.cloud/_matrix/federation/v1/openid/userinfo?access_token=test"
+```
+
+Expected: a JSON error saying the token is unknown (`M_UNKNOWN_TOKEN`). A 404 means the `openid` resource is missing.
+
 ## Step 6: Test in the 40k Space first
 
 1. In a test room in the 40k Space, start a call from Holonet or Element Desktop.

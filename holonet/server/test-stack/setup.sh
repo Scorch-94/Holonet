@@ -69,7 +69,7 @@ listeners:
       x_forwarded: true
       bind_addresses: ["0.0.0.0"]
       resources:
-          - names: [client]
+          - names: [client, openid]
             compress: false
 
 database:
@@ -92,7 +92,8 @@ registration_shared_secret: "$REG_SECRET"
 macaroon_secret_key: "$MACAROON_SECRET"
 form_secret: "$FORM_SECRET"
 
-# No federation: this server never talks to trevors.cloud or anyone else
+# No federation: this server never talks to trevors.cloud or anyone else. The "openid"
+# listener resource above still lets lk-jwt-service check who is joining a call.
 federation_domain_whitelist: []
 trusted_key_servers: []
 
@@ -156,6 +157,11 @@ $MATRIX_DOMAIN {
         header Content-Type application/json
         header Access-Control-Allow-Origin *
         respond "{\"m.homeserver\":{\"base_url\":\"https://$MATRIX_DOMAIN\"},\"org.matrix.msc4143.rtc_foci\":[{\"type\":\"livekit\",\"livekit_service_url\":\"https://$RTC_DOMAIN/livekit/jwt\"}]}" 200
+    }
+    # Lets lk-jwt-service find this server on port 443 when it checks who is joining a call
+    handle /.well-known/matrix/server {
+        header Content-Type application/json
+        respond "{\"m.server\":\"$MATRIX_DOMAIN:443\"}" 200
     }
     handle /_matrix/* {
         reverse_proxy 127.0.0.1:18008
