@@ -13,6 +13,7 @@ import { getSquirrelExecutable } from "./squirrelhooks.js";
 import { _t } from "./language-helper.js";
 import { initialisePromise } from "./ipc.js";
 import { getConfig } from "./config.js";
+import { getWindowsFeedUrl } from "./holonet-update-feed.js";
 
 const UPDATE_POLL_INTERVAL_MS = 60 * 60 * 1000;
 const INITIAL_UPDATE_DELAY_MS = 30 * 1000;
@@ -89,7 +90,7 @@ export async function start(updateBaseUrl: string): Promise<void> {
             serverType = "json";
         } else if (process.platform === "win32") {
             // On windows it takes a base path and looks for files under that path.
-            url = `${updateBaseUrl}win32/${process.arch}/`;
+            url = getWindowsFeedUrl(updateBaseUrl, process.arch);
         } else {
             // Squirrel / electron only supports auto-update on these two platforms.
             // I'm not even going to try to guess which feed style they'd use if they
