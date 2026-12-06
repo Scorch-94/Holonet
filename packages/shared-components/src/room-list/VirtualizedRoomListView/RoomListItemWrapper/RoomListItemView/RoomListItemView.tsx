@@ -109,6 +109,8 @@ export interface RoomListItemViewSnapshot {
     canChangeSection: boolean;
     /** Holonet: the people in the room's call, listed under the room like a voice channel */
     callParticipants?: CallParticipant[];
+    /** Holonet: HTTP URL of the GIF or image shown above the people in the room's call */
+    callBannerUrl?: string;
 }
 
 /**

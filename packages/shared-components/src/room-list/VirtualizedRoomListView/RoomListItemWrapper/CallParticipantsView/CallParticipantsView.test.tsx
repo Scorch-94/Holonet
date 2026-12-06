@@ -33,4 +33,24 @@ describe("CallParticipantsView", () => {
         expect(list.textContent).toContain("scorch");
         expect(list.textContent).toContain("Teeps");
     });
+
+    it("shows the call banner above the people", () => {
+        render(
+            <CallParticipantsView
+                participants={[{ id: "@scorch:trevors.cloud", name: "scorch" }]}
+                bannerUrl="https://example.org/banner.gif"
+            />,
+        );
+
+        const banner = screen.getByTestId("call-banner");
+        expect(banner.getAttribute("src")).toBe("https://example.org/banner.gif");
+        expect(screen.getByTestId("call-participants").firstElementChild?.contains(banner)).toBe(true);
+    });
+
+    it("doesn't show a banner on its own when nobody is in the call", () => {
+        const { container } = render(
+            <CallParticipantsView participants={[]} bannerUrl="https://example.org/banner.gif" />,
+        );
+        expect(container.innerHTML).toBe("");
+    });
 });

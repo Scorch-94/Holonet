@@ -3094,6 +3094,13 @@
         "help": "Displays list of commands with usages and descriptions",
         "help_dialog_title": "Command Help",
         "holdcall": "Places the call in the current room on hold",
+        "holonet_callbanner": {
+            "description": "Sets the GIF or image shown above the people in this room's call. Use \"clear\" to remove it.",
+            "download_failed": "Couldn't download that image. Try a direct link to the GIF or image file.",
+            "not_image": "That link isn't an image.",
+            "too_large": "That image is too large. Use one under 8 MB.",
+            "usage": "Give a link to a GIF or image (https:// or mxc://), or \"clear\" to remove the banner."
+        },
         "html": "Sends a message as html, without interpreting it as markdown",
         "ignore": "Ignores a user, hiding their messages from you",
         "ignore_dialog_description": "You are now ignoring %(userId)s",

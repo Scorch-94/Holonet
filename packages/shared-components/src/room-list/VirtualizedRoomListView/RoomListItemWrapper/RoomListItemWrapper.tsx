@@ -77,9 +77,9 @@ export const RoomListItemWrapper = memo(function RoomListItemWrapper({
 
 /** Holonet: lists the people in the room's call under the room, like a voice channel. */
 function RoomCallParticipants({ vm }: Pick<RoomListItemViewProps, "vm">): JSX.Element | null {
-    const { callParticipants } = useViewModel(vm);
+    const { callParticipants, callBannerUrl } = useViewModel(vm);
     if (!callParticipants?.length) return null;
-    return <CallParticipantsView participants={callParticipants} />;
+    return <CallParticipantsView participants={callParticipants} bannerUrl={callBannerUrl} />;
 }
 
 /**
