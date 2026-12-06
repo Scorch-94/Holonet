@@ -26,9 +26,15 @@ services:
             LIVEKIT_SECRET: "${LIVEKIT_SECRET}"
             # Only accounts on trevors.cloud may start calls on this server
             LIVEKIT_FULL_ACCESS_HOMESERVERS: "${MATRIX_SERVER_NAME}"
+            # Registered with Synapse as an application service, so it can send a member's
+            # delayed "leave" when their connection drops (recent Synapse requires this)
+            LIVEKIT_AS_REGISTRATION_FILE: "/appservice/lk-jwt.yaml"
+            LIVEKIT_HS_SERVER_NAME: "${MATRIX_SERVER_NAME}"
         ports:
             # Reachable only from this machine (Caddy and LiveKit's webhook)
             - "127.0.0.1:8080:8080"
+        volumes:
+            - ./lk-jwt-appservice.yaml:/appservice/lk-jwt.yaml:ro
 
     caddy:
         image: caddy:2

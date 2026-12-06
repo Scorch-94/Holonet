@@ -1,0 +1,23 @@
+# lk-jwt-service application service registration for trevors.cloud.
+#
+# Copy to lk-jwt-appservice.yaml and replace both tokens with new random values
+# (openssl rand -hex 32). The SAME file goes in two places:
+#   1. Next to docker-compose.yml on the voice server (mounted into lk-jwt-service)
+#   2. On the Mac Studio, where Synapse can read it, listed in app_service_config_files
+# It contains secrets: never commit the real file.
+
+id: matrix-rtc-authorisation-service
+as_token: "REPLACE_WITH_RANDOM_TOKEN_1"
+hs_token: "REPLACE_WITH_RANDOM_TOKEN_2"
+sender_localpart: _lk_jwt_service
+namespaces:
+    users:
+        # Only trevors.cloud accounts
+        - exclusive: false
+          regex: "@.*:trevors\\.cloud"
+# No events need to be pushed to the service, so Synapse never connects to it
+url: null
+rate_limited: false
+# Lets the service check room membership without joining rooms (MSC4502)
+io.element.msc4502.scopes:
+    - "urn:matrix:client:io.element.msc4502:rooms:is_joined"

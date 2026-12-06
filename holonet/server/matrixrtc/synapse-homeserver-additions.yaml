@@ -2,6 +2,7 @@
 # then restart Synapse. Back up homeserver.yaml first.
 
 experimental_features:
+    msc4502_enabled: true # lets lk-jwt-service check room membership
     msc3266_enabled: true # room summary API, used by Element Call
     msc4222_enabled: true # state_after in sync, keeps call membership accurate
     msc4140_enabled: true # delayed events: removes people who disconnect from the call
@@ -26,3 +27,13 @@ rc_message:
 rc_delayed_event_mgmt:
     per_second: 1
     burst_count: 20
+
+# lk-jwt-service, registered as an application service so it can send a member's delayed
+# "leave" when their connection drops. Without this, people who lose connection stay in the
+# call as "ghosts". Use the path where Synapse sees the file inside its container.
+app_service_config_files:
+    - /data/lk-jwt-appservice.yaml
+
+# ALSO REQUIRED (edit the existing listener, don't add a new one): the client listener's
+# resources must include "openid" (or "federation"), e.g. names: [client, federation], so
+# lk-jwt-service can verify who is joining a call.
