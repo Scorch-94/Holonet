@@ -56,6 +56,14 @@ jobs:
             - name: Run Holonet unit tests
               run: pnpm vitest run apps/web/src/holonet
 
+            - name: Type check the desktop app
+              working-directory: apps/desktop
+              run: pnpm run lint:types:src
+
+            - name: Run Holonet desktop unit tests
+              working-directory: apps/desktop
+              run: pnpm exec vitest run src/holonet-update-feed.test.ts
+
     web:
         name: Build web app
         runs-on: ubuntu-24.04
@@ -92,6 +100,9 @@ jobs:
         name: Build Windows installer
         needs: web
         runs-on: windows-2025
+        outputs:
+            holonet_version: ${{ steps.version.outputs.holonet_version }}
+            element_version: ${{ steps.version.outputs.element_version }}
         defaults:
             run:
                 shell: bash
@@ -120,6 +131,21 @@ jobs:
               working-directory: apps/desktop
               run: pnpm install --frozen-lockfile --filter element-desktop
 
+            # Auto-updates only install a higher version, so every build gets its own:
+            # 1.<build number>.0. The Element version it's based on goes in the release notes.
+            - name: Set Holonet version
+              id: version
+              working-directory: apps/desktop
+              env:
+                  RUN_NUMBER: ${{ github.run_number }}
+              run: |
+                  element_version=$(node -p "require('../web/package.json').version")
+                  holonet_version="1.${RUN_NUMBER}.0"
+                  node -e "const f='package.json',p=require('./'+f);p.version='$holonet_version';require('fs').writeFileSync(f,JSON.stringify(p,null,4)+'\n')"
+                  echo "holonet_version=$holonet_version" >> "$GITHUB_OUTPUT"
+                  echo "element_version=$element_version" >> "$GITHUB_OUTPUT"
+                  echo "Holonet $holonet_version (Element $element_version)"
+
             - name: Package web app into the desktop app
               working-directory: apps/desktop
               run: |
@@ -135,8 +161,11 @@ jobs:
             - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
               with:
                   name: holonet-windows-x64
+                  # The installer, plus RELEASES and the .nupkg that installed copies update from
                   path: |
                       apps/desktop/dist/squirrel-windows/*.exe
+                      apps/desktop/dist/squirrel-windows/*.nupkg
+                      apps/desktop/dist/squirrel-windows/RELEASES
                   retention-days: 14
 
     release:
@@ -155,21 +184,25 @@ jobs:
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   GH_REPO: ${{ github.repository }}
-                  RUN_NUMBER: ${{ github.run_number }}
                   SHA: ${{ github.sha }}
+                  HOLONET_VERSION: ${{ needs.windows.outputs.holonet_version }}
+                  ELEMENT_VERSION: ${{ needs.windows.outputs.element_version }}
               run: |
                   set -euo pipefail
-                  installer=$(find artifacts/holonet-windows-x64 -name '*.exe' | head -n 1)
-                  # Element version from the installer name, e.g. "Holonet Setup 1.12.36.exe" -> 1.12.36
-                  element_version=$(basename "$installer" .exe | sed 's/^Holonet Setup //')
-                  tag="v${element_version}-holonet.${RUN_NUMBER}"
+                  win=artifacts/holonet-windows-x64
+                  installer=$(find "$win" -name '*.exe' | head -n 1)
+                  nupkg=$(find "$win" -name '*.nupkg' | head -n 1)
 
-                  cp "$installer" "Holonet-Setup-${element_version}-holonet.${RUN_NUMBER}.exe"
-                  tar -czf "holonet-webapp-${element_version}-holonet.${RUN_NUMBER}.tar.gz" -C artifacts/holonet-webapp .
+                  cp "$installer" "Holonet-Setup-${HOLONET_VERSION}.exe"
+                  tar -czf "holonet-webapp-${HOLONET_VERSION}.tar.gz" -C artifacts/holonet-webapp .
 
-                  gh release create "$tag" \
+                  # RELEASES and the .nupkg keep their original names: installed copies of Holonet
+                  # look for them in the latest release to update themselves.
+                  gh release create "v${HOLONET_VERSION}" \
                       --target "$SHA" \
-                      --title "Holonet ${element_version} (build ${RUN_NUMBER})" \
-                      --notes "Windows installer and web build, based on Element ${element_version}. The installer isn't code-signed yet: on the SmartScreen prompt, choose **More info → Run anyway**." \
-                      "Holonet-Setup-${element_version}-holonet.${RUN_NUMBER}.exe" \
-                      "holonet-webapp-${element_version}-holonet.${RUN_NUMBER}.tar.gz"
+                      --title "Holonet ${HOLONET_VERSION}" \
+                      --notes "Based on Element ${ELEMENT_VERSION}. Installed copies of Holonet update to this automatically. For a new install, download **Holonet-Setup-${HOLONET_VERSION}.exe**; it isn't code-signed yet, so on the SmartScreen prompt choose **More info → Run anyway**." \
+                      "Holonet-Setup-${HOLONET_VERSION}.exe" \
+                      "$win/RELEASES" \
+                      "$nupkg" \
+                      "holonet-webapp-${HOLONET_VERSION}.tar.gz"

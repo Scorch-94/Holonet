@@ -113,5 +113,6 @@
         "url_macos": "",
         "url_win64arm": "",
         "url_linux": ""
-    }
+    },
+    "update_base_url": "https://github.com/Scorch-94/Holonet/releases/latest/download/"
 }
