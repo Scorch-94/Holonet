@@ -57,6 +57,7 @@ import createRoom, { type IOpts } from "../../createRoom";
 import { _t, _td } from "../../languageHandler";
 import SettingsStore from "../../settings/SettingsStore";
 import { startHelpSectionSeeder } from "../../holonet/HelpSectionSeeder";
+import { UpdatePrompt } from "../../holonet/UpdatePrompt";
 import { startAnyRegistrationFlow } from "../../Registration";
 import AutoDiscoveryUtils from "../../utils/AutoDiscoveryUtils";
 import { calculateRoomVia, makeRoomPermalink } from "../../utils/permalinks/Permalinks";
@@ -2357,7 +2358,11 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
                 <I18nContext.Provider value={ModuleApi.instance.i18n}>
                     <SDKContext.Provider value={this.stores}>
                         <LinkedTextContext.Provider value={LinkedTextConfiguration}>
-                            <TooltipProvider>{view}</TooltipProvider>
+                            <TooltipProvider>
+                                {view}
+                                {/* Holonet: floating "update ready" box */}
+                                <UpdatePrompt />
+                            </TooltipProvider>
                         </LinkedTextContext.Provider>
                     </SDKContext.Provider>
                 </I18nContext.Provider>

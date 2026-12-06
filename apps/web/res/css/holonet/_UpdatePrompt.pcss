@@ -1,0 +1,39 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+/* Holonet: floating "update ready" box in the bottom-right corner */
+.hn_UpdatePrompt {
+    position: fixed;
+    right: var(--cpd-space-4x);
+    bottom: var(--cpd-space-4x);
+    z-index: 3000; /* above the app and its toasts, below dialogs */
+    width: 320px;
+    max-width: calc(100vw - 2 * var(--cpd-space-4x));
+    padding: var(--cpd-space-4x);
+    box-sizing: border-box;
+    background-color: var(--cpd-color-bg-canvas-default);
+    border: 1px solid var(--cpd-color-border-interactive-secondary);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hn_UpdatePrompt_title {
+    margin: 0 0 var(--cpd-space-1x);
+    font: var(--cpd-font-body-md-semibold);
+    color: var(--cpd-color-text-primary);
+}
+
+.hn_UpdatePrompt_description {
+    margin: 0 0 var(--cpd-space-3x);
+    font: var(--cpd-font-body-sm-regular);
+    color: var(--cpd-color-text-secondary);
+}
+
+.hn_UpdatePrompt_buttons {
+    display: flex;
+    gap: var(--cpd-space-2x);
+}

@@ -1295,6 +1295,13 @@
         "sending": "Sending",
         "sent": "Sent"
     },
+    "holonet_update": {
+        "description": "A new version of %(brand)s is ready. Restart to finish updating.",
+        "description_version": "%(brand)s %(version)s is ready. Restart to finish updating.",
+        "later": "Later",
+        "restart": "Restart now",
+        "title": "Update ready"
+    },
     "identity_server": {
         "change": "Change identity server",
         "change_prompt": "Disconnect from the identity server <current /> and connect to <new /> instead?",
