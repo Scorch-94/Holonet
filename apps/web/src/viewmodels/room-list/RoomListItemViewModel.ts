@@ -147,7 +147,10 @@ export class RoomListItemViewModel
         this.disposables.trackListener(props.room, RoomEvent.Name, this.onRoomChanged);
         this.disposables.trackListener(props.room, RoomEvent.Tags, this.onRoomChanged);
         // Holonet: the room's call banner lives in room state
-        this.disposables.trackListener(props.room, RoomStateEvent.Events, this.onRoomStateEvent);
+        props.client.on(RoomStateEvent.Events, this.onRoomStateEvent);
+        this.disposables.track(() => {
+            props.client.off(RoomStateEvent.Events, this.onRoomStateEvent);
+        });
 
         // Rebuild the available sections when their order changes or when one is created/renamed/removed
         const orderSectionsRef = SettingsStore.watchSetting("RoomList.OrderedCustomSections", null, () =>
@@ -227,8 +230,10 @@ export class RoomListItemViewModel
      * Holonet: updates the item when the room's call banner changes.
      * @param event - The room state event that changed.
      */
-    private onRoomStateEvent = (event: MatrixEvent): void => {
-        if (event.getType() === CALL_BANNER_EVENT_TYPE) this.updateItem();
+    private onRoomStateEvent: ClientEventHandlerMap[RoomStateEvent.Events] = (event: MatrixEvent): void => {
+        if (event.getRoomId() === this.props.room.roomId && event.getType() === CALL_BANNER_EVENT_TYPE) {
+            this.updateItem();
+        }
     };
 
     /**
