@@ -43,6 +43,11 @@ import { CHATS_TAG } from "../../stores/room-list-v3/section";
 import { EchoChamber } from "../../stores/local-echo/EchoChamber";
 import { RoomEchoChamber } from "../../stores/local-echo/RoomEchoChamber";
 import { RoomEchoContext } from "../../stores/local-echo/RoomEchoContext";
+import { getCallParticipants } from "../../holonet/callParticipants";
+
+// Holonet: the call mocks below use plain user IDs as members, so the participant list is
+// tested on its own in holonet/callParticipants.test.ts
+vi.mock("../../holonet/callParticipants", () => ({ getCallParticipants: vi.fn() }));
 
 vi.mock("./utils", () => ({
     hasAccessToOptionsMenu: vi.fn().mockReturnValue(true),
@@ -344,6 +349,31 @@ describe("RoomListItemViewModel", () => {
             await flushPromises();
 
             expect(viewModel.getSnapshot().notification.callType).toBe("voice");
+        });
+
+        it("should list the people in the call (Holonet)", async () => {
+            const participants = [{ id: "@scorch:trevors.cloud", name: "scorch" }];
+            vi.mocked(getCallParticipants).mockReturnValue(participants);
+            const mockCall = {
+                callType: CallType.Voice,
+                participants: new Map([[matrixClient.getUserId()!, {}]]),
+                off: vi.fn(),
+                on: vi.fn(),
+            } as unknown as Call;
+            vi.spyOn(CallStore.instance, "getCall").mockReturnValue(mockCall);
+
+            viewModel = new RoomListItemViewModel({ room, client: matrixClient });
+            await flushPromises();
+            expect(viewModel.getSnapshot().callParticipants).toEqual(participants);
+
+            // People leaving updates the list
+            vi.mocked(getCallParticipants).mockReturnValue(undefined);
+            const participantsChangeCallback = (mockCall.on as Mock).mock.calls.find(
+                ([event]) => event === CallEvent.Participants,
+            )![1];
+            participantsChangeCallback(new Map());
+            expect(viewModel.getSnapshot().callParticipants).toBeUndefined();
+            vi.mocked(getCallParticipants).mockReset();
         });
 
         it("should show video call indicator", async () => {
