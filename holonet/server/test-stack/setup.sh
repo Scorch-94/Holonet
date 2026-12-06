@@ -49,11 +49,13 @@ MACAROON_SECRET=$(secret)
 FORM_SECRET=$(secret)
 LIVEKIT_KEY=holonet
 LIVEKIT_SECRET=$(secret)
+AS_TOKEN=$(secret)
+HS_TOKEN=$(secret)
 ADMIN_PASSWORD=$(secret | cut -c1-20)
 TESTER_PASSWORD=$(secret | cut -c1-20)
 
 echo "Writing config to $BASE_DIR"
-mkdir -p "$BASE_DIR"/{synapse,postgres,caddy/data,caddy/config}
+mkdir -p "$BASE_DIR"/{synapse,postgres,appservice,caddy/data,caddy/config}
 
 # ---------- Synapse ----------
 cat >"$BASE_DIR/synapse/homeserver.yaml" <<EOF
@@ -99,6 +101,7 @@ trusted_key_servers: []
 
 # ---- MatrixRTC (same settings planned for trevors.cloud) ----
 experimental_features:
+    msc4502_enabled: true # membership checks for app services
     msc3266_enabled: true
     msc4222_enabled: true
     msc4140_enabled: true
@@ -118,7 +121,31 @@ rc_message:
 rc_delayed_event_mgmt:
     per_second: 1
     burst_count: 20
+
+# lk-jwt-service, registered so it can send delayed leaves for members
+app_service_config_files:
+    - /appservice/lk-jwt.yaml
 EOF
+
+# ---------- lk-jwt-service app service registration ----------
+# Recent Synapse requires a login to send a delayed "leave" on someone's behalf, so
+# lk-jwt-service is registered as an application service.
+DOMAIN_RE=${MATRIX_DOMAIN//./\\\\.}
+cat >"$BASE_DIR/appservice/lk-jwt.yaml" <<EOF
+id: matrix-rtc-authorisation-service
+as_token: "$AS_TOKEN"
+hs_token: "$HS_TOKEN"
+sender_localpart: _lk_jwt_service
+namespaces:
+    users:
+        - exclusive: false
+          regex: "@.*:$DOMAIN_RE"
+url: null
+rate_limited: false
+io.element.msc4502.scopes:
+    - "urn:matrix:client:io.element.msc4502:rooms:is_joined"
+EOF
+chmod 644 "$BASE_DIR/appservice/lk-jwt.yaml"
 
 # ---------- LiveKit ----------
 cat >"$BASE_DIR/livekit.yaml" <<EOF
@@ -220,6 +247,7 @@ services:
             SYNAPSE_CONFIG_PATH: /data/homeserver.yaml
         volumes:
             - $BASE_DIR/synapse:/data
+            - $BASE_DIR/appservice/lk-jwt.yaml:/appservice/lk-jwt.yaml:ro
         ports:
             - "127.0.0.1:18008:8008"
 
@@ -246,8 +274,12 @@ services:
             LIVEKIT_FULL_ACCESS_HOMESERVERS: "$MATRIX_DOMAIN"
             # Talk to Synapse directly: most home routers drop a machine's connections to its own public IP
             LIVEKIT_CS_API_URL_OVERRIDES: "$MATRIX_DOMAIN=http://synapse:8008"
+            LIVEKIT_AS_REGISTRATION_FILE: "/appservice/lk-jwt.yaml"
+            LIVEKIT_HS_SERVER_NAME: "$MATRIX_DOMAIN"
         ports:
             - "127.0.0.1:8090:8080"
+        volumes:
+            - $BASE_DIR/appservice/lk-jwt.yaml:/appservice/lk-jwt.yaml:ro
 
     caddy:
         image: caddy:2
