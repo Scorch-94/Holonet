@@ -18,6 +18,7 @@ import styles from "./RoomListItemView.module.css";
 import { useViewModel, type ViewModel } from "../../../../core/viewmodel";
 import { type UserStatus } from "../../../../core/userStatus";
 import { _t } from "../../../../core/i18n/i18n";
+import { type CallParticipant } from "../CallParticipantsView";
 
 /**
  * Opaque type representing a Room object from the parent application
@@ -106,6 +107,8 @@ export interface RoomListItemViewSnapshot {
      * that assign a section (Favourited, Low priority and "Move to").
      */
     canChangeSection: boolean;
+    /** Holonet: the people in the room's call, listed under the room like a voice channel */
+    callParticipants?: CallParticipant[];
 }
 
 /**

@@ -46,6 +46,7 @@ import RoomListStoreV3 from "../../stores/room-list-v3/RoomListStoreV3";
 import { getCustomSectionData, isDefaultSectionTag } from "../../stores/room-list-v3/section";
 import { _t } from "../../languageHandler";
 import { fetchUserStatus } from "../../utils/userStatus";
+import { getCallParticipants } from "../../holonet/callParticipants";
 
 /**
  * View section type without `isSelected` field
@@ -204,6 +205,14 @@ export class RoomListItemViewModel
      * @param participants The current call participants
      */
     private onCallParticipantsChanged = (participants: Map<RoomMember, Set<string>>): void => {
+        // Holonet: keep the list of people under the room in step with the call
+        this.snapshot.merge({
+            callParticipants: keepIfSame(
+                this.snapshot.current.callParticipants,
+                getCallParticipants(participants, this.props.client),
+            ),
+        });
+
         const hasCall = Boolean(this.snapshot.current.notification.callType);
         // There is already an active call, we don't need to update the item
         if (hasCall && participants.size > 0) return;
@@ -268,6 +277,7 @@ export class RoomListItemViewModel
             ...newItem,
             notification: keepIfSame(this.snapshot.current.notification, newItem.notification),
             sections: keepIfSame(this.snapshot.current.sections, newItem.sections),
+            callParticipants: keepIfSame(this.snapshot.current.callParticipants, newItem.callParticipants),
             // Preserve message preview - it's managed separately by loadAndSetMessagePreview
             messagePreview: this.snapshot.current.messagePreview,
         });
@@ -390,6 +400,8 @@ export class RoomListItemViewModel
         const hasParticipantsInCall = participantCount > 0;
         const callType =
             call?.callType === CallType.Voice ? "voice" : call?.callType === CallType.Video ? "video" : undefined;
+        // Holonet: the people in the call, listed under the room
+        const callParticipants = getCallParticipants(call?.participants, client);
 
         // Build sections list for the "Move to section" submenu
         const sections: Section[] = RoomListItemViewModel.buildSections(roomTags, availableSections);
@@ -430,6 +442,7 @@ export class RoomListItemViewModel
             sections,
             areSectionsEnabled,
             canChangeSection,
+            callParticipants,
         };
     }
 

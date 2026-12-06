@@ -54,7 +54,20 @@ jobs:
               run: pnpm run lint:types
 
             - name: Run Holonet unit tests
-              run: pnpm vitest run apps/web/src/holonet
+              run: pnpm vitest run apps/web/src/holonet apps/web/src/viewmodels/room-list/RoomListItemViewModel.test.ts
+
+            - name: Type check the shared components
+              working-directory: packages/shared-components
+              run: pnpm run lint:types
+
+            # Shared component tests run in a real browser
+            - name: Install the test browser
+              working-directory: packages/shared-components
+              run: pnpm exec playwright install --with-deps chromium
+
+            - name: Run room list component tests
+              working-directory: packages/shared-components
+              run: pnpm exec vitest run --project unit src/room-list/VirtualizedRoomListView/RoomListItemWrapper
 
             - name: Type check the desktop app
               working-directory: apps/desktop

@@ -6,3 +6,4 @@
  */
 
 export { RoomListItemWrapper } from "./RoomListItemWrapper";
+export * from "./CallParticipantsView";

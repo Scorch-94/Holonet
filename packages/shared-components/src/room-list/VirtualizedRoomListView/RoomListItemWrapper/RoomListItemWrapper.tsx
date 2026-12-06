@@ -15,6 +15,7 @@ import { RoomListItemView, type RoomListItemViewProps } from "./RoomListItemView
 import { getItemAccessibleProps } from "../../../core/VirtualizedList";
 import { useViewModel } from "../../../core/viewmodel";
 import { type RoomDragData } from "../dragAndDrop";
+import { CallParticipantsView } from "./CallParticipantsView";
 
 export interface RoomListItemWrapperProps extends RoomListItemViewProps {
     /** Index of this room in the list */
@@ -39,7 +40,12 @@ export const RoomListItemWrapper = memo(function RoomListItemWrapper({
     ...rest
 }: RoomListItemWrapperProps): JSX.Element {
     if (isInFlatList) {
-        return <RoomListItemView {...rest} {...getItemAccessibleProps("listbox", roomIndex, roomCount)} />;
+        return (
+            <>
+                <RoomListItemView {...rest} {...getItemAccessibleProps("listbox", roomIndex, roomCount)} />
+                <RoomCallParticipants vm={rest.vm} />
+            </>
+        );
     }
 
     const isFirstInSection = roomIndexInSection === 0;
@@ -63,10 +69,18 @@ export const RoomListItemWrapper = memo(function RoomListItemWrapper({
                         }
                     }}
                 />
+                <RoomCallParticipants vm={rest.vm} />
             </div>
         </div>
     );
 });
+
+/** Holonet: lists the people in the room's call under the room, like a voice channel. */
+function RoomCallParticipants({ vm }: Pick<RoomListItemViewProps, "vm">): JSX.Element | null {
+    const { callParticipants } = useViewModel(vm);
+    if (!callParticipants?.length) return null;
+    return <CallParticipantsView participants={callParticipants} />;
+}
 
 /**
  * Wraps RoomListItemView with the drag-and-drop functionality. This is only used for treegrid mode, as flat list items are not draggable.
