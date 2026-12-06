@@ -29,6 +29,7 @@ import postcssNested from "postcss-nested";
 import pkgJson from "./package.json" with { type: "json" };
 import { I18nWebpackPlugin } from "./I18nWebpackPlugin.ts";
 import { getMinimumBrowserVersions } from "./supportedBrowsers.ts";
+import { injectHolonetSoundboard } from "./src/holonet/injectSoundboard.ts";
 import type { sentryWebpackPlugin as sentryWebpackPluginType } from "@sentry/webpack-plugin/webpack5";
 
 // Environment variables
@@ -718,6 +719,18 @@ export default (env: string, argv: Record<string, any>): webpack.Configuration =
                         from: "**",
                         context: path.join(getPackageRoot("@element-hq/element-call-embedded"), "dist"),
                         to: path.join(__dirname, "webapp", "widgets", "element-call"),
+                        // Holonet: load the soundboard before Element Call, so it can mix sounds into the microphone
+                        transform: {
+                            transformer: (content: Buffer, absoluteFrom: string): Buffer =>
+                                path.basename(absoluteFrom) === "index.html"
+                                    ? Buffer.from(injectHolonetSoundboard(content.toString("utf8")))
+                                    : content,
+                        },
+                    },
+                    // Holonet soundboard, loaded by the Element Call page above
+                    {
+                        from: "res/holonet/holonet-soundboard.js",
+                        to: path.join(__dirname, "webapp", "widgets", "element-call", "holonet-soundboard.js"),
                     },
                     // Mobile guide assets
                     {

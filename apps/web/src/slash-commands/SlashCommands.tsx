@@ -64,6 +64,7 @@ import upgraderoom from "./upgraderoom/upgraderoom";
 import { emoticon } from "./emoticon";
 import { statusCommand } from "./status";
 import { callBannerCommand } from "./callbanner";
+import { soundCommand } from "./sound";
 import { SDKContextClass } from "../contexts/SDKContextClass.ts";
 
 export { CommandCategories, Command };
@@ -833,6 +834,7 @@ export const Commands = [
     }),
     statusCommand,
     callBannerCommand,
+    soundCommand,
 
     // Command definitions for autocompletion ONLY:
     // /me is special because its not handled by SlashCommands.js and is instead done inside the Composer classes

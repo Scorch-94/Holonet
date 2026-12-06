@@ -3101,6 +3101,19 @@
             "too_large": "That image is too large. Use one under 8 MB.",
             "usage": "Give a link to a GIF or image (https:// or mxc://), or \"clear\" to remove the banner."
         },
+        "holonet_sound": {
+            "bad_name": "Sound names can only use lowercase letters, numbers, dashes and underscores (up to 32 characters).",
+            "description": "Plays a sound from this room's soundboard into its call. Also: list, add <name> <link>, remove <name>.",
+            "download_failed": "Couldn't download that sound. Try a direct link to the audio file.",
+            "list_empty": "This room has no sounds yet. Add one with /sound add <name> <link>.",
+            "list_title": "Soundboard",
+            "not_audio": "That link isn't an audio file.",
+            "not_in_call": "Join this room's call with your microphone on before playing sounds.",
+            "play_failed": "Couldn't play that sound.",
+            "too_large": "That sound is too large. Use one under 2 MB.",
+            "unknown_sound": "This room has no sound called \"%(name)s\". Use /sound list to see its sounds.",
+            "usage": "Use /sound <name>, /sound list, /sound add <name> <link> (https:// or mxc://), or /sound remove <name>."
+        },
         "html": "Sends a message as html, without interpreting it as markdown",
         "ignore": "Ignores a user, hiding their messages from you",
         "ignore_dialog_description": "You are now ignoring %(userId)s",
