@@ -39,10 +39,10 @@ export function UpdatePrompt(): JSX.Element | null {
                     : _t("holonet_update|description", { brand })}
             </p>
             <div className="hn_UpdatePrompt_buttons">
-                <Button kind="primary" size="sm" onClick={onRestart}>
+                <Button kind="primary" size="md" onClick={onRestart}>
                     {_t("holonet_update|restart")}
                 </Button>
-                <Button kind="secondary" size="sm" onClick={onLater}>
+                <Button kind="secondary" size="md" onClick={onLater}>
                     {_t("holonet_update|later")}
                 </Button>
             </div>
