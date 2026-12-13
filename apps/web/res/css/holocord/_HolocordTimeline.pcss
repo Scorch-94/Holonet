@@ -1,0 +1,29 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+/*
+ * Holocord: flatter, more compact messages. Less space between people's messages, square hover
+ * highlights that run the width of the timeline, and the name sitting closer to the text.
+ */
+.mx_RoomView_body .mx_EventTile {
+    --EventTile_group_line-spacing-block-start: 0px;
+    --EventTile_group_line-spacing-block-end: 2px;
+
+    /* The first message of a run from one person, the one that shows their name */
+    &:has(> * > .mx_DisambiguatedProfile) {
+        padding-top: var(--cpd-space-3x);
+    }
+
+    > .mx_EventTile_line {
+        border-radius: 0;
+    }
+
+    .mx_DisambiguatedProfile {
+        margin-bottom: 0;
+        font-weight: var(--cpd-font-weight-semibold);
+    }
+}

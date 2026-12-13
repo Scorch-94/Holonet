@@ -9,3 +9,85 @@
     background-color: var(--cpd-color-bg-canvas-default);
     height: 100%;
 }
+
+/* Holocord: your status and voice controls at the bottom of the room list */
+.mx_HolocordStatusBar {
+    flex-shrink: 0;
+    background-color: var(--cpd-color-bg-subtle-secondary);
+    border-top: var(--cpd-border-width-1) solid var(--cpd-color-border-interactive-secondary);
+
+    .mx_HolocordStatusBar_voice {
+        display: flex;
+        align-items: center;
+        gap: var(--cpd-space-2x);
+        padding: var(--cpd-space-2x) var(--cpd-space-3x) 0;
+    }
+
+    .mx_HolocordStatusBar_voiceText {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .mx_HolocordStatusBar_voiceTitle {
+        font: var(--cpd-font-body-sm-semibold);
+        color: var(--cpd-color-text-success-primary);
+    }
+
+    .mx_HolocordStatusBar_voiceRoom,
+    .mx_HolocordStatusBar_presenceText {
+        font: var(--cpd-font-body-xs-regular);
+        color: var(--cpd-color-text-secondary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .mx_HolocordStatusBar_user {
+        display: flex;
+        align-items: center;
+        gap: var(--cpd-space-2x);
+        padding: var(--cpd-space-2x) var(--cpd-space-2x) var(--cpd-space-2x) var(--cpd-space-3x);
+    }
+
+    .mx_HolocordStatusBar_avatar {
+        position: relative;
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+    }
+
+    .mx_HolocordStatusBar_presence {
+        position: absolute;
+        right: -3px;
+        bottom: -3px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px var(--cpd-color-bg-subtle-secondary);
+        background-color: var(--cpd-color-bg-subtle-secondary);
+    }
+
+    .mx_HolocordStatusBar_names {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .mx_HolocordStatusBar_name {
+        font: var(--cpd-font-body-sm-semibold);
+        color: var(--cpd-color-text-primary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .mx_HolocordStatusBar_buttons {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .mx_HolocordStatusBar_off {
+        color: var(--cpd-color-icon-critical-primary);
+    }
+}
