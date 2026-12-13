@@ -65,4 +65,44 @@ describe("MemberAvatar", () => {
 
         expect(avatar!.getAttribute("src")).not.toBe("");
     });
+
+    describe("animated", () => {
+        beforeEach(() => {
+            vi.spyOn(member, "getMxcAvatarUrl").mockReturnValue("mxc://example.org/animated");
+            member.name = "Bob";
+        });
+
+        it("requests a thumbnail by default", () => {
+            const { container } = render(getComponent({ member }));
+            expect(getByTestId(container, "avatar-img")).toBeInTheDocument();
+            expect(mockClient.mxcUrlToHttp).toHaveBeenCalledWith(
+                "mxc://example.org/animated",
+                expect.any(Number),
+                expect.any(Number),
+                "crop",
+                false,
+                true,
+            );
+            expect(mockClient.mxcUrlToHttp).not.toHaveBeenCalledWith(
+                "mxc://example.org/animated",
+                undefined,
+                undefined,
+                undefined,
+                false,
+                true,
+            );
+        });
+
+        it("requests the original media so GIFs can play", () => {
+            vi.mocked(mockClient.mxcUrlToHttp).mockImplementation((mxc, width) =>
+                width === undefined ? "https://example.org/original.gif" : "https://example.org/thumbnail.png",
+            );
+
+            const { container } = render(getComponent({ member, animated: true }));
+
+            expect(getByTestId(container, "avatar-img").querySelector("img")?.getAttribute("src") ?? "").toBe(
+                "https://example.org/original.gif",
+            );
+        });
+    });
 });
