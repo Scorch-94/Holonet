@@ -31,6 +31,12 @@ interface IProps extends Omit<React.ComponentProps<typeof BaseAvatar>, "name" | 
     style?: any;
     forceHistorical?: boolean; // true to deny `useOnlyCurrentProfiles` usage. Default false.
     hideTitle?: boolean;
+    /**
+     * Load the original uploaded image rather than a server-generated thumbnail, so that animated
+     * avatars (such as GIFs) play. Thumbnails are usually a static first frame. Falls back to the
+     * thumbnail if the original fails to load. Default false.
+     */
+    animated?: boolean;
     children?: ReactNode;
     ref?: Ref<HTMLElement>;
 }
@@ -42,7 +48,9 @@ export default function MemberAvatar({
     forceHistorical,
     fallbackUserId,
     hideTitle,
+    animated,
     member: propsMember,
+    urls,
     ref,
     ...props
 }: IProps): JSX.Element {
@@ -58,13 +66,18 @@ export default function MemberAvatar({
     const name = member?.name ?? fallbackUserId;
     let title: string | undefined = props.title;
     let imageUrl: string | null | undefined;
+    let fallbackUrls = urls;
     if (member?.name) {
-        if (member.getMxcAvatarUrl()) {
-            imageUrl = mediaFromMxc(member.getMxcAvatarUrl() ?? "", cli).getThumbnailOfSourceHttp(
-                parseInt(size, 10),
-                parseInt(size, 10),
-                resizeMethod,
-            );
+        const mxcAvatarUrl = member.getMxcAvatarUrl();
+        if (mxcAvatarUrl) {
+            const media = mediaFromMxc(mxcAvatarUrl, cli);
+            const thumbnailUrl = media.getThumbnailOfSourceHttp(parseInt(size, 10), parseInt(size, 10), resizeMethod);
+            if (animated && media.srcHttp) {
+                imageUrl = media.srcHttp;
+                if (thumbnailUrl) fallbackUrls = [thumbnailUrl, ...(urls ?? [])];
+            } else {
+                imageUrl = thumbnailUrl;
+            }
         }
 
         if (!title) {
@@ -80,6 +93,7 @@ export default function MemberAvatar({
             title={hideTitle ? undefined : title}
             idName={member?.userId ?? fallbackUserId}
             url={imageUrl}
+            urls={fallbackUrls}
             onClick={
                 viewUserOnClick
                     ? () => {

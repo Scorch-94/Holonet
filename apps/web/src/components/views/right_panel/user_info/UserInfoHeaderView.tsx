@@ -60,6 +60,7 @@ export const UserInfoHeaderView: React.FC<UserInfoHeaderViewProps> = ({
                             member={member as RoomMember}
                             size="120px"
                             resizeMethod="scale"
+                            animated
                             fallbackUserId={member.userId}
                             onClick={vm.onMemberAvatarClick}
                             urls={avatarUrl ? [avatarUrl] : undefined}
