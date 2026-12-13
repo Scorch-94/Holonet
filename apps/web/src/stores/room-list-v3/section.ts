@@ -24,6 +24,12 @@ import { tagRoom } from "../../utils/room/tagRoom.ts";
 export const CHATS_TAG = "chats";
 
 /**
+ * Holocord: tag of the Voice rooms section. Voice rooms (see isVoiceRoom) are put in it automatically,
+ * so it never comes from a room tag and rooms can't be moved into it.
+ */
+export const VOICE_TAG = "holocord.voice";
+
+/**
  * Prefix for custom section tags.
  */
 export const CUSTOM_SECTION_TAG_PREFIX = "element.io.section.";
@@ -50,6 +56,7 @@ export function isDefaultSectionTag(tagId: TagID): boolean {
         tagId === DefaultTagID.Favourite ||
         tagId === DefaultTagID.LowPriority ||
         tagId === CHATS_TAG ||
+        tagId === VOICE_TAG ||
         tagId === DefaultTagID.DM
     );
 }
@@ -228,7 +235,8 @@ export function getOrderedReorderableSections(): ReorderableSection[] {
 export function getOrderedSectionTags(): string[] {
     const showPeopleSection = SettingsStore.getValue("RoomList.showPeopleSection");
     const reorderable = getOrderedReorderableSections().filter((tag) => showPeopleSection || tag !== DefaultTagID.DM);
-    return [DefaultTagID.Invite, DefaultTagID.Favourite, ...reorderable, DefaultTagID.LowPriority];
+    // Holocord: voice rooms come after the text rooms, like voice channels
+    return [DefaultTagID.Invite, DefaultTagID.Favourite, ...reorderable, VOICE_TAG, DefaultTagID.LowPriority];
 }
 
 /**

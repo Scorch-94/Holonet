@@ -6,7 +6,7 @@ Please see LICENSE files in the repository root for full details.
 */
 
 import { Form } from "@vector-im/compound-web";
-import React, { type JSX, useCallback } from "react";
+import React, { type JSX, useCallback, useMemo } from "react";
 import { Flex, type VirtualizedListContext, FlatVirtualizedList } from "@element-hq/web-shared-components";
 
 import {
@@ -15,6 +15,8 @@ import {
     useMemberListViewModel,
 } from "../../../viewmodels/memberlist/MemberListViewModel";
 import { RoomMemberTileView } from "./tiles/RoomMemberTileView";
+import { MemberListHeadingView } from "./MemberListHeadingView";
+import { isMemberListHeading } from "../../../../holocord/memberGroups";
 import { ThreePidInviteTileView } from "./tiles/ThreePidInviteTileView";
 import { MemberListHeaderView } from "./MemberListHeaderView";
 import BaseCard from "../../right_panel/BaseCard";
@@ -26,9 +28,9 @@ interface IProps {
 }
 
 /**
- * Height of a single member list item
+ * Height of a single member list item. Holocord: compact rows; group headings use the same height.
  */
-const MEMBER_LIST_ITEM_HEIGHT = 56;
+const MEMBER_LIST_ITEM_HEIGHT = 44;
 /**
  * Amount to extend the top and bottom of the viewport by.
  * From manual testing 15 items seems to be enough to never really see the blank space when scrolling.
@@ -37,11 +39,23 @@ const EXTENDED_VIEWPORT_HEIGHT = 15 * MEMBER_LIST_ITEM_HEIGHT;
 
 const MemberListView: React.FC<IProps> = (props: IProps) => {
     const vm = useMemberListViewModel(props.roomId);
-    const { isPresenceEnabled, memberCount } = vm;
+    const { isPresenceEnabled, memberCount, members } = vm;
+
+    // Holocord: each member's position among the members, not counting the group headings
+    const memberIndexes = useMemo(() => {
+        const indexes = new Map<MemberWithSeparator, number>();
+        let position = 0;
+        for (const item of members) {
+            if (item !== SEPARATOR && !isMemberListHeading(item)) indexes.set(item, position++);
+        }
+        return indexes;
+    }, [members]);
 
     const getItemKey = useCallback((item: MemberWithSeparator): string => {
         if (item === SEPARATOR) {
             return "separator";
+        } else if (isMemberListHeading(item)) {
+            return `heading-${item.heading}`;
         } else if (item.member) {
             return `member-${item.member.userId}`;
         } else {
@@ -61,6 +75,8 @@ const MemberListView: React.FC<IProps> = (props: IProps) => {
             const focused = isRovingItem && context.focused;
             if (item === SEPARATOR) {
                 return <hr className="mx_MemberListView_separator" />;
+            } else if (isMemberListHeading(item)) {
+                return <MemberListHeadingView heading={item} />;
             } else if (item.member) {
                 return (
                     <RoomMemberTileView
@@ -70,6 +86,7 @@ const MemberListView: React.FC<IProps> = (props: IProps) => {
                         focused={focused}
                         tabIndex={isRovingItem ? 0 : -1}
                         index={index}
+                        memberIndex={memberIndexes.get(item)}
                         memberCount={memberCount}
                         onFocus={onFocus}
                     />
@@ -81,18 +98,18 @@ const MemberListView: React.FC<IProps> = (props: IProps) => {
                         threePidInvite={item.threePidInvite}
                         focused={focused}
                         tabIndex={isRovingItem ? 0 : -1}
-                        memberIndex={index - 1} // Adjust as invites are below the separator
+                        memberIndex={memberIndexes.get(item) ?? index - 1} // Adjust as invites are below the separator
                         memberCount={memberCount}
                         onFocus={onFocus}
                     />
                 );
             }
         },
-        [isPresenceEnabled, getItemKey, memberCount],
+        [isPresenceEnabled, getItemKey, memberCount, memberIndexes],
     );
 
     const isItemFocusable = useCallback((item: MemberWithSeparator): boolean => {
-        return item !== SEPARATOR;
+        return item !== SEPARATOR && !isMemberListHeading(item);
     }, []);
 
     return (

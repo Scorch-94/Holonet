@@ -44,6 +44,7 @@ import {
     isCustomSectionTag,
     isSectionExpanded,
     CHATS_TAG,
+    VOICE_TAG,
 } from "../../stores/room-list-v3/section";
 import { tagRoom } from "../../utils/room/tagRoom";
 import { getSectionTagForRoom } from "../../utils/room/getSectionTagForRoom";
@@ -137,6 +138,8 @@ function getSectionTitle(tag: string): string {
             return _t("room_list|section|low_priority");
         case DefaultTagID.DM:
             return _t("common|people");
+        case VOICE_TAG:
+            return _t("room_list|section|voice_rooms");
         case CHATS_TAG:
             // Without a People section, this section holds the direct messages too, so it keeps its
             // broader name.

@@ -19,6 +19,7 @@ import { InvitedIconView } from "./common/InvitedIconView";
 import { type MemberWithSeparator } from "../../../../viewmodels/memberlist/MemberListViewModel";
 import { DisambiguatedProfileViewModel } from "../../../../../viewmodels/room/timeline/event-tile/DisambiguatedProfileViewModel";
 import { useUserStatus } from "../../../../../hooks/useUserStatus";
+import { getPresenceGroup } from "../../../../../holocord/memberGroups";
 
 interface IProps {
     /**
@@ -27,6 +28,8 @@ interface IProps {
     item: MemberWithSeparator;
     member: RoomMember;
     index: number;
+    /** Holocord: the member's position among the members, not counting headings. Defaults to `index`. */
+    memberIndex?: number;
     memberCount: number;
     showPresence?: boolean;
     focused?: boolean;
@@ -92,7 +95,8 @@ export function RoomMemberTileView(props: IProps): JSX.Element {
             iconJsx={iconJsx}
             focused={props.focused}
             tabIndex={props.tabIndex}
-            memberIndex={props.index - (member.isInvite ? 1 : 0)} // Adjust as invites are below the seperator
+            memberIndex={props.memberIndex ?? props.index - (member.isInvite ? 1 : 0)} // Adjust as invites are below the seperator
+            dimmed={vm.showPresence && getPresenceGroup(presenceState) === "offline" && !member.isInvite}
             memberCount={props.memberCount}
         />
     );

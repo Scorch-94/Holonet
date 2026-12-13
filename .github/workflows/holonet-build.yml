@@ -192,7 +192,9 @@ jobs:
     release:
         name: Publish GitHub Release
         needs: windows
-        if: github.event_name == 'workflow_dispatch' && inputs.publish_release
+        # Only the holonet branch may publish Holonet releases: they become the repo's "latest release",
+        # which every installed copy of Holonet updates from (Holocord publishes from its own workflow).
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_release && github.ref == 'refs/heads/holonet'
         runs-on: ubuntu-24.04
         permissions:
             contents: write

@@ -5,8 +5,14 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
 Please see LICENSE files in the repository root for full details.
 */
 
-/** Matches a GitHub "latest release" download folder, e.g. https://github.com/owner/repo/releases/latest/download/ */
-const GITHUB_LATEST_DOWNLOAD = /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/latest\/download\/$/;
+/**
+ * Matches a GitHub release download folder that always holds the newest build of a channel:
+ * - the repo's "latest release", e.g. https://github.com/owner/repo/releases/latest/download/
+ * - a rolling channel release whose tag ends in `-latest`, e.g. .../releases/download/holocord-latest/
+ *   (Holocord uses this so its builds never become the repo's "latest release" that Holonet updates from)
+ */
+const GITHUB_LATEST_DOWNLOAD =
+    /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/(latest\/download|download\/[A-Za-z0-9._-]+-latest)\/$/;
 
 /**
  * Works out the Squirrel.Windows feed URL from the configured update base URL.

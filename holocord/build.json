@@ -1,0 +1,9 @@
+{
+    "appId": "cloud.trevors.holocord",
+    "name": "holocord-desktop",
+    "productName": "Holocord",
+    "description": "Holocord: Holonet with a compact, chat-first layout",
+    "protocols": [
+        "holocord"
+    ]
+}
