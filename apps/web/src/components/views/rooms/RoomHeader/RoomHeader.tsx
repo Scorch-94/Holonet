@@ -10,6 +10,8 @@ Please see LICENSE files in the repository root for full details.
 import React, { type JSX, useCallback, useContext, useState } from "react";
 import { Text, Button, IconButton, Menu, MenuItem, Tooltip } from "@vector-im/compound-web";
 import VideoCallIcon from "@vector-im/compound-design-tokens/assets/web/icons/video-call-solid";
+import ExpandIcon from "@vector-im/compound-design-tokens/assets/web/icons/expand";
+import CollapseIcon from "@vector-im/compound-design-tokens/assets/web/icons/collapse";
 import VoiceCallIcon from "@vector-im/compound-design-tokens/assets/web/icons/voice-call-solid";
 import PopOutIcon from "@vector-im/compound-design-tokens/assets/web/icons/pop-out";
 import PopInIcon from "@vector-im/compound-design-tokens/assets/web/icons/pop-in";
@@ -99,9 +101,7 @@ function RoomHeaderButtons({ room, extraButtons }: { room: Room; extraButtons?: 
 
     const toggleCallButton = !documentPip.available ? (
         <Tooltip label={isViewingCall ? _t("voip|minimise_call") : _t("voip|maximise_call")}>
-            <IconButton onClick={toggleCall}>
-                <VideoCallIcon />
-            </IconButton>
+            <IconButton onClick={toggleCall}>{isViewingCall ? <CollapseIcon /> : <ExpandIcon />}</IconButton>
         </Tooltip>
     ) : undefined;
 

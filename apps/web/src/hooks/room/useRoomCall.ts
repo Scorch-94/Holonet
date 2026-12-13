@@ -289,7 +289,8 @@ export const useRoomCall = (
                 room,
                 CallType.Voice,
                 callPlatformType,
-                evt?.shiftKey || undefined,
+                // Join straight away; holding shift opens the lobby to pick devices first.
+                !evt?.shiftKey,
                 true,
             );
         },
@@ -316,16 +317,8 @@ export const useRoomCall = (
                     return;
                 }
             }
-            // If we have pressed shift then always skip the lobby, otherwise `undefined` will defer
-            // to the defaults of the call implementation.
-            void placeCall(
-                sdkContext.legacyCallHandler,
-                room,
-                CallType.Video,
-                callPlatformType,
-                evt?.shiftKey || undefined,
-                false,
-            );
+            // Join straight away; holding shift opens the lobby to pick devices first.
+            void placeCall(sdkContext.legacyCallHandler, room, CallType.Video, callPlatformType, !evt?.shiftKey, false);
         },
         [
             widget,
