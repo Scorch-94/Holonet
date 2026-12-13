@@ -9,19 +9,9 @@ Please see LICENSE files in the repository root for full details.
     display: flex;
     justify-content: center;
     align-items: center;
+    /* A ring in the background colour separates the badge from the avatar it sits on */
+    padding: 2px;
     background: var(--cpd-color-bg-canvas-default);
     border-radius: 100%;
-
-    .mx_PresenceIconView_online {
-        color: var(--cpd-color-icon-accent-primary);
-    }
-
-    .mx_PresenceIconView_offline,
-    .mx_PresenceIconView_dnd {
-        color: var(--cpd-color-icon-tertiary);
-    }
-
-    .mx_PresenceIconView_unavailable {
-        color: var(--cpd-color-icon-quaternary);
-    }
+    line-height: 0;
 }

@@ -10,9 +10,6 @@ import { type Room } from "matrix-js-sdk/src/matrix";
 import PublicIcon from "@vector-im/compound-design-tokens/assets/web/icons/public";
 import VideoIcon from "@vector-im/compound-design-tokens/assets/web/icons/video-call-solid";
 import ArrowDownIcon from "@vector-im/compound-design-tokens/assets/web/icons/arrow-down";
-import OnlineOrUnavailableIcon from "@vector-im/compound-design-tokens/assets/web/icons/presence-solid-8x8";
-import OfflineIcon from "@vector-im/compound-design-tokens/assets/web/icons/presence-outline-8x8";
-import BusyIcon from "@vector-im/compound-design-tokens/assets/web/icons/presence-strikethrough-8x8";
 import classNames from "classnames";
 import { Tooltip } from "@vector-im/compound-web";
 import { Flex } from "@element-hq/web-shared-components";
@@ -21,6 +18,7 @@ import RoomAvatar from "./RoomAvatar";
 import { AvatarBadgeDecoration, useRoomAvatarViewModel } from "../../viewmodels/avatars/RoomAvatarViewModel";
 import { _t } from "../../../languageHandler";
 import { Presence } from "./WithPresenceIndicator";
+import { PresenceBadge, toPresenceBadgeState } from "./PresenceBadge";
 
 interface DecoratedRoomAvatarViewProps {
     /**
@@ -62,48 +60,14 @@ export const DecoratedRoomAvatarView = memo(function DecoratedRoomAvatarView({
  * Get the decoration for the avatar based on the presence.
  */
 function getPresenceDecoration(presence: Presence): JSX.Element {
-    switch (presence) {
-        case Presence.Online:
-            return (
-                <OnlineOrUnavailableIcon
-                    width="8px"
-                    height="8px"
-                    className="mx_RoomAvatarView_PresenceDecoration"
-                    color="var(--cpd-color-icon-accent-primary)"
-                    aria-label={getPresenceLabel(presence)}
-                />
-            );
-        case Presence.Away:
-            return (
-                <OnlineOrUnavailableIcon
-                    width="8px"
-                    height="8px"
-                    className="mx_RoomAvatarView_PresenceDecoration"
-                    color="var(--cpd-color-icon-quaternary)"
-                    aria-label={getPresenceLabel(presence)}
-                />
-            );
-        case Presence.Offline:
-            return (
-                <OfflineIcon
-                    width="8px"
-                    height="8px"
-                    className="mx_RoomAvatarView_PresenceDecoration"
-                    color="var(--cpd-color-icon-tertiary)"
-                    aria-label={getPresenceLabel(presence)}
-                />
-            );
-        case Presence.Busy:
-            return (
-                <BusyIcon
-                    width="8px"
-                    height="8px"
-                    className="mx_RoomAvatarView_PresenceDecoration"
-                    color="var(--cpd-color-icon-tertiary)"
-                    aria-label={getPresenceLabel(presence)}
-                />
-            );
-    }
+    return (
+        <PresenceBadge
+            state={toPresenceBadgeState(presence) ?? "offline"}
+            size={10}
+            className="mx_RoomAvatarView_PresenceDecoration"
+            aria-label={getPresenceLabel(presence)}
+        />
+    );
 }
 
 function getAvatarDecoration(decoration: AvatarBadgeDecoration, presence: Presence | null): React.ReactNode {

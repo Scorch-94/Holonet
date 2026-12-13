@@ -17,29 +17,18 @@ exports[`WithPresenceIndicator > renders presence indicator with tooltip for DM 
           class="mx_PresenceIconView"
         >
           <svg
-            class="mx_PresenceIconView_online"
-            fill="currentColor"
-            height="8px"
-            viewBox="0 0 8 8"
-            width="8px"
-            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="mx_PresenceBadge mx_PresenceBadge_online mx_PresenceIconView_online"
+            height="10"
+            viewBox="0 0 16 16"
+            width="10"
           >
-            <g
-              clip-path="url(#cpd_PresenceSolid8X8Icon_a)"
-            >
-              <path
-                d="M8 4a4 4 0 1 1-8 0 4 4 0 0 1 8 0"
-              />
-            </g>
-            <defs>
-              <clippath
-                id="cpd_PresenceSolid8X8Icon_a"
-              >
-                <path
-                  d="M0 0h8v8H0z"
-                />
-              </clippath>
-            </defs>
+            <circle
+              cx="8"
+              cy="8"
+              fill="currentColor"
+              r="8"
+            />
           </svg>
         </div>
       </span>
@@ -65,31 +54,20 @@ exports[`WithPresenceIndicator > renders presence indicator with tooltip for DM 
           class="mx_PresenceIconView"
         >
           <svg
-            class="mx_PresenceIconView_offline"
-            fill="currentColor"
-            height="8px"
-            viewBox="0 0 8 8"
-            width="8px"
-            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="mx_PresenceBadge mx_PresenceBadge_offline mx_PresenceIconView_offline"
+            height="10"
+            viewBox="0 0 16 16"
+            width="10"
           >
-            <g
-              clip-path="url(#cpd_PresenceOutline8X8Icon_a)"
-            >
-              <path
-                clip-rule="evenodd"
-                d="M4 6.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M4 8a4 4 0 1 0 0-8 4 4 0 0 0 0 8"
-                fill-rule="evenodd"
-              />
-            </g>
-            <defs>
-              <clippath
-                id="cpd_PresenceOutline8X8Icon_a"
-              >
-                <path
-                  d="M0 0h8v8H0z"
-                />
-              </clippath>
-            </defs>
+            <circle
+              cx="8"
+              cy="8"
+              fill="none"
+              r="6"
+              stroke="currentColor"
+              stroke-width="4"
+            />
           </svg>
         </div>
       </span>
@@ -115,29 +93,34 @@ exports[`WithPresenceIndicator > renders presence indicator with tooltip for DM 
           class="mx_PresenceIconView"
         >
           <svg
-            class="mx_PresenceIconView_unavailable"
-            fill="currentColor"
-            height="8px"
-            viewBox="0 0 8 8"
-            width="8px"
-            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="mx_PresenceBadge mx_PresenceBadge_unavailable mx_PresenceIconView_unavailable"
+            height="10"
+            viewBox="0 0 16 16"
+            width="10"
           >
-            <g
-              clip-path="url(#cpd_PresenceSolid8X8Icon_a)"
+            <mask
+              id="mx_PresenceBadge_mask_react-use-id-2"
             >
-              <path
-                d="M8 4a4 4 0 1 1-8 0 4 4 0 0 1 8 0"
+              <rect
+                fill="white"
+                height="16"
+                width="16"
               />
-            </g>
-            <defs>
-              <clippath
-                id="cpd_PresenceSolid8X8Icon_a"
-              >
-                <path
-                  d="M0 0h8v8H0z"
-                />
-              </clippath>
-            </defs>
+              <circle
+                cx="3.5"
+                cy="3.5"
+                fill="black"
+                r="6"
+              />
+            </mask>
+            <circle
+              cx="8"
+              cy="8"
+              fill="currentColor"
+              mask="url(#mx_PresenceBadge_mask_react-use-id-2)"
+              r="8"
+            />
           </svg>
         </div>
       </span>

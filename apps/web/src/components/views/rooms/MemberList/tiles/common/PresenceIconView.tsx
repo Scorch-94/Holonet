@@ -7,13 +7,11 @@ Please see LICENSE files in the repository root for full details.
 
 import React, { type JSX } from "react";
 import classNames from "classnames";
-import OnlineOrUnavailableIcon from "@vector-im/compound-design-tokens/assets/web/icons/presence-solid-8x8";
-import OfflineIcon from "@vector-im/compound-design-tokens/assets/web/icons/presence-outline-8x8";
-import DNDIcon from "@vector-im/compound-design-tokens/assets/web/icons/presence-strikethrough-8x8";
 import { Tooltip } from "@vector-im/compound-web";
 import { UnstableValue } from "matrix-js-sdk/src/NamespacedValue";
 
 import { _t } from "../../../../../../languageHandler";
+import { PresenceBadge, toPresenceBadgeState } from "../../../../avatars/PresenceBadge";
 
 interface Props {
     className?: string;
@@ -23,20 +21,11 @@ interface Props {
 export const BUSY_PRESENCE_NAME = new UnstableValue("busy", "org.matrix.msc3026.busy");
 
 function getIconForPresenceState(state: string): JSX.Element {
-    switch (state) {
-        case "online":
-            return <OnlineOrUnavailableIcon height="8px" width="8px" className="mx_PresenceIconView_online" />;
-        case "offline":
-            return <OfflineIcon height="8px" width="8px" className="mx_PresenceIconView_offline" />;
-        case "unavailable":
-        case "io.element.unreachable":
-            return <OnlineOrUnavailableIcon height="8px" width="8px" className="mx_PresenceIconView_unavailable" />;
-        case BUSY_PRESENCE_NAME.name:
-        case BUSY_PRESENCE_NAME.altName:
-            return <DNDIcon height="8px" width="8px" className="mx_PresenceIconView_dnd" />;
-        default:
-            throw new Error(`Presence state "${state}" is unknown.`);
-    }
+    const badgeState = toPresenceBadgeState(state);
+    if (!badgeState) throw new Error(`Presence state "${state}" is unknown.`);
+    // Busy keeps its older "dnd" class name.
+    const modifier = badgeState === "busy" ? "dnd" : badgeState;
+    return <PresenceBadge state={badgeState} size={10} className={`mx_PresenceIconView_${modifier}`} />;
 }
 
 function getTooltipText(state: string): string {

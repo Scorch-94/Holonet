@@ -189,32 +189,36 @@ exports[`<DecoratedRoomAvatarView /> > should render the busy presence 1`] = `
     <svg
       aria-label="Busy"
       aria-labelledby="react-use-id-1"
-      class="mx_RoomAvatarView_PresenceDecoration"
-      color="var(--cpd-color-icon-tertiary)"
-      fill="currentColor"
-      height="8px"
-      viewBox="0 0 8 8"
-      width="8px"
-      xmlns="http://www.w3.org/2000/svg"
+      class="mx_PresenceBadge mx_PresenceBadge_busy mx_RoomAvatarView_PresenceDecoration"
+      height="10"
+      role="img"
+      viewBox="0 0 16 16"
+      width="10"
     >
-      <g
-        clip-path="url(#cpd_PresenceStrikethrough8X8Icon_a)"
+      <mask
+        id="mx_PresenceBadge_mask_react-use-id-2"
       >
-        <path
-          clip-rule="evenodd"
-          d="M8 4a4 4 0 1 1-8 0 4 4 0 0 1 8 0M5.435 6.048A2.5 2.5 0 0 1 1.687 3.05zm.914-1.19L2.648 1.897a2.5 2.5 0 0 1 3.701 2.961"
-          fill-rule="evenodd"
+        <rect
+          fill="white"
+          height="16"
+          width="16"
         />
-      </g>
-      <defs>
-        <clippath
-          id="cpd_PresenceStrikethrough8X8Icon_a"
-        >
-          <path
-            d="M0 0h8v8H0z"
-          />
-        </clippath>
-      </defs>
+        <rect
+          fill="black"
+          height="3"
+          rx="1.5"
+          width="9"
+          x="3.5"
+          y="6.5"
+        />
+      </mask>
+      <circle
+        cx="8"
+        cy="8"
+        fill="currentColor"
+        mask="url(#mx_PresenceBadge_mask_react-use-id-2)"
+        r="8"
+      />
     </svg>
   </div>
 </DocumentFragment>
@@ -249,32 +253,20 @@ exports[`<DecoratedRoomAvatarView /> > should render the offline presence 1`] = 
     <svg
       aria-label="Offline"
       aria-labelledby="react-use-id-1"
-      class="mx_RoomAvatarView_PresenceDecoration"
-      color="var(--cpd-color-icon-tertiary)"
-      fill="currentColor"
-      height="8px"
-      viewBox="0 0 8 8"
-      width="8px"
-      xmlns="http://www.w3.org/2000/svg"
+      class="mx_PresenceBadge mx_PresenceBadge_offline mx_RoomAvatarView_PresenceDecoration"
+      height="10"
+      role="img"
+      viewBox="0 0 16 16"
+      width="10"
     >
-      <g
-        clip-path="url(#cpd_PresenceOutline8X8Icon_a)"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M4 6.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M4 8a4 4 0 1 0 0-8 4 4 0 0 0 0 8"
-          fill-rule="evenodd"
-        />
-      </g>
-      <defs>
-        <clippath
-          id="cpd_PresenceOutline8X8Icon_a"
-        >
-          <path
-            d="M0 0h8v8H0z"
-          />
-        </clippath>
-      </defs>
+      <circle
+        cx="8"
+        cy="8"
+        fill="none"
+        r="6"
+        stroke="currentColor"
+        stroke-width="4"
+      />
     </svg>
   </div>
 </DocumentFragment>
@@ -309,30 +301,18 @@ exports[`<DecoratedRoomAvatarView /> > should render the online presence 1`] = `
     <svg
       aria-label="Online"
       aria-labelledby="react-use-id-1"
-      class="mx_RoomAvatarView_PresenceDecoration"
-      color="var(--cpd-color-icon-accent-primary)"
-      fill="currentColor"
-      height="8px"
-      viewBox="0 0 8 8"
-      width="8px"
-      xmlns="http://www.w3.org/2000/svg"
+      class="mx_PresenceBadge mx_PresenceBadge_online mx_RoomAvatarView_PresenceDecoration"
+      height="10"
+      role="img"
+      viewBox="0 0 16 16"
+      width="10"
     >
-      <g
-        clip-path="url(#cpd_PresenceSolid8X8Icon_a)"
-      >
-        <path
-          d="M8 4a4 4 0 1 1-8 0 4 4 0 0 1 8 0"
-        />
-      </g>
-      <defs>
-        <clippath
-          id="cpd_PresenceSolid8X8Icon_a"
-        >
-          <path
-            d="M0 0h8v8H0z"
-          />
-        </clippath>
-      </defs>
+      <circle
+        cx="8"
+        cy="8"
+        fill="currentColor"
+        r="8"
+      />
     </svg>
   </div>
 </DocumentFragment>
@@ -367,30 +347,34 @@ exports[`<DecoratedRoomAvatarView /> > should render the unavailable presence 1`
     <svg
       aria-label="Away"
       aria-labelledby="react-use-id-1"
-      class="mx_RoomAvatarView_PresenceDecoration"
-      color="var(--cpd-color-icon-quaternary)"
-      fill="currentColor"
-      height="8px"
-      viewBox="0 0 8 8"
-      width="8px"
-      xmlns="http://www.w3.org/2000/svg"
+      class="mx_PresenceBadge mx_PresenceBadge_unavailable mx_RoomAvatarView_PresenceDecoration"
+      height="10"
+      role="img"
+      viewBox="0 0 16 16"
+      width="10"
     >
-      <g
-        clip-path="url(#cpd_PresenceSolid8X8Icon_a)"
+      <mask
+        id="mx_PresenceBadge_mask_react-use-id-2"
       >
-        <path
-          d="M8 4a4 4 0 1 1-8 0 4 4 0 0 1 8 0"
+        <rect
+          fill="white"
+          height="16"
+          width="16"
         />
-      </g>
-      <defs>
-        <clippath
-          id="cpd_PresenceSolid8X8Icon_a"
-        >
-          <path
-            d="M0 0h8v8H0z"
-          />
-        </clippath>
-      </defs>
+        <circle
+          cx="3.5"
+          cy="3.5"
+          fill="black"
+          r="6"
+        />
+      </mask>
+      <circle
+        cx="8"
+        cy="8"
+        fill="currentColor"
+        mask="url(#mx_PresenceBadge_mask_react-use-id-2)"
+        r="8"
+      />
     </svg>
   </div>
 </DocumentFragment>
