@@ -65,6 +65,7 @@ describe("EventTileAvatarAdapter", () => {
             size: "24px",
             viewUserOnClick: false,
             forceHistorical: true,
+            animated: true,
         });
     });
 
