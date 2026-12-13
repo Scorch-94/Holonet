@@ -666,7 +666,7 @@ describe("RoomHeader", () => {
 
             const dispatcherSpy = vi.spyOn(dispatcher, "dispatch").mockImplementation(() => {});
             await user.click(videoButton);
-            expect(dispatcherSpy).toHaveBeenCalledWith(expect.objectContaining({ view_call: true }));
+            expect(dispatcherSpy).toHaveBeenCalledWith(expect.objectContaining({ view_call: true, skipLobby: true }));
         });
 
         it("buttons are disabled if there is an ongoing call", async () => {
@@ -722,6 +722,32 @@ describe("RoomHeader", () => {
             await user.click(getByLabelText(document.body, "Join voice call"));
 
             expect(dispatcherSpy).toHaveBeenCalledWith(expect.objectContaining({ view_call: true, voiceOnly: true }));
+        });
+
+        it("clicking the join button skips the lobby", async () => {
+            const user = userEvent.setup();
+            mockRoomMembers(room, 3);
+            vi.spyOn(CallStore.instance, "getCall").mockReturnValue(createMockCall(ROOM_ID, 3, CallType.Voice, true));
+            render(<RoomHeader room={room} />, getWrapper());
+
+            const dispatcherSpy = vi.spyOn(dispatcher, "dispatch").mockImplementation(() => {});
+            await user.click(getByLabelText(document.body, "Join voice call"));
+
+            expect(dispatcherSpy).toHaveBeenCalledWith(expect.objectContaining({ view_call: true, skipLobby: true }));
+        });
+
+        it("shift-clicking the join button opens the lobby", async () => {
+            const user = userEvent.setup();
+            mockRoomMembers(room, 3);
+            vi.spyOn(CallStore.instance, "getCall").mockReturnValue(createMockCall(ROOM_ID, 3, CallType.Video, true));
+            render(<RoomHeader room={room} />, getWrapper());
+
+            const dispatcherSpy = vi.spyOn(dispatcher, "dispatch").mockImplementation(() => {});
+            await user.keyboard("{Shift>}");
+            await user.click(getByLabelText(document.body, "Join video call"));
+            await user.keyboard("{/Shift}");
+
+            expect(dispatcherSpy).toHaveBeenCalledWith(expect.objectContaining({ view_call: true, skipLobby: false }));
         });
 
         it("join button is disabled if there is an other ongoing call", async () => {
