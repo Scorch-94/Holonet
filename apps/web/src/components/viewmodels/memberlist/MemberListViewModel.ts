@@ -38,6 +38,7 @@ import { type ThreePIDInvite } from "../../../models/rooms/ThreePIDInvite";
 import { type XOR } from "../../../@types/common";
 import { useTypedEventEmitter } from "../../../hooks/useEventEmitter";
 import { useRoomMemberCount } from "../../../hooks/useRoomMembers";
+import { groupByPresence, type MemberListHeading } from "../../../holocord/memberGroups";
 
 type Member = XOR<{ member: RoomMember }, { threePidInvite: ThreePIDInvite }>;
 
@@ -97,7 +98,11 @@ export function sdkRoomMemberToRoomMember(member: SdkRoomMember): Member {
 }
 
 export const SEPARATOR = "SEPARATOR";
-export type MemberWithSeparator = Member | typeof SEPARATOR;
+/** Holocord: the list also holds headings for the Online, Away, Offline and Invited groups. */
+export type MemberWithSeparator = Member | typeof SEPARATOR | MemberListHeading;
+
+/** The key a heading is stored under in the member map. */
+const headingKey = (heading: MemberListHeading): string => `heading-${heading.heading}`;
 
 export interface MemberListViewState {
     members: MemberWithSeparator[];
@@ -145,15 +150,27 @@ export function useMemberListViewModel(roomId: string): MemberListViewState {
 
                     const newMemberMap = new Map<string, MemberWithSeparator>();
 
-                    // First add the joined room members
-                    for (const member of joinedSdk) {
-                        const roomMember = sdkRoomMemberToRoomMember(member);
-                        newMemberMap.set(member.userId, roomMember);
+                    // Holocord: first the joined room members, grouped into Online, Away and Offline
+                    const joined = joinedSdk.map((member) => ({
+                        member,
+                        roomMember: sdkRoomMemberToRoomMember(member),
+                    }));
+                    const presenceEnabled = sdkContext.memberListStore.isPresenceEnabled();
+                    for (const item of groupByPresence(
+                        joined,
+                        (j) => j.roomMember.member?.presenceState,
+                        presenceEnabled,
+                    )) {
+                        if ("heading" in item) newMemberMap.set(headingKey(item), item);
+                        else newMemberMap.set(item.member.userId, item.roomMember);
                     }
 
-                    // Then a separator if needed
-                    if (joinedSdk.length > 0 && (invitedSdk.length > 0 || threePidInvited.length > 0))
-                        newMemberMap.set(SEPARATOR, SEPARATOR);
+                    // Then an Invited heading if needed
+                    const invitedCount = invitedSdk.length + threePidInvited.length;
+                    if (invitedCount > 0) {
+                        const heading: MemberListHeading = { heading: "invited", count: invitedCount };
+                        newMemberMap.set(headingKey(heading), heading);
+                    }
 
                     // Then add the invited room members
                     for (const member of invitedSdk) {
@@ -174,7 +191,7 @@ export function useMemberListViewModel(roomId: string): MemberListViewState {
                          * Since searching for members only gives you the relevant
                          * members matching the query, do not update the totalMemberCount!
                          **/
-                        setTotalMemberCount(newMemberMap.size);
+                        setTotalMemberCount(joinedSdk.length + invitedCount);
                     }
                 },
                 500,

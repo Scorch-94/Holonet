@@ -60,8 +60,8 @@ jobs:
               working-directory: apps/web
               run: pnpm run lint:types
 
-            - name: Run Holonet unit tests
-              run: pnpm vitest run apps/web/src/holonet apps/web/src/viewmodels/room-list/RoomListItemViewModel.test.ts
+            - name: Run Holonet and Holocord unit tests
+              run: pnpm vitest run apps/web/src/holonet apps/web/src/holocord apps/web/src/viewmodels/room-list/RoomListItemViewModel.test.ts apps/web/src/stores/room-list-v3 apps/web/src/stores/right-panel/RightPanelStore.test.ts apps/web/src/components/views/rooms/MemberList
 
             - name: Type check the shared components
               working-directory: packages/shared-components

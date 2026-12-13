@@ -1718,6 +1718,13 @@
             "other": "%(count)s Members"
         },
         "filter_placeholder": "Search room members",
+        "heading": {
+            "away": "Away — %(count)s",
+            "invited": "Invited — %(count)s",
+            "members": "Members — %(count)s",
+            "offline": "Offline — %(count)s",
+            "online": "Online — %(count)s"
+        },
         "invite_button_no_perms_tooltip": "You do not have permission to invite users",
         "invited_label": "Invited",
         "list_title": "Member list",
@@ -2171,7 +2178,8 @@
             "chats": "Chats",
             "favourites": "Favourites",
             "invites": "Invites",
-            "low_priority": "Low Priority"
+            "low_priority": "Low Priority",
+            "voice_rooms": "Voice rooms"
         },
         "show_less": "Show less"
     },
@@ -3101,6 +3109,10 @@
         "help": "Displays list of commands with usages and descriptions",
         "help_dialog_title": "Command Help",
         "holdcall": "Places the call in the current room on hold",
+        "holocord_voiceroom": {
+            "description": "Makes this room a voice room (\"on\") or an ordinary room (\"off\"). Voice rooms have their own section in the room list, and clicking one joins its call.",
+            "usage": "Use \"/voiceroom on\" to make this a voice room, or \"/voiceroom off\" to make it an ordinary room."
+        },
         "holonet_callbanner": {
             "description": "Sets the GIF or image shown above the people in this room's call. Use \"clear\" to remove it.",
             "download_failed": "Couldn't download that image. Try a direct link to the GIF or image file.",
