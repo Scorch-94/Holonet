@@ -41,9 +41,8 @@
     .mx_RoomAvatarView_PresenceDecoration {
         position: absolute;
 
-        /* Place half the icon inside the avatar */
-        /* Avatar size - (icon size (8px) / 2) */
-        left: calc((var(--room-avatar-size) - 4px));
-        bottom: var(--cpd-space-0-5x);
+        /* Sit the 10px badge on the avatar's lower-right edge, matching the presence mask */
+        left: calc((var(--room-avatar-size) - 8px));
+        bottom: 0;
     }
 }
