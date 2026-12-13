@@ -40,6 +40,7 @@ export function EventTileAvatarAdapter({
             size={avatarSize}
             viewUserOnClick={senderSnapshot.viewUserOnClick}
             forceHistorical={senderSnapshot.forceHistoricalAvatar}
+            animated
         />
     );
 }
