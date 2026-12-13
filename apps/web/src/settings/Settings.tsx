@@ -795,7 +795,8 @@ export const SETTINGS: Settings = {
         default: false,
     },
     "useCompactLayout": {
-        supportedLevels: LEVELS_DEVICE_ONLY_SETTINGS,
+        // Holocord: config can turn it on by default
+        supportedLevels: LEVELS_DEVICE_ONLY_SETTINGS_WITH_CONFIG,
         displayName: _td("settings|preferences|compact_modern"),
         default: false,
         controller: new IncompatibleController("layout", false, (v: Layout) => v !== Layout.Group),

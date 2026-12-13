@@ -1295,6 +1295,20 @@
         "sending": "Sending",
         "sent": "Sent"
     },
+    "holocord_status_bar": {
+        "away": "Away",
+        "busy": "Do not disturb",
+        "deafen": "Deafen",
+        "disconnect": "Disconnect",
+        "label": "Your status and voice controls",
+        "mute": "Mute",
+        "offline": "Offline",
+        "online": "Online",
+        "settings": "User settings",
+        "undeafen": "Undeafen",
+        "unmute": "Unmute",
+        "voice_connected": "Voice connected"
+    },
     "holonet_update": {
         "description": "A new version of %(brand)s is ready. Restart to finish updating.",
         "description_version": "%(brand)s %(version)s is ready. Restart to finish updating.",
