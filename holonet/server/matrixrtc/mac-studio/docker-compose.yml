@@ -1,0 +1,25 @@
+# lk-jwt-service for the Mac Studio. LiveKit itself runs natively (see README.md), because
+# Docker Desktop on macOS can't do host networking or large UDP port ranges reliably.
+
+services:
+    lk-jwt-service:
+        image: ghcr.io/element-hq/lk-jwt-service:latest
+        restart: unless-stopped
+        environment:
+            LIVEKIT_JWT_BIND: ":8080"
+            LIVEKIT_URL: "wss://${RTC_DOMAIN}/livekit/sfu"
+            LIVEKIT_KEY: "${LIVEKIT_KEY}"
+            LIVEKIT_SECRET: "${LIVEKIT_SECRET}"
+            # Only accounts on trevors.cloud may start calls
+            LIVEKIT_FULL_ACCESS_HOMESERVERS: "${MATRIX_SERVER_NAME}"
+            # Talk to Synapse on this Mac directly: home routers drop a machine's
+            # connections to its own public IP (found on the TrueNAS test stack)
+            LIVEKIT_CS_API_URL_OVERRIDES: "${MATRIX_SERVER_NAME}=${SYNAPSE_LOCAL_URL}"
+            # Lets it send a member's delayed "leave" when their connection drops
+            LIVEKIT_AS_REGISTRATION_FILE: "/appservice/lk-jwt.yaml"
+            LIVEKIT_HS_SERVER_NAME: "${MATRIX_SERVER_NAME}"
+        ports:
+            # Only this Mac can reach it (the HTTPS proxy and LiveKit's webhook)
+            - "127.0.0.1:8090:8080"
+        volumes:
+            - ./lk-jwt-appservice.yaml:/appservice/lk-jwt.yaml:ro

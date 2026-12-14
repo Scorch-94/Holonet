@@ -49,6 +49,8 @@ Things to look for:
 - **Database.** If Synapse still uses SQLite (`homeserver.db`), plan a move to PostgreSQL. Calls add frequent small writes.
 - **Who serves `.well-known`.** The second command shows its current contents. It's needed in step 5.
 
+> **Running the voice backend on the Mac Studio instead of a VPS?** Follow [`mac-studio/README.md`](mac-studio/README.md) in place of Steps 1–3, then continue at Step 4.
+
 ## Step 1: Create the VPS and DNS record
 
 1. Create a small Linux VPS (Ubuntu 24.04 or Debian 12) with a public IPv4 address.

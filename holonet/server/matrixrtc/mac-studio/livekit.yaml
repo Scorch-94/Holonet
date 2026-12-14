@@ -1,0 +1,26 @@
+# LiveKit config for running natively on the Mac Studio. The API key and secret come from the
+# LIVEKIT_KEYS environment variable that start-livekit.sh builds from .env.
+
+port: 7880
+bind_addresses:
+    - "127.0.0.1" # only the HTTPS proxy talks to the API; media ports below are public
+
+rtc:
+    # If the TrueNAS test stack is behind the same router and already uses 7881 and
+    # 50100-50200, change these (e.g. 7882 and 50300-50400) and forward those instead.
+    tcp_port: 7881
+    port_range_start: 50100
+    port_range_end: 50200
+    # Discover the home's public IP over STUN and advertise it to clients
+    use_external_ip: true
+
+room:
+    auto_create: false
+
+webhook:
+    api_key: holonet # must match LIVEKIT_KEY in .env
+    urls:
+        - http://127.0.0.1:8090/sfu_webhook
+
+logging:
+    level: info
