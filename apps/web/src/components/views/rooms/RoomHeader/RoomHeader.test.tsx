@@ -134,8 +134,10 @@ describe("RoomHeader", () => {
         } as unknown as RoomContextType;
     });
 
-    afterEach(() => {
+    afterEach(async () => {
         vi.resetAllMocks();
+        // Some tests turn legacy calls on; go back to the default (Matrix calls) for the next test.
+        await SettingsStore.setValue("enableLegacyCallsVoip", null, SettingLevel.DEVICE, null);
         SettingsStore.reset();
     });
 
@@ -350,7 +352,9 @@ describe("RoomHeader", () => {
     });
 
     describe("groups call disabled", () => {
-        beforeEach(() => {
+        beforeEach(async () => {
+            // Without Element Call set up on the server, calls only work with legacy calls turned on.
+            await SettingsStore.setValue("enableLegacyCallsVoip", null, SettingLevel.DEVICE, true);
             SdkConfig.put({
                 setting_defaults: {
                     [UIFeature.Widgets]: true,
@@ -611,6 +615,7 @@ describe("RoomHeader", () => {
 
         it("calls using legacy or jitsi", async () => {
             const user = userEvent.setup();
+            await SettingsStore.setValue("enableLegacyCallsVoip", null, SettingLevel.DEVICE, true);
             mockRoomMembers(room, 2);
             vi.spyOn(room.currentState, "mayClientSendStateEvent").mockImplementation((key) => {
                 if (key === "im.vector.modular.widgets") return true;
@@ -633,6 +638,7 @@ describe("RoomHeader", () => {
 
         it("calls using legacy or jitsi for large rooms", async () => {
             const user = userEvent.setup();
+            await SettingsStore.setValue("enableLegacyCallsVoip", null, SettingLevel.DEVICE, true);
             mockRoomMembers(room, 3);
 
             vi.spyOn(room.currentState, "mayClientSendStateEvent").mockImplementation((key) => {
@@ -796,7 +802,7 @@ describe("RoomHeader", () => {
             expect(getByLabelText(document.body, _t("voip|get_call_link"))).toBeInTheDocument();
         });
 
-        it("gives the option of element call or legacy calling for video", async () => {
+        it("starts a Matrix call straight away, without asking which kind of call", async () => {
             const user = userEvent.setup();
             mockRoomMembers(room, 2);
             vi.spyOn(room.currentState, "mayClientSendStateEvent").mockImplementation((key) => {
@@ -805,16 +811,24 @@ describe("RoomHeader", () => {
             });
             render(<RoomHeader room={room} />, getWrapper());
 
-            const button = screen.getByRole("button", { name: "Video call" });
-            expect(button).not.toHaveAttribute("aria-disabled", "true");
-            await user.click(button);
-            const elementCallButton = screen.getByRole("menuitem", { name: "Element Call" });
-            const legacyCallButton = screen.getByRole("menuitem", { name: "Legacy Call" });
-            expect(elementCallButton).toBeInTheDocument();
-            expect(legacyCallButton).toBeInTheDocument();
+            const dispatcherSpy = vi.spyOn(dispatcher, "dispatch").mockImplementation(() => {});
+            const placeCallSpy = vi.spyOn(SDKContextClass.instance.legacyCallHandler, "placeCall");
+            for (const name of ["Video call", "Voice call"]) {
+                const button = screen.getByRole("button", { name });
+                expect(button).not.toHaveAttribute("aria-disabled", "true");
+                await user.click(button);
+                expect(screen.queryByRole("menuitem")).not.toBeInTheDocument();
+            }
+            await waitFor(() =>
+                expect(dispatcherSpy).toHaveBeenCalledWith(
+                    expect.objectContaining({ view_call: true, skipLobby: true }),
+                ),
+            );
+            expect(placeCallSpy).not.toHaveBeenCalled();
         });
-        it("gives the option of element call or legacy calling for voice in DM rooms", async () => {
+        it("starts a legacy call straight away when legacy calls are turned on in settings", async () => {
             const user = userEvent.setup();
+            await SettingsStore.setValue("enableLegacyCallsVoip", null, SettingLevel.DEVICE, true);
             mockRoomMembers(room, 2);
             vi.spyOn(room.currentState, "mayClientSendStateEvent").mockImplementation((key) => {
                 if (key === ElementCallMemberEventType.name) return true;
@@ -822,13 +836,10 @@ describe("RoomHeader", () => {
             });
             render(<RoomHeader room={room} />, getWrapper());
 
-            const button = screen.getByRole("button", { name: "Voice call" });
-            expect(button).not.toHaveAttribute("aria-disabled", "true");
-            await user.click(button);
-            const elementCallButton = screen.getByRole("menuitem", { name: "Element Call" });
-            const legacyCallButton = screen.getByRole("menuitem", { name: "Legacy Call" });
-            expect(elementCallButton).toBeInTheDocument();
-            expect(legacyCallButton).toBeInTheDocument();
+            const placeCallSpy = vi.spyOn(SDKContextClass.instance.legacyCallHandler, "placeCall");
+            await user.click(screen.getByRole("button", { name: "Voice call" }));
+            expect(screen.queryByRole("menuitem")).not.toBeInTheDocument();
+            expect(placeCallSpy).toHaveBeenLastCalledWith(room.roomId, CallType.Voice);
         });
     });
 

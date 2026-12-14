@@ -180,8 +180,9 @@ export const useRoomCall = (
         mayCreateElementCallState && serverIsConfiguredForElementCall && mayOpenClosedSlotOrNoSlotExists;
     const shouldEnsureSlotOpen = !hasGroupCall && maySendSlotState && isSlotClosed !== false;
 
-    // The options provided to the RoomHeader.
-    // If there are multiple options, the user will be prompted to choose.
+    // The options provided to the RoomHeader, in order of preference.
+    // Holonet: the call buttons always start a call with the first option, without asking.
+    // Matrix calls come first unless the user turned on legacy calls in settings.
     const callOptions = useMemo((): PlatformCallType[] => {
         const options: PlatformCallType[] = [];
         if (!SdkConfig.get("element_call").disable) {
@@ -201,8 +202,15 @@ export const useRoomCall = (
             // only allow joining the ongoing Element call if there is one.
             return [PlatformCallType.ElementCall];
         }
+        if (enableLegacyCallsVoip) {
+            // Prefer the legacy option (1:1 WebRTC or Jitsi) when the user opted into legacy calls.
+            options.sort(
+                (a, b) => Number(a === PlatformCallType.ElementCall) - Number(b === PlatformCallType.ElementCall),
+            );
+        }
         return options;
     }, [
+        enableLegacyCallsVoip,
         memberCount,
         mayEditWidgets,
         hasJitsiWidget,

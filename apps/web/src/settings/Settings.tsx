@@ -989,7 +989,8 @@ export const SETTINGS: Settings = {
         supportedLevels: LEVELS_DEVICE_ONLY_SETTINGS_WITH_CONFIG,
         displayName: _td("settings|voip|enable_legacy_calls"),
         description: _td("settings|voip|enable_legacy_calls_description"),
-        default: true,
+        // Holonet: Matrix (Element Call) calls are the default. Legacy calls are opt-in.
+        default: false,
     },
     "webRtcAllowPeerToPeer": {
         supportedLevels: LEVELS_DEVICE_ONLY_SETTINGS_WITH_CONFIG,
