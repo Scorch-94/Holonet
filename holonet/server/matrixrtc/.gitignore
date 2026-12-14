@@ -1,2 +1,3 @@
 .env
 lk-jwt-appservice.yaml
+!.env.example
