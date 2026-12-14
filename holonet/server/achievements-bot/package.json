@@ -1,0 +1,20 @@
+{
+    "name": "holonet-achievements-bot",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Counts what people do on the Holonet server and publishes their achievements.",
+    "license": "AGPL-3.0-only OR GPL-3.0-only",
+    "type": "module",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "start": "node src/bot.js",
+        "login": "node src/login.js",
+        "test": "node --test"
+    },
+    "dependencies": {
+        "@matrix-org/matrix-sdk-crypto-nodejs": "0.7.0",
+        "@vector-im/matrix-bot-sdk": "0.12.0"
+    }
+}

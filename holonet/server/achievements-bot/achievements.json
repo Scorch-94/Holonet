@@ -1,0 +1,9 @@
+{
+    "stateEventType": "cloud.trevors.holonet.achievements",
+    "achievements": [
+        { "id": "gifs_5", "stat": "gifsSent", "threshold": 5, "tier": "bronze" },
+        { "id": "gifs_20", "stat": "gifsSent", "threshold": 20, "tier": "silver" },
+        { "id": "gifs_100", "stat": "gifsSent", "threshold": 100, "tier": "gold" },
+        { "id": "gifs_200", "stat": "gifsSent", "threshold": 200, "tier": "holo" }
+    ]
+}
