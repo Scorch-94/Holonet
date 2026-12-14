@@ -7,8 +7,8 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only OR LicenseRef-Element-Com
 Please see LICENSE files in the repository root for full details.
 */
 
-import React, { type JSX, useCallback, useContext, useState } from "react";
-import { Text, Button, IconButton, Menu, MenuItem, Tooltip } from "@vector-im/compound-web";
+import React, { type JSX, useCallback, useContext } from "react";
+import { Text, Button, IconButton, Tooltip } from "@vector-im/compound-web";
 import VideoCallIcon from "@vector-im/compound-design-tokens/assets/web/icons/video-call-solid";
 import ExpandIcon from "@vector-im/compound-design-tokens/assets/web/icons/expand";
 import CollapseIcon from "@vector-im/compound-design-tokens/assets/web/icons/collapse";
@@ -31,7 +31,7 @@ import { useRoomName } from "../../../../hooks/useRoomName.ts";
 import { RightPanelPhases } from "../../../../stores/right-panel/RightPanelStorePhases.ts";
 import { useRoomMemberCount, useRoomMembers } from "../../../../hooks/useRoomMembers.ts";
 import { _t } from "../../../../languageHandler";
-import { getPlatformCallTypeProps, useRoomCall } from "../../../../hooks/room/useRoomCall";
+import { useRoomCall } from "../../../../hooks/room/useRoomCall";
 import { useDocumentPip } from "../../../../hooks/room/useDocumentPip";
 import { useRoomThreadNotifications } from "../../../../hooks/room/useRoomThreadNotifications.ts";
 import { useGlobalNotificationState } from "../../../../hooks/useGlobalNotificationState.ts";
@@ -155,121 +155,25 @@ function RoomHeaderButtons({ room, extraButtons }: { room: Room; extraButtons?: 
         </Tooltip>
     );
 
-    const [videoMenuOpen, setVideoMenuOpen] = useState(false);
-
-    const onVideoOpenChange = useCallback(
-        (newOpen: boolean) => {
-            if (!videoCallDisabledReason) setVideoMenuOpen(newOpen);
-        },
-        [videoCallDisabledReason],
-    );
-
-    const [voiceMenuOpen, setVoiceMenuOpen] = useState(false);
-
-    const onVoiceOpenChange = useCallback(
-        (newOpen: boolean) => {
-            if (!voiceCallDisabledReason) setVoiceMenuOpen(newOpen);
-        },
-        [voiceCallDisabledReason],
-    );
-
+    // Holonet: the call buttons start a call straight away with the preferred call type (Matrix calls,
+    // unless legacy calls are turned on in settings) instead of asking which kind of call to use.
     const startVideoCallButton = (
-        <>
-            {/* Can be either a menu or just a button depending on the number of call options.*/}
-            {callOptions.length > 1 ? (
-                <Menu
-                    open={videoMenuOpen}
-                    onOpenChange={onVideoOpenChange}
-                    title={_t("voip|video_call_using")}
-                    trigger={
-                        <IconButton
-                            disabled={!!videoCallDisabledReason}
-                            aria-label={videoCallDisabledReason ?? _t("voip|video_call")}
-                        >
-                            {videoCallIconWithTooltip}
-                        </IconButton>
-                    }
-                    side="left"
-                    align="start"
-                >
-                    {callOptions.map((option) => {
-                        const { label, children } = getPlatformCallTypeProps(option);
-                        return (
-                            <MenuItem
-                                key={option}
-                                label={label}
-                                aria-label={label}
-                                children={children}
-                                className="mx_RoomHeader_videoCallOption"
-                                onClick={(ev) => {
-                                    setVideoMenuOpen(false);
-                                    videoCallClick(ev, option);
-                                }}
-                                Icon={VideoCallIcon}
-                                onSelect={() => {} /* Dummy handler since we want the click event.*/}
-                            />
-                        );
-                    })}
-                </Menu>
-            ) : (
-                <IconButton
-                    disabled={!!videoCallDisabledReason}
-                    aria-label={videoCallDisabledReason ?? _t("voip|video_call")}
-                    onClick={videoClick}
-                >
-                    {videoCallIconWithTooltip}
-                </IconButton>
-            )}
-        </>
+        <IconButton
+            disabled={!!videoCallDisabledReason}
+            aria-label={videoCallDisabledReason ?? _t("voip|video_call")}
+            onClick={videoClick}
+        >
+            {videoCallIconWithTooltip}
+        </IconButton>
     );
     const startVoiceCallButton = (
-        <>
-            {/* Can be either a menu or just a button depending on the number of call options.*/}
-            {callOptions.length > 1 ? (
-                <Menu
-                    open={voiceMenuOpen}
-                    onOpenChange={onVoiceOpenChange}
-                    title={_t("voip|voice_call_using")}
-                    trigger={
-                        <IconButton
-                            disabled={!!voiceCallDisabledReason}
-                            aria-label={voiceCallDisabledReason ?? _t("voip|voice_call")}
-                        >
-                            {voiceCallIconWithTooltip}
-                        </IconButton>
-                    }
-                    side="left"
-                    align="start"
-                >
-                    {callOptions.map((option) => {
-                        const { label, children } = getPlatformCallTypeProps(option);
-                        return (
-                            <MenuItem
-                                key={option}
-                                label={label}
-                                aria-label={label}
-                                children={children}
-                                className="mx_RoomHeader_videoCallOption"
-                                onClick={(ev) => {
-                                    setVoiceMenuOpen(false);
-                                    voiceCallClick(ev, option);
-                                }}
-                                Icon={VoiceCallIcon}
-                                onSelect={() => {} /* Dummy handler since we want the click event.*/}
-                            />
-                        );
-                    })}
-                </Menu>
-            ) : (
-                <IconButton
-                    disabled={!!voiceCallDisabledReason}
-                    aria-label={voiceCallDisabledReason ?? _t("voip|voice_call")}
-                    onClick={voiceClick}
-                >
-                    {voiceCallIconWithTooltip}
-                </IconButton>
-            )}
-        </>
+        <IconButton
+            disabled={!!voiceCallDisabledReason}
+            aria-label={voiceCallDisabledReason ?? _t("voip|voice_call")}
+            onClick={voiceClick}
+        >
+            {voiceCallIconWithTooltip}
+        </IconButton>
     );
 
     const closeLobbyButton = (

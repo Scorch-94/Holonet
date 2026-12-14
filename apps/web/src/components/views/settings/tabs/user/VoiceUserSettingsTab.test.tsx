@@ -17,6 +17,8 @@ import { flushPromises } from "test-utils";
 
 import VoiceUserSettingsTab from "./VoiceUserSettingsTab";
 import MediaDeviceHandler, { type IMediaDevices, MediaDeviceKindEnum } from "../../../../../MediaDeviceHandler";
+import SettingsStore from "../../../../../settings/SettingsStore";
+import { SettingLevel } from "../../../../../settings/SettingLevel";
 
 vi.mock("../../../../../MediaDeviceHandler");
 const MediaDeviceHandlerMock = vi.mocked(MediaDeviceHandler);
@@ -48,8 +50,10 @@ describe("<VoiceUserSettingsTab />", () => {
         [MediaDeviceKindEnum.VideoInput]: [videoIn1, videoIn2],
     } as unknown as IMediaDevices;
 
-    beforeEach(() => {
+    beforeEach(async () => {
         vi.clearAllMocks();
+        // These tests cover the legacy call settings, which only show when legacy calls are turned on.
+        await SettingsStore.setValue("enableLegacyCallsVoip", null, SettingLevel.DEVICE, true);
         MediaDeviceHandlerMock.hasAnyLabeledDevices.mockResolvedValue(true);
         MediaDeviceHandlerMock.getDevices.mockResolvedValue(defaultMediaDevices);
         MediaDeviceHandlerMock.getVideoInput.mockReturnValue(videoIn1.deviceId);
@@ -58,6 +62,10 @@ describe("<VoiceUserSettingsTab />", () => {
         vi.spyOn(MediaDeviceHandlerMock, "instance", "get").mockReturnValue({
             setDevice: vi.fn().mockResolvedValue(undefined),
         });
+    });
+
+    it("has legacy calls turned off by default, so calls use Matrix", () => {
+        expect(SettingsStore.getDefaultValue("enableLegacyCallsVoip")).toBe(false);
     });
 
     describe("devices", () => {

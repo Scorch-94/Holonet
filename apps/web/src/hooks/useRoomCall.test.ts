@@ -61,7 +61,9 @@ describe("useRoomCall", () => {
         roomViewStore: mockRoomViewStore,
     } as unknown as RoomContextType;
 
-    beforeEach(() => {
+    beforeEach(async () => {
+        // Most of these tests cover choosing between Matrix and legacy calls, so turn legacy calls on.
+        await SettingsStore.setValue("enableLegacyCallsVoip", null, SettingLevel.DEVICE, true);
         const callHandler = {
             getCallForRoom: vi.fn().mockReturnValue(null),
             isCallSidebarShown: vi.fn().mockReturnValue(true),
@@ -75,7 +77,8 @@ describe("useRoomCall", () => {
         );
     });
 
-    afterEach(() => {
+    afterEach(async () => {
+        await SettingsStore.setValue("enableLegacyCallsVoip", null, SettingLevel.DEVICE, null);
         vi.restoreAllMocks();
         vi.mocked(placeCall).mockClear();
     });
@@ -117,7 +120,7 @@ describe("useRoomCall", () => {
 
             const { result } = render();
             await waitFor(() =>
-                expect(result.current.callOptions).toEqual([PlatformCallType.ElementCall, PlatformCallType.LegacyCall]),
+                expect(result.current.callOptions).toEqual([PlatformCallType.LegacyCall, PlatformCallType.ElementCall]),
             );
         });
 
@@ -129,7 +132,7 @@ describe("useRoomCall", () => {
 
             const { result } = render();
             await waitFor(() =>
-                expect(result.current.callOptions).toEqual([PlatformCallType.ElementCall, PlatformCallType.LegacyCall]),
+                expect(result.current.callOptions).toEqual([PlatformCallType.LegacyCall, PlatformCallType.ElementCall]),
             );
         });
 
@@ -143,7 +146,7 @@ describe("useRoomCall", () => {
             await setupAsyncStoreWithClient(CallStore.instance, client);
             const { result } = render();
             await waitFor(() =>
-                expect(result.current.callOptions).toEqual([PlatformCallType.ElementCall, PlatformCallType.LegacyCall]),
+                expect(result.current.callOptions).toEqual([PlatformCallType.LegacyCall, PlatformCallType.ElementCall]),
             );
         });
         it("Ensure handler reacts to transport changes", async () => {
@@ -164,7 +167,7 @@ describe("useRoomCall", () => {
 
             await setupAsyncStoreWithClient(CallStore.instance, client);
             await waitFor(() =>
-                expect(result.current.callOptions).toEqual([PlatformCallType.ElementCall, PlatformCallType.LegacyCall]),
+                expect(result.current.callOptions).toEqual([PlatformCallType.LegacyCall, PlatformCallType.ElementCall]),
             );
         });
     });
@@ -325,6 +328,18 @@ describe("useRoomCall", () => {
                 expect(createDialog).toHaveBeenCalled();
                 expect(placeCall).not.toHaveBeenCalled();
             });
+        });
+    });
+
+    describe("Matrix calls by default", () => {
+        it("offers only Matrix calls when legacy calls are off", async () => {
+            await SettingsStore.setValue("enableLegacyCallsVoip", null, SettingLevel.DEVICE, false);
+            vi.mocked(client.cachedRtcTransports.get).mockReturnValue([
+                { type: "livekit", livekit_service_url: "https://example.org" },
+            ]);
+            await setupAsyncStoreWithClient(CallStore.instance, client);
+            const { result } = render();
+            await waitFor(() => expect(result.current.callOptions).toEqual([PlatformCallType.ElementCall]));
         });
     });
 });
