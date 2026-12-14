@@ -14,6 +14,7 @@ import type { EncryptedFile } from "matrix-js-sdk/src/types";
 import type { EmptyObject, IContent } from "matrix-js-sdk/src/matrix";
 import type { DeviceClientInformation } from "../utils/device/types.ts";
 import type { UserWidget } from "../utils/WidgetUtils-types.ts";
+import type { AchievementRecord } from "../holonet/achievements.ts";
 import { type MediaPreviewConfig } from "./media_preview.ts";
 import { type INVITE_RULES_ACCOUNT_DATA_TYPE, type InviteConfigAccountData } from "./invite-rules.ts";
 
@@ -43,6 +44,8 @@ declare module "matrix-js-sdk/src/types" {
 
         // Element custom state events
         "im.vector.web.settings": Record<string, any>;
+        // Holonet achievement progress, kept by the achievements bot (state key = user id)
+        "cloud.trevors.holonet.achievements": AchievementRecord;
         "org.matrix.room.preview_urls": { disable: boolean };
 
         // XXX unspecced usages of `m.room.*` events

@@ -1,0 +1,99 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+.mx_AchievementsUserSettingsTab_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--cpd-space-3x);
+}
+
+.mx_AchievementsUserSettingsTab_item {
+    display: flex;
+    align-items: center;
+    gap: var(--cpd-space-4x);
+    padding: var(--cpd-space-3x) var(--cpd-space-4x);
+    border: 1px solid var(--cpd-color-border-interactive-secondary);
+    border-radius: var(--cpd-space-3x);
+
+    --achievement-colour: #b0713c;
+}
+
+.mx_AchievementsUserSettingsTab_item_silver {
+    --achievement-colour: #9aa4ad;
+}
+
+.mx_AchievementsUserSettingsTab_item_gold {
+    --achievement-colour: #d4a017;
+}
+
+.mx_AchievementsUserSettingsTab_item_holo {
+    --achievement-colour: #3fb8e8;
+}
+
+.mx_AchievementsUserSettingsTab_badge {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: var(--cpd-font-body-md-semibold);
+    color: #fff;
+    background: var(--achievement-colour);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--achievement-colour) 35%, transparent);
+}
+
+.mx_AchievementsUserSettingsTab_item_holo .mx_AchievementsUserSettingsTab_badge {
+    background: linear-gradient(135deg, #3fb8e8, #9b6cf0, #3fe8b5);
+}
+
+.mx_AchievementsUserSettingsTab_item_locked .mx_AchievementsUserSettingsTab_badge {
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+.mx_AchievementsUserSettingsTab_details {
+    flex: 1;
+    min-width: 0;
+}
+
+.mx_AchievementsUserSettingsTab_name {
+    font: var(--cpd-font-body-md-semibold);
+    color: var(--cpd-color-text-primary);
+    display: flex;
+    gap: var(--cpd-space-2x);
+    align-items: baseline;
+}
+
+.mx_AchievementsUserSettingsTab_tier {
+    font: var(--cpd-font-body-xs-medium);
+    color: var(--achievement-colour);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.mx_AchievementsUserSettingsTab_description,
+.mx_AchievementsUserSettingsTab_status {
+    font: var(--cpd-font-body-sm-regular);
+    color: var(--cpd-color-text-secondary);
+}
+
+.mx_AchievementsUserSettingsTab_status {
+    display: flex;
+    align-items: center;
+    gap: var(--cpd-space-2x);
+    margin-top: var(--cpd-space-1x);
+
+    .mx_ProgressBar {
+        flex: 1;
+        max-width: 200px;
+    }
+}

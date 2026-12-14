@@ -86,6 +86,7 @@
             "#support-empire:trevors.cloud"
         ]
     },
+    "holonet_achievements_room": "#achievements:trevors.cloud",
     "branding": {
         "auth_header_logo_url": "vector-icons/holonet-logo.svg",
         "logo_link_url": "https://signup.trevors.cloud",

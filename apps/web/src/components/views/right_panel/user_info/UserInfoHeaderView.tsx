@@ -17,6 +17,7 @@ import PresenceLabel from "../../rooms/PresenceLabel";
 import CopyableText from "../../elements/CopyableText";
 import { UserInfoHeaderVerificationView } from "./UserInfoHeaderVerificationView";
 import { useUserStatus } from "../../../../hooks/useUserStatus";
+import { UserInfoAchievementsView } from "./UserInfoAchievementsView";
 
 export interface UserInfoHeaderViewProps {
     member: Member;
@@ -92,6 +93,7 @@ export const UserInfoHeaderView: React.FC<UserInfoHeaderViewProps> = ({
                             {vm.userIdentifier}
                         </CopyableText>
                     </Text>
+                    <UserInfoAchievementsView userId={member.userId} />
                 </Flex>
                 {!hideVerificationSection && <UserInfoHeaderVerificationView member={member} devices={devices} />}
             </Container>

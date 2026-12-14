@@ -34,6 +34,12 @@ export interface ConfigOptions extends WebConfigJson {
         /** Room ids (`!id:server`) or aliases (`#alias:server`) of the rooms to put in the section. */
         rooms: string[];
     };
+
+    /**
+     * Holonet: alias (or id) of the world-readable room where the achievements bot keeps everyone's
+     * progress, e.g. `#achievements:trevors.cloud`. Achievements are hidden when unset.
+     */
+    holonet_achievements_room?: string;
 }
 
 /**
