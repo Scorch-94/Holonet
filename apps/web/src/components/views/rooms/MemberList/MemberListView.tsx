@@ -16,7 +16,7 @@ import {
 } from "../../../viewmodels/memberlist/MemberListViewModel";
 import { RoomMemberTileView } from "./tiles/RoomMemberTileView";
 import { MemberListHeadingView } from "./MemberListHeadingView";
-import { isMemberListHeading } from "../../../../holocord/memberGroups";
+import { isMemberListHeading } from "../../../../holonet/memberGroups";
 import { ThreePidInviteTileView } from "./tiles/ThreePidInviteTileView";
 import { MemberListHeaderView } from "./MemberListHeaderView";
 import BaseCard from "../../right_panel/BaseCard";
@@ -28,7 +28,7 @@ interface IProps {
 }
 
 /**
- * Height of a single member list item. Holocord: compact rows; group headings use the same height.
+ * Height of a single member list item. Holonet: compact rows; group headings use the same height.
  */
 const MEMBER_LIST_ITEM_HEIGHT = 44;
 /**
@@ -41,7 +41,7 @@ const MemberListView: React.FC<IProps> = (props: IProps) => {
     const vm = useMemberListViewModel(props.roomId);
     const { isPresenceEnabled, memberCount, members } = vm;
 
-    // Holocord: each member's position among the members, not counting the group headings
+    // Holonet: each member's position among the members, not counting the group headings
     const memberIndexes = useMemo(() => {
         const indexes = new Map<MemberWithSeparator, number>();
         let position = 0;

@@ -71,7 +71,8 @@
                     "--cpd-color-bg-accent-rest": "#7c6cf2"
                 }
             }
-        ]
+        ],
+        "useCompactLayout": true
     },
     "element_call": {
         "brand": "Element Call",

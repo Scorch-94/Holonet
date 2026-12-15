@@ -7,7 +7,7 @@ Please see LICENSE files in the repository root for full details.
 
 import { toPresenceBadgeState } from "../components/views/avatars/PresenceBadge";
 
-/** The groups Holocord's member list is split into, in display order. */
+/** The groups Holonet's member list is split into, in display order. */
 export type MemberGroup = "online" | "away" | "offline" | "members" | "invited";
 
 /** A heading row in the member list, naming a group and how many people are in it. */

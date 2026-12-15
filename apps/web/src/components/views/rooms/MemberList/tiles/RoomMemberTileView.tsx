@@ -19,7 +19,7 @@ import { InvitedIconView } from "./common/InvitedIconView";
 import { type MemberWithSeparator } from "../../../../viewmodels/memberlist/MemberListViewModel";
 import { DisambiguatedProfileViewModel } from "../../../../../viewmodels/room/timeline/event-tile/DisambiguatedProfileViewModel";
 import { useUserStatus } from "../../../../../hooks/useUserStatus";
-import { getPresenceGroup } from "../../../../../holocord/memberGroups";
+import { getPresenceGroup } from "../../../../../holonet/memberGroups";
 
 interface IProps {
     /**
@@ -28,7 +28,7 @@ interface IProps {
     item: MemberWithSeparator;
     member: RoomMember;
     index: number;
-    /** Holocord: the member's position among the members, not counting headings. Defaults to `index`. */
+    /** Holonet: the member's position among the members, not counting headings. Defaults to `index`. */
     memberIndex?: number;
     memberCount: number;
     showPresence?: boolean;

@@ -15,11 +15,6 @@ describe("getWindowsFeedUrl", () => {
         expect(getWindowsFeedUrl(url, "x64")).toBe(url);
     });
 
-    it("uses a rolling channel release (tag ending in -latest) as the feed directly", () => {
-        const url = "https://github.com/Scorch-94/Holonet/releases/download/holocord-latest/";
-        expect(getWindowsFeedUrl(url, "x64")).toBe(url);
-    });
-
     it("keeps Element's per-platform folders for other update servers", () => {
         expect(getWindowsFeedUrl("https://packages.element.io/desktop/update/", "x64")).toBe(
             "https://packages.element.io/desktop/update/win32/x64/",

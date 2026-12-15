@@ -24,10 +24,10 @@ import { tagRoom } from "../../utils/room/tagRoom.ts";
 export const CHATS_TAG = "chats";
 
 /**
- * Holocord: tag of the Voice rooms section. Voice rooms (see isVoiceRoom) are put in it automatically,
+ * Holonet: tag of the Voice rooms section. Voice rooms (see isVoiceRoom) are put in it automatically,
  * so it never comes from a room tag and rooms can't be moved into it.
  */
-export const VOICE_TAG = "holocord.voice";
+export const VOICE_TAG = "holonet.voice";
 
 /**
  * Prefix for custom section tags.
@@ -235,7 +235,7 @@ export function getOrderedReorderableSections(): ReorderableSection[] {
 export function getOrderedSectionTags(): string[] {
     const showPeopleSection = SettingsStore.getValue("RoomList.showPeopleSection");
     const reorderable = getOrderedReorderableSections().filter((tag) => showPeopleSection || tag !== DefaultTagID.DM);
-    // Holocord: voice rooms come after the text rooms, like voice channels
+    // Holonet: voice rooms come after the text rooms, like voice channels
     return [DefaultTagID.Invite, DefaultTagID.Favourite, ...reorderable, VOICE_TAG, DefaultTagID.LowPriority];
 }
 

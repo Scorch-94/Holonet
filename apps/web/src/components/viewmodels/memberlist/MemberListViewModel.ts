@@ -38,7 +38,7 @@ import { type ThreePIDInvite } from "../../../models/rooms/ThreePIDInvite";
 import { type XOR } from "../../../@types/common";
 import { useTypedEventEmitter } from "../../../hooks/useEventEmitter";
 import { useRoomMemberCount } from "../../../hooks/useRoomMembers";
-import { groupByPresence, type MemberListHeading } from "../../../holocord/memberGroups";
+import { groupByPresence, type MemberListHeading } from "../../../holonet/memberGroups";
 
 type Member = XOR<{ member: RoomMember }, { threePidInvite: ThreePIDInvite }>;
 
@@ -98,7 +98,7 @@ export function sdkRoomMemberToRoomMember(member: SdkRoomMember): Member {
 }
 
 export const SEPARATOR = "SEPARATOR";
-/** Holocord: the list also holds headings for the Online, Away, Offline and Invited groups. */
+/** Holonet: the list also holds headings for the Online, Away, Offline and Invited groups. */
 export type MemberWithSeparator = Member | typeof SEPARATOR | MemberListHeading;
 
 /** The key a heading is stored under in the member map. */
@@ -150,7 +150,7 @@ export function useMemberListViewModel(roomId: string): MemberListViewState {
 
                     const newMemberMap = new Map<string, MemberWithSeparator>();
 
-                    // Holocord: first the joined room members, grouped into Online, Away and Offline
+                    // Holonet: first the joined room members, grouped into Online, Away and Offline
                     const joined = joinedSdk.map((member) => ({
                         member,
                         roomMember: sdkRoomMemberToRoomMember(member),

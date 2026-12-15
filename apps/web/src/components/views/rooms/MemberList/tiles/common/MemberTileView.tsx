@@ -22,7 +22,7 @@ interface Props {
     iconJsx?: JSX.Element;
     tabIndex?: number;
     focused?: boolean;
-    /** Holocord: fade the tile, for members who are offline. */
+    /** Holonet: fade the tile, for members who are offline. */
     dimmed?: boolean;
 }
 

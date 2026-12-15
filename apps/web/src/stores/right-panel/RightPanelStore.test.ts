@@ -77,7 +77,7 @@ describe("RightPanelStore", () => {
         });
         it("is false if a room other than the current room is open", async () => {
             await viewRoom("!1:example.org");
-            // Holocord: close the member list the current room opens with
+            // Holonet: close the member list the current room opens with
             store.togglePanel("!1:example.org");
             setCard("!2:example.org", RightPanelPhases.RoomSummary);
             expect(store.isOpen).toEqual(false);
@@ -89,7 +89,7 @@ describe("RightPanelStore", () => {
         });
     });
 
-    describe("Holocord: default panel", () => {
+    describe("Holonet: default panel", () => {
         it("opens the member list in a room with no saved panel", async () => {
             await viewRoom("!1:example.org");
             expect(store.isOpen).toEqual(true);
@@ -114,7 +114,7 @@ describe("RightPanelStore", () => {
         it("does not show another room's card", async () => {
             await viewRoom("!1:example.org");
             setCard("!2:example.org", RightPanelPhases.RoomSummary);
-            // Holocord: the current room keeps the member list it opens with
+            // Holonet: the current room keeps the member list it opens with
             expect(store.currentCard.phase).toEqual(RightPanelPhases.MemberList);
         });
         it("reflects the phase of the current room", async () => {

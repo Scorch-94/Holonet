@@ -8,15 +8,15 @@ Please see LICENSE files in the repository root for full details.
 import { describe, expect, it, vi } from "vitest";
 import { type MatrixClient, MatrixEvent, Room } from "matrix-js-sdk/src/matrix";
 
-import { isVoiceRoom, setVoiceRoom, VOICE_ROOM_EVENT_TYPE } from "./voiceRooms";
+import { isVoiceRoom, LEGACY_VOICE_ROOM_EVENT_TYPE, setVoiceRoom, VOICE_ROOM_EVENT_TYPE } from "./voiceRooms";
 
-function makeRoom(content?: object): Room {
+function makeRoom(content?: object, type: string = VOICE_ROOM_EVENT_TYPE): Room {
     const client = { getUserId: () => "@me:example.org" } as unknown as MatrixClient;
     const room = new Room("!room:example.org", client, "@me:example.org");
     if (content) {
         room.currentState.setStateEvents([
             new MatrixEvent({
-                type: VOICE_ROOM_EVENT_TYPE,
+                type,
                 state_key: "",
                 content,
                 room_id: room.roomId,
@@ -40,6 +40,26 @@ describe("isVoiceRoom", () => {
     it("is false when the marker was turned off", () => {
         expect(isVoiceRoom(makeRoom({ enabled: false }))).toBe(false);
         expect(isVoiceRoom(makeRoom({}))).toBe(false);
+    });
+
+    it("still reads the marker set by the Holocord test builds", () => {
+        expect(isVoiceRoom(makeRoom({ enabled: true }, LEGACY_VOICE_ROOM_EVENT_TYPE))).toBe(true);
+        expect(isVoiceRoom(makeRoom({ enabled: false }, LEGACY_VOICE_ROOM_EVENT_TYPE))).toBe(false);
+    });
+
+    it("lets the current marker override the Holocord one", () => {
+        const room = makeRoom({ enabled: true }, LEGACY_VOICE_ROOM_EVENT_TYPE);
+        room.currentState.setStateEvents([
+            new MatrixEvent({
+                type: VOICE_ROOM_EVENT_TYPE,
+                state_key: "",
+                content: { enabled: false },
+                room_id: room.roomId,
+                sender: "@admin:example.org",
+                event_id: "$voice2",
+            }),
+        ]);
+        expect(isVoiceRoom(room)).toBe(false);
     });
 
     it("is true for video rooms", () => {

@@ -102,7 +102,7 @@ export enum CallEvent {
     Close = "close",
     Destroy = "destroy",
     CallTypeChanged = "call_type_changed",
-    /** Holocord: Element Call reported whether the microphone is on. */
+    /** Holonet: Element Call reported whether the microphone is on. */
     MicrophoneChanged = "microphone_changed",
 }
 
@@ -1192,17 +1192,17 @@ export class ElementCall extends Call {
 
     /** Element Call reports its mute state (`HostBridge.notifyDeviceMute` / `io.element.device_mute`). */
     public handleDeviceMute(state?: DeviceMuteState): void {
-        // Holocord: remember whether the microphone is on, for the status bar's mute button
+        // Holonet: remember whether the microphone is on, for the status bar's mute button
         if (typeof state?.audio_enabled !== "boolean") return;
         this.microphoneEnabled = state.audio_enabled;
         this.emit(CallEvent.MicrophoneChanged, state.audio_enabled);
     }
 
-    /** Holocord: whether Element Call last said the microphone is on; null until it says. */
+    /** Holonet: whether Element Call last said the microphone is on; null until it says. */
     public microphoneEnabled: boolean | null = null;
 
     /**
-     * Holocord: asks Element Call to turn the microphone on or off.
+     * Holonet: asks Element Call to turn the microphone on or off.
      * @param enabled - Whether the microphone should be on.
      */
     public async setMicrophoneEnabled(enabled: boolean): Promise<void> {

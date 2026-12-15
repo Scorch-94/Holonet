@@ -1295,7 +1295,7 @@
         "sending": "Sending",
         "sent": "Sent"
     },
-    "holocord_status_bar": {
+    "holonet_status_bar": {
         "away": "Away",
         "busy": "Do not disturb",
         "deafen": "Deafen",
@@ -3123,10 +3123,6 @@
         "help": "Displays list of commands with usages and descriptions",
         "help_dialog_title": "Command Help",
         "holdcall": "Places the call in the current room on hold",
-        "holocord_voiceroom": {
-            "description": "Makes this room a voice room (\"on\") or an ordinary room (\"off\"). Voice rooms have their own section in the room list, and clicking one joins its call.",
-            "usage": "Use \"/voiceroom on\" to make this a voice room, or \"/voiceroom off\" to make it an ordinary room."
-        },
         "holonet_callbanner": {
             "description": "Sets the GIF or image shown above the people in this room's call. Use \"clear\" to remove it.",
             "download_failed": "Couldn't download that image. Try a direct link to the GIF or image file.",
@@ -3146,6 +3142,10 @@
             "too_large": "That sound is too large. Use one under 2 MB.",
             "unknown_sound": "This room has no sound called \"%(name)s\". Use /sound list to see its sounds.",
             "usage": "Use /sound <name>, /sound list, /sound add <name> <link> (https:// or mxc://), or /sound remove <name>."
+        },
+        "holonet_voiceroom": {
+            "description": "Makes this room a voice room (\"on\") or an ordinary room (\"off\"). Voice rooms have their own section in the room list, and clicking one joins its call.",
+            "usage": "Use \"/voiceroom on\" to make this a voice room, or \"/voiceroom off\" to make it an ordinary room."
         },
         "html": "Sends a message as html, without interpreting it as markdown",
         "ignore": "Ignores a user, hiding their messages from you",

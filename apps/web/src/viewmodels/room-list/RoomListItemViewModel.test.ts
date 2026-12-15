@@ -604,7 +604,7 @@ describe("RoomListItemViewModel", () => {
             });
         });
 
-        it("Holocord: joins the call with the microphone when opening a voice room", () => {
+        it("Holonet: joins the call with the microphone when opening a voice room", () => {
             vi.spyOn(room, "isCallRoom").mockReturnValue(true);
             viewModel = new RoomListItemViewModel({ room, client: matrixClient });
 

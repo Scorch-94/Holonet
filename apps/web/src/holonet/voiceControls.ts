@@ -21,7 +21,7 @@ type EventMap = { [VoiceControlsEvent.Change]: () => void };
 const DEAFEN_RESCAN_MS = 1000;
 
 /**
- * Holocord: the mute and deafen buttons of the status bar.
+ * Holonet: the mute and deafen buttons of the status bar.
  *
  * They can be set before joining a call, and apply to every call you're connected to:
  * - mute turns your microphone off;
@@ -106,7 +106,7 @@ export class VoiceControls extends TypedEventEmitter<VoiceControlsEvent, EventMa
         if (!(call instanceof ElementCall)) return;
         const enabled = !this.microphoneOff;
         if (call.microphoneEnabled === enabled) return;
-        call.setMicrophoneEnabled(enabled).catch((e) => logger.warn("Holocord: could not change the microphone", e));
+        call.setMicrophoneEnabled(enabled).catch((e) => logger.warn("Holonet: could not change the microphone", e));
     }
 
     private applySound(): void {

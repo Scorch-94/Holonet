@@ -25,7 +25,7 @@ import { OwnProfileStore } from "../../../../stores/OwnProfileStore";
 import { UPDATE_EVENT } from "../../../../stores/AsyncStore";
 import BaseAvatar from "../../avatars/BaseAvatar";
 import { PresenceBadge, toPresenceBadgeState } from "../../avatars/PresenceBadge";
-import { VoiceControls, VoiceControlsEvent } from "../../../../holocord/voiceControls";
+import { VoiceControls, VoiceControlsEvent } from "../../../../holonet/voiceControls";
 import { CallStore } from "../../../../stores/CallStore";
 import defaultDispatcher from "../../../../dispatcher/dispatcher";
 import { Action } from "../../../../dispatcher/actions";
@@ -50,11 +50,11 @@ function useVoiceControls(controls: VoiceControls): { muted: boolean; deafened: 
 }
 
 /**
- * Holocord: the bar at the bottom of the room list with your avatar, name and presence, plus buttons
+ * Holonet: the bar at the bottom of the room list with your avatar, name and presence, plus buttons
  * to mute, deafen and open settings. While you're in a call it also says which room you're connected
  * to, with a button to leave.
  */
-export function HolocordStatusBar(): JSX.Element {
+export function HolonetStatusBar(): JSX.Element {
     const client = useMatrixClientContext();
     const userId = client.getSafeUserId();
     const controls = VoiceControls.instance;
@@ -75,48 +75,48 @@ export function HolocordStatusBar(): JSX.Element {
 
     const connectedRoom = inCall ? client.getRoom([...CallStore.instance.connectedCalls][0]?.roomId)?.name : undefined;
 
-    const presenceLabel = presence ? _t(`holocord_status_bar|${presence === "unavailable" ? "away" : presence}`) : "";
-    const muteLabel = muted ? _t("holocord_status_bar|unmute") : _t("holocord_status_bar|mute");
-    const deafenLabel = deafened ? _t("holocord_status_bar|undeafen") : _t("holocord_status_bar|deafen");
+    const presenceLabel = presence ? _t(`holonet_status_bar|${presence === "unavailable" ? "away" : presence}`) : "";
+    const muteLabel = muted ? _t("holonet_status_bar|unmute") : _t("holonet_status_bar|mute");
+    const deafenLabel = deafened ? _t("holonet_status_bar|undeafen") : _t("holonet_status_bar|deafen");
 
     return (
-        <div className="mx_HolocordStatusBar" role="region" aria-label={_t("holocord_status_bar|label")}>
+        <div className="mx_HolonetStatusBar" role="region" aria-label={_t("holonet_status_bar|label")}>
             {inCall && (
-                <div className="mx_HolocordStatusBar_voice">
-                    <div className="mx_HolocordStatusBar_voiceText">
-                        <span className="mx_HolocordStatusBar_voiceTitle">
-                            {_t("holocord_status_bar|voice_connected")}
+                <div className="mx_HolonetStatusBar_voice">
+                    <div className="mx_HolonetStatusBar_voiceText">
+                        <span className="mx_HolonetStatusBar_voiceTitle">
+                            {_t("holonet_status_bar|voice_connected")}
                         </span>
-                        <span className="mx_HolocordStatusBar_voiceRoom">{connectedRoom}</span>
+                        <span className="mx_HolonetStatusBar_voiceRoom">{connectedRoom}</span>
                     </div>
-                    <Tooltip label={_t("holocord_status_bar|disconnect")}>
+                    <Tooltip label={_t("holonet_status_bar|disconnect")}>
                         <IconButton
                             size="32px"
                             destructive
                             onClick={() => void controls.disconnect()}
-                            aria-label={_t("holocord_status_bar|disconnect")}
+                            aria-label={_t("holonet_status_bar|disconnect")}
                         >
                             <EndCallIcon />
                         </IconButton>
                     </Tooltip>
                 </div>
             )}
-            <div className="mx_HolocordStatusBar_user">
-                <div className="mx_HolocordStatusBar_avatar">
+            <div className="mx_HolonetStatusBar_user">
+                <div className="mx_HolonetStatusBar_avatar">
                     <BaseAvatar name={displayName} idName={userId} url={avatarUrl} size="32px" />
-                    {presence && <PresenceBadge state={presence} size={12} className="mx_HolocordStatusBar_presence" />}
+                    {presence && <PresenceBadge state={presence} size={12} className="mx_HolonetStatusBar_presence" />}
                 </div>
-                <div className="mx_HolocordStatusBar_names">
-                    <span className="mx_HolocordStatusBar_name" title={userId}>
+                <div className="mx_HolonetStatusBar_names">
+                    <span className="mx_HolonetStatusBar_name" title={userId}>
                         {displayName}
                     </span>
-                    <span className="mx_HolocordStatusBar_presenceText">{presenceLabel}</span>
+                    <span className="mx_HolonetStatusBar_presenceText">{presenceLabel}</span>
                 </div>
-                <div className="mx_HolocordStatusBar_buttons">
+                <div className="mx_HolonetStatusBar_buttons">
                     <Tooltip label={muteLabel}>
                         <IconButton
                             size="32px"
-                            className={classNames({ mx_HolocordStatusBar_off: muted })}
+                            className={classNames({ mx_HolonetStatusBar_off: muted })}
                             onClick={() => controls.toggleMute()}
                             aria-label={muteLabel}
                             aria-pressed={muted}
@@ -127,7 +127,7 @@ export function HolocordStatusBar(): JSX.Element {
                     <Tooltip label={deafenLabel}>
                         <IconButton
                             size="32px"
-                            className={classNames({ mx_HolocordStatusBar_off: deafened })}
+                            className={classNames({ mx_HolonetStatusBar_off: deafened })}
                             onClick={() => controls.toggleDeafen()}
                             aria-label={deafenLabel}
                             aria-pressed={deafened}
@@ -135,11 +135,11 @@ export function HolocordStatusBar(): JSX.Element {
                             {deafened ? <HeadphonesOffSolidIcon /> : <HeadphonesSolidIcon />}
                         </IconButton>
                     </Tooltip>
-                    <Tooltip label={_t("holocord_status_bar|settings")}>
+                    <Tooltip label={_t("holonet_status_bar|settings")}>
                         <IconButton
                             size="32px"
                             onClick={() => defaultDispatcher.dispatch({ action: Action.ViewUserSettings })}
-                            aria-label={_t("holocord_status_bar|settings")}
+                            aria-label={_t("holonet_status_bar|settings")}
                         >
                             <SettingsSolidIcon />
                         </IconButton>

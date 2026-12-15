@@ -13,7 +13,7 @@ import { KnownMembership, type MatrixClient, MatrixEvent, Room } from "matrix-js
 import { SectionFilter } from "./SectionFilter";
 import { CHATS_TAG, VOICE_TAG } from "../../section";
 import { DefaultTagID } from "../tag";
-import { VOICE_ROOM_EVENT_TYPE } from "../../../../holocord/voiceRooms";
+import { VOICE_ROOM_EVENT_TYPE } from "../../../../holonet/voiceRooms";
 
 function makeRoom(id: string, { voice = false, tags = {} as Room["tags"] } = {}): Room {
     const client = { getUserId: () => "@me:example.org" } as unknown as MatrixClient;
@@ -35,7 +35,7 @@ function makeRoom(id: string, { voice = false, tags = {} as Room["tags"] } = {})
     return room;
 }
 
-describe("SectionFilter (Holocord voice rooms)", () => {
+describe("SectionFilter (Holonet voice rooms)", () => {
     const tags = [DefaultTagID.Invite, DefaultTagID.Favourite, CHATS_TAG, VOICE_TAG, DefaultTagID.LowPriority];
 
     it("puts voice rooms in the Voice rooms section", () => {

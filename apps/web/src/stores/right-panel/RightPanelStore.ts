@@ -331,7 +331,7 @@ export default class RightPanelStore extends ReadyWatchingStore {
                 this.byRoom[this.viewedRoomId] =
                     this.byRoom[this.viewedRoomId] ??
                     convertToStatePanel(SettingsStore.getValue("RightPanel.phases", this.viewedRoomId), room) ??
-                    // Holocord: rooms show the member list until the user closes it or opens something else
+                    // Holonet: rooms show the member list until the user closes it or opens something else
                     (room.isSpaceRoom()
                         ? undefined
                         : {

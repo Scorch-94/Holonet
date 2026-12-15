@@ -13,17 +13,17 @@ import { render, screen } from "test-utils-rtl";
 import { clientAndSDKContextRenderOptions, createTestClient, TestSDKContext } from "test-utils";
 import userEvent from "@testing-library/user-event";
 
-import { HolocordStatusBar } from "./HolocordStatusBar";
-import { VoiceControls } from "../../../../holocord/voiceControls";
+import { HolonetStatusBar } from "./HolonetStatusBar";
+import { VoiceControls } from "../../../../holonet/voiceControls";
 import defaultDispatcher from "../../../../dispatcher/dispatcher";
 import { Action } from "../../../../dispatcher/actions";
 
-describe("<HolocordStatusBar />", () => {
+describe("<HolonetStatusBar />", () => {
     const client = createTestClient();
     const sdkContext = new TestSDKContext();
     sdkContext._client = client;
 
-    const renderBar = () => render(<HolocordStatusBar />, clientAndSDKContextRenderOptions(client, sdkContext));
+    const renderBar = () => render(<HolonetStatusBar />, clientAndSDKContextRenderOptions(client, sdkContext));
 
     afterEach(() => VoiceControls.instance.destroy());
 

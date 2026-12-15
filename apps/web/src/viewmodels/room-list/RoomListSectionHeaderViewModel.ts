@@ -45,7 +45,7 @@ import throttle from "lodash/throttle";
 function getAcceptedRoomKind(tag: string): AcceptedRoomKind {
     // Membership decides what is in the Invites section, so rooms can't be moved into it
     if (tag === DefaultTagID.Invite) return "none";
-    // Holocord: the room's voice room setting decides what is in the Voice rooms section
+    // Holonet: the room's voice room setting decides what is in the Voice rooms section
     if (tag === VOICE_TAG) return "none";
     if (tag === DefaultTagID.DM) return "dm";
     if (tag === CHATS_TAG) {

@@ -795,7 +795,7 @@ export const SETTINGS: Settings = {
         default: false,
     },
     "useCompactLayout": {
-        // Holocord: config can turn it on by default
+        // Holonet: config can turn it on by default
         supportedLevels: LEVELS_DEVICE_ONLY_SETTINGS_WITH_CONFIG,
         displayName: _td("settings|preferences|compact_modern"),
         default: false,

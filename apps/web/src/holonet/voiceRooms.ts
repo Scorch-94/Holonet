@@ -10,11 +10,17 @@ import { type MatrixClient, type Room } from "matrix-js-sdk/src/matrix";
 import { UserFriendlyError } from "../languageHandler";
 
 /**
- * Room state event that marks a room as a voice room in Holocord. Voice rooms are listed in their own
+ * Room state event that marks a room as a voice room in Holonet. Voice rooms are listed in their own
  * section of the room list, show who is in their call, and clicking one joins the call straight away.
  * Kept in room state so every member sees the same voice rooms.
  */
-export const VOICE_ROOM_EVENT_TYPE = "cloud.trevors.holocord.voice_room";
+export const VOICE_ROOM_EVENT_TYPE = "cloud.trevors.holonet.voice_room";
+
+/**
+ * The same marker as set by the Holocord test builds. Still read, so rooms marked there stay voice rooms;
+ * new changes are always written with VOICE_ROOM_EVENT_TYPE.
+ */
+export const LEGACY_VOICE_ROOM_EVENT_TYPE = "cloud.trevors.holocord.voice_room";
 
 /** Content of the voice room state event. */
 export interface VoiceRoomContent {
@@ -25,6 +31,7 @@ export interface VoiceRoomContent {
 declare module "matrix-js-sdk/src/types" {
     export interface StateEvents {
         [VOICE_ROOM_EVENT_TYPE]: VoiceRoomContent;
+        [LEGACY_VOICE_ROOM_EVENT_TYPE]: VoiceRoomContent;
     }
 }
 
@@ -37,8 +44,11 @@ const OFF_WORDS = new Set(["off", "no", "false", "disable"]);
  */
 export function isVoiceRoom(room: Room): boolean {
     if (room.isCallRoom()) return true;
-    const content = room.currentState.getStateEvents(VOICE_ROOM_EVENT_TYPE, "")?.getContent<VoiceRoomContent>();
-    return content?.enabled === true;
+    // The current marker wins once set, so "/voiceroom off" also turns off a room marked by a Holocord build
+    const event =
+        room.currentState.getStateEvents(VOICE_ROOM_EVENT_TYPE, "") ??
+        room.currentState.getStateEvents(LEGACY_VOICE_ROOM_EVENT_TYPE, "");
+    return event?.getContent<VoiceRoomContent>()?.enabled === true;
 }
 
 /**
@@ -53,6 +63,6 @@ export async function setVoiceRoom(client: MatrixClient, roomId: string, input: 
     let enabled: boolean;
     if (ON_WORDS.has(value)) enabled = true;
     else if (OFF_WORDS.has(value)) enabled = false;
-    else throw new UserFriendlyError("slash_command|holocord_voiceroom|usage");
+    else throw new UserFriendlyError("slash_command|holonet_voiceroom|usage");
     await client.sendStateEvent(roomId, VOICE_ROOM_EVENT_TYPE, { enabled }, "");
 }

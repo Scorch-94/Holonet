@@ -8,10 +8,10 @@ Please see LICENSE files in the repository root for full details.
 import React, { type JSX } from "react";
 
 import { _t } from "../../../../languageHandler";
-import { type MemberListHeading } from "../../../../holocord/memberGroups";
+import { type MemberListHeading } from "../../../../holonet/memberGroups";
 
 /**
- * Holocord: a heading in the member list naming a group (Online, Away, Offline, Invited) and how many
+ * Holonet: a heading in the member list naming a group (Online, Away, Offline, Invited) and how many
  * people are in it.
  */
 export function MemberListHeadingView({ heading }: Readonly<{ heading: MemberListHeading }>): JSX.Element {
