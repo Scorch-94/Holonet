@@ -20,10 +20,13 @@ Each section: what members see, how it works, and where the code is. Event types
 - Themes are Element custom themes in `setting_defaults.custom_themes`. A theme can also set `holonet_style`; the
   app then puts `data-holonet-theme="<style>"` on `<body>` and the matching rules in `_HolonetThemes.pcss` add what a
   colour list can't (star fields, glows, header type). Only styles listed in `HOLONET_THEME_STYLES` are applied.
+- Each style also sets a display font for headings, room names and usernames (Kyber: Orbitron, Empire: Audiowide);
+  message text keeps Inter. The fonts are bundled in `apps/web/res/fonts/Holonet/` (SIL Open Font License, licence
+  files alongside, from @fontsource 5.3.1) so nothing is fetched from the web.
 - To add a theme: add an entry to `custom_themes` in `holonet/config.json`; for extra CSS, add its style name to
   `HOLONET_THEME_STYLES` and a `body[data-holonet-theme="<style>"]` block to the CSS file.
 - Files: `holonet/config.json`, `apps/web/src/holonet/themeStyle.ts`, `apps/web/src/theme.ts` (one call in
-  `setTheme`), `apps/web/res/css/holonet/_HolonetThemes.pcss`.
+  `setTheme`), `apps/web/res/css/holonet/_HolonetThemes.pcss`, `apps/web/res/fonts/Holonet/`.
 
 ## Sign-in
 

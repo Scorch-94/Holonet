@@ -13,7 +13,8 @@ Merged into `holonet` after v2.38.0 (PRs 13–17).
 
 ### Themes
 - Two optional Star Wars themes in Quick settings → Theme: **Holonet Kyber** (deep space, purple kyber glow,
-  lightsaber marker on the open room) and **Holonet Empire** (gunmetal hull plating, Imperial red). Holonet Dark stays
+  lightsaber marker on the open room, Orbitron headings) and **Holonet Empire** (gunmetal hull plating, Imperial red,
+  Audiowide headings). Holonet Dark stays
   the default.
 
 ### Soundboard
