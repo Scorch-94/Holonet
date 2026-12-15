@@ -1,7 +1,7 @@
 # Holonet achievements bot
 
 Counts what people do on trevors.cloud and publishes their achievements so every Holonet and
-Holocord app can show them. Right now it counts **GIFs sent** (achievements at 5, 20, 100 and 200).
+Holocord app can show them. Right now it counts **GIFs sent** (achievements at 5, 20, 100 and 500).
 
 ## How it works
 

@@ -31,10 +31,10 @@ describe("isGifMessage", () => {
 });
 
 describe("addToStat", () => {
-    it("has GIF achievements at 5, 20, 100 and 200", () => {
+    it("has GIF achievements at 5, 20, 100 and 500", () => {
         assert.deepEqual(
             DEFINITIONS.achievements.filter((a) => a.stat === "gifsSent").map((a) => a.threshold),
-            [5, 20, 100, 200],
+            [5, 20, 100, 500],
         );
     });
     it("unlocks on the fifth GIF and only once", () => {
@@ -51,10 +51,10 @@ describe("addToStat", () => {
         assert.equal(result.record.unlocked.gifs_5, 1000);
     });
     it("can unlock several at once", () => {
-        const result = addToStat({ stats: { gifsSent: 199 }, unlocked: {} }, "gifsSent", 1, 5);
+        const result = addToStat({ stats: { gifsSent: 499 }, unlocked: {} }, "gifsSent", 1, 5);
         assert.deepEqual(
             result.newlyUnlocked.map((a) => a.id),
-            ["gifs_5", "gifs_20", "gifs_100", "gifs_200"],
+            ["gifs_5", "gifs_20", "gifs_100", "gifs_500"],
         );
     });
 });

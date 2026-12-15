@@ -53,7 +53,7 @@ describe("AchievementsUserSettingsTab", () => {
         expect(screen.getByTestId("achievement-gifs_5")).toHaveTextContent("GIF Rookie");
         expect(screen.getByTestId("achievement-gifs_5")).toHaveTextContent("Unlocked");
         expect(screen.getByTestId("achievement-gifs_20")).toHaveTextContent("7 / 20");
-        expect(screen.getByTestId("achievement-gifs_200")).toHaveTextContent("7 / 200");
+        expect(screen.getByTestId("achievement-gifs_500")).toHaveTextContent("7 / 500");
     });
 
     it("starts at zero before the bot has counted anything", async () => {

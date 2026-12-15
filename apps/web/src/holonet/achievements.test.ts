@@ -47,8 +47,8 @@ describe("achievements", () => {
         );
     });
 
-    it("has GIF achievements at 5, 20, 100 and 200", () => {
-        expect(ACHIEVEMENTS.filter((a) => a.stat === "gifsSent").map((a) => a.threshold)).toEqual([5, 20, 100, 200]);
+    it("has GIF achievements at 5, 20, 100 and 500", () => {
+        expect(ACHIEVEMENTS.filter((a) => a.stat === "gifsSent").map((a) => a.threshold)).toEqual([5, 20, 100, 500]);
     });
 
     it("cleans up stored records", () => {

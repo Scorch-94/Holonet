@@ -61,12 +61,12 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
         description: _td("holonet_achievements|gifs_100_description"),
     },
     {
-        id: "gifs_200",
+        id: "gifs_500",
         stat: "gifsSent",
-        threshold: 200,
+        threshold: 500,
         tier: "holo",
-        name: _td("holonet_achievements|gifs_200_name"),
-        description: _td("holonet_achievements|gifs_200_description"),
+        name: _td("holonet_achievements|gifs_500_name"),
+        description: _td("holonet_achievements|gifs_500_description"),
     },
 ];
 
