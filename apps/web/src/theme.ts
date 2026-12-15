@@ -27,6 +27,7 @@ import { _t } from "./languageHandler";
 import SettingsStore from "./settings/SettingsStore";
 import ThemeWatcher from "./settings/watchers/ThemeWatcher";
 import { FontWatcher } from "./settings/watchers/FontWatcher";
+import { applyHolonetThemeStyle } from "./holonet/themeStyle"; // Holonet
 
 export const DEFAULT_THEME = "light";
 const HIGH_CONTRAST_THEMES: Record<string, string> = {
@@ -63,6 +64,8 @@ export type CustomTheme = {
         monospace: string;
     };
     compound?: CompoundTheme;
+    /** Holonet: extra Holonet CSS for this theme, see holonet/themeStyle.ts */
+    holonet_style?: string;
 };
 
 /**
@@ -331,11 +334,15 @@ export async function setTheme(theme?: string): Promise<void> {
     }
     clearCustomTheme();
     let stylesheetName = theme;
+    // Holonet: themes without a Holonet style clear the one left by the previous theme
+    let holonetStyle: string | undefined;
     if (theme.startsWith("custom-")) {
         const customTheme = getCustomTheme(theme.slice(7));
         stylesheetName = customTheme.is_dark ? "dark-custom" : "light-custom";
         setCustomThemeVars(customTheme);
+        holonetStyle = customTheme.holonet_style;
     }
+    applyHolonetThemeStyle(holonetStyle);
 
     // look for the stylesheet elements.
     // styleElements is a map from style name to HTMLLinkElement.

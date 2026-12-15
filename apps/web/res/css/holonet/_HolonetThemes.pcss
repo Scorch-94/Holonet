@@ -1,0 +1,311 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+/*
+ * Holonet: extra CSS for custom themes that set `holonet_style` in config.json (see src/holonet/themeStyle.ts).
+ * Colours come from the theme itself; these rules only add what a colour list can't: backgrounds, glows, type.
+ */
+
+/* Display fonts for the themes (SIL Open Font License, see res/fonts/Holonet). Only downloaded when a theme uses them. */
+@font-face {
+    font-family: "Holonet Orbitron";
+    font-weight: 500;
+    font-display: swap;
+    src: url("/res/fonts/Holonet/Orbitron-Medium.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Holonet Orbitron";
+    font-weight: 600 700;
+    font-display: swap;
+    src: url("/res/fonts/Holonet/Orbitron-Bold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Holonet Audiowide";
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/res/fonts/Holonet/Audiowide-Regular.woff2") format("woff2");
+}
+
+/*
+ * The display font goes on headings, room names and usernames only; message text keeps the normal font so it stays
+ * easy to read. Each theme sets --holonet-display-font.
+ */
+body[data-holonet-theme] {
+    .mx_RoomHeader_heading,
+    .mx_RoomListPanel h1,
+    .mx_RoomListItemView,
+    /* Room names in the list (shared-components CSS module, so match the generated class name) */
+    .mx_RoomListItemView [class*="_roomName_"],
+    .mx_DisambiguatedProfile,
+    .mx_DisambiguatedProfile_displayName,
+    .mx_HolonetStatusBar_name,
+    .mx_NewRoomIntro h2 {
+        font-family: var(--holonet-display-font), var(--cpd-font-family-sans);
+    }
+}
+
+/*
+ * "kyber": the Star Wars theme. Deep space behind the timeline, a purple kyber glow on whatever is selected or
+ * focused, and a lightsaber blade marking the open room.
+ */
+body[data-holonet-theme="kyber"] {
+    --holonet-kyber-glow: #9d6bff;
+    --holonet-kyber-blade-core: #f4eeff;
+    --holonet-kyber-holo: #6fd8ff;
+    --holonet-display-font: "Holonet Orbitron";
+
+    /* Two star tiles of different sizes laid over each other, so the repeat doesn't show as a grid. */
+    --holonet-kyber-stars-near:
+        radial-gradient(1.5px 1.5px at 37px 53px, rgb(255 255 255 / 85%), transparent 100%),
+        radial-gradient(1px 1px at 151px 97px, rgb(255 255 255 / 60%), transparent 100%),
+        radial-gradient(2px 2px at 283px 211px, rgb(196 155 255 / 80%), transparent 100%),
+        radial-gradient(1px 1px at 89px 317px, rgb(200 230 255 / 70%), transparent 100%),
+        radial-gradient(1.5px 1.5px at 331px 41px, rgb(255 255 255 / 70%), transparent 100%),
+        radial-gradient(1px 1px at 223px 359px, rgb(255 255 255 / 50%), transparent 100%);
+    --holonet-kyber-stars-far:
+        radial-gradient(1px 1px at 17px 29px, rgb(255 255 255 / 35%), transparent 100%),
+        radial-gradient(1px 1px at 113px 71px, rgb(255 255 255 / 30%), transparent 100%),
+        radial-gradient(1px 1px at 59px 157px, rgb(220 210 255 / 35%), transparent 100%),
+        radial-gradient(1px 1px at 191px 131px, rgb(255 255 255 / 25%), transparent 100%),
+        radial-gradient(1px 1px at 151px 199px, rgb(255 255 255 / 30%), transparent 100%),
+        radial-gradient(1px 1px at 7px 211px, rgb(200 230 255 / 30%), transparent 100%),
+        radial-gradient(1px 1px at 229px 13px, rgb(255 255 255 / 25%), transparent 100%);
+    --holonet-kyber-nebula:
+        radial-gradient(ellipse 60% 45% at 85% 10%, rgb(124 72 255 / 16%), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 10% 95%, rgb(70 150 255 / 8%), transparent 70%);
+
+    /* The timeline sits in front of space */
+    .mx_RoomView {
+        background-image: var(--holonet-kyber-nebula), var(--holonet-kyber-stars-near), var(--holonet-kyber-stars-far);
+        background-size:
+            100% 100%,
+            100% 100%,
+            389px 389px,
+            241px 241px;
+    }
+
+    /* The space rail on the far left gets a denser, dimmer star field */
+    .mx_SpacePanel {
+        background-image: var(--holonet-kyber-stars-far);
+        background-size: 241px 241px;
+    }
+
+    /* A faint purple haze rising from the bottom of the room list */
+    .mx_RoomListPanel {
+        background-image: radial-gradient(ellipse 120% 40% at 50% 100%, rgb(124 72 255 / 12%), transparent 70%);
+    }
+
+    /* Room header: hologram type and a fading holo line underneath */
+    .mx_RoomHeader {
+        border-bottom: none;
+        box-shadow: 0 1px 0 0 transparent;
+        background-image: linear-gradient(
+            90deg,
+            var(--holonet-kyber-glow),
+            var(--holonet-kyber-holo) 35%,
+            transparent 75%
+        );
+        background-size: 100% 1px;
+        background-position: bottom left;
+        background-repeat: no-repeat;
+    }
+
+    .mx_RoomHeader_heading {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        text-shadow: 0 0 10px rgb(157 107 255 / 55%);
+    }
+
+    /* The open room is marked with a lit blade: white core, purple glow */
+    .mx_RoomListItemView_selected > div:first-child {
+        background: linear-gradient(90deg, rgb(157 107 255 / 30%), rgb(157 107 255 / 8%) 75%, transparent);
+        box-shadow: inset 0 0 0 1px rgb(157 107 255 / 22%);
+
+        /* Element's selected marker, turned into the blade */
+        &::before {
+            left: 4px;
+            width: 3px;
+            border-radius: 3px;
+            background: var(--holonet-kyber-blade-core);
+            box-shadow:
+                0 0 3px 1px var(--holonet-kyber-glow),
+                0 0 10px 2px rgb(157 107 255 / 70%);
+        }
+    }
+
+    /* Selected space: same glow around its icon */
+    .mx_SpaceButton_active .mx_SpaceButton_selectionWrapper {
+        box-shadow: 0 0 12px 1px rgb(157 107 255 / 55%);
+    }
+
+    /* Names glow faintly, like a holo transmission */
+    .mx_DisambiguatedProfile {
+        text-shadow: 0 0 6px color-mix(in srgb, currentcolor 45%, transparent);
+    }
+
+    /* Composer: a console panel that lights up while you type */
+    .mx_MessageComposer_wrapper {
+        border-top: none;
+    }
+
+    .mx_MessageComposer_row {
+        border: 1px solid rgb(157 107 255 / 30%);
+        border-radius: var(--cpd-space-2x);
+        background-color: rgb(7 6 15 / 70%);
+        box-sizing: border-box;
+        padding-inline: var(--cpd-space-3x);
+        transition:
+            box-shadow 0.2s,
+            border-color 0.2s;
+
+        &:focus-within {
+            border-color: var(--holonet-kyber-glow);
+            box-shadow: 0 0 14px 0 rgb(157 107 255 / 45%);
+        }
+    }
+
+    /* "New messages" line: a thin blade instead of a flat bar */
+    .mx_MessagePanel_myReadMarker hr {
+        border-top-color: var(--holonet-kyber-glow);
+        box-shadow: 0 0 6px 1px rgb(157 107 255 / 70%);
+    }
+
+    /* Primary buttons hum with the same glow */
+    .mx_AccessibleButton_kind_primary {
+        box-shadow: 0 0 10px 0 rgb(157 107 255 / 45%);
+    }
+
+    /* The bottom-left status bar reads as a cockpit panel */
+    .mx_HolonetStatusBar {
+        background: linear-gradient(180deg, rgb(157 107 255 / 10%), transparent);
+        border-top: 1px solid rgb(157 107 255 / 25%);
+    }
+}
+
+/*
+ * "empire": the Imperial theme. Gunmetal panels with faint hull-plate lines, hard square corners, Imperial red
+ * for what's selected, and a red blade marking the open room.
+ */
+body[data-holonet-theme="empire"] {
+    --holonet-empire-red: #e0303e;
+    --holonet-empire-blade-core: #fff1f1;
+    --holonet-empire-steel: rgb(200 210 225 / 5%);
+    --holonet-display-font: "Holonet Audiowide";
+
+    /* Hull plating: a large faint grid with finer seams inside each plate */
+    --holonet-empire-plates:
+        linear-gradient(var(--holonet-empire-steel) 1px, transparent 1px),
+        linear-gradient(90deg, var(--holonet-empire-steel) 1px, transparent 1px),
+        linear-gradient(rgb(200 210 225 / 2.5%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(200 210 225 / 2.5%) 1px, transparent 1px);
+
+    .mx_RoomView {
+        background-image:
+            radial-gradient(ellipse 70% 50% at 50% 0%, rgb(224 48 62 / 7%), transparent 70%),
+            var(--holonet-empire-plates);
+        background-size:
+            100% 100%,
+            192px 192px,
+            192px 192px,
+            48px 48px,
+            48px 48px;
+    }
+
+    .mx_SpacePanel {
+        background-image: linear-gradient(90deg, transparent calc(100% - 1px), rgb(224 48 62 / 35%));
+    }
+
+    .mx_RoomListPanel {
+        background-image: var(--holonet-empire-plates);
+        background-size:
+            192px 192px,
+            192px 192px,
+            48px 48px,
+            48px 48px;
+    }
+
+    /* Header: wide-tracked command type over a red rule */
+    .mx_RoomHeader {
+        border-bottom: none;
+        background-image: linear-gradient(90deg, var(--holonet-empire-red) 0 120px, rgb(224 48 62 / 25%) 120px);
+        background-size: 100% 2px;
+        background-position: bottom left;
+        background-repeat: no-repeat;
+    }
+
+    .mx_RoomHeader_heading {
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+    }
+
+    /* Square, machined corners on the room list and composer */
+    .mx_RoomListItemView > div:first-child {
+        border-radius: 2px;
+    }
+
+    .mx_RoomListItemView_selected > div:first-child {
+        background: linear-gradient(90deg, rgb(224 48 62 / 22%), rgb(224 48 62 / 4%) 75%, transparent);
+        box-shadow: inset 0 0 0 1px rgb(224 48 62 / 30%);
+
+        /* Element's selected marker, turned into a red blade */
+        &::before {
+            left: 4px;
+            width: 3px;
+            border-radius: 1px;
+            background: var(--holonet-empire-blade-core);
+            box-shadow:
+                0 0 3px 1px var(--holonet-empire-red),
+                0 0 10px 2px rgb(224 48 62 / 70%);
+        }
+    }
+
+    .mx_SpaceButton_active .mx_SpaceButton_selectionWrapper {
+        border-radius: 4px;
+        box-shadow: 0 0 0 1px var(--holonet-empire-red);
+    }
+
+    .mx_MessageComposer_wrapper {
+        border-top: none;
+    }
+
+    .mx_MessageComposer_row {
+        border: 1px solid rgb(200 210 225 / 14%);
+        border-inline-start: 3px solid var(--holonet-empire-red);
+        border-radius: 2px;
+        background-color: rgb(8 9 11 / 80%);
+        box-sizing: border-box;
+        padding-inline: var(--cpd-space-3x);
+
+        &:focus-within {
+            border-color: rgb(224 48 62 / 60%);
+            border-inline-start-color: var(--holonet-empire-red);
+        }
+    }
+
+    .mx_MessagePanel_myReadMarker hr {
+        border-top-color: var(--holonet-empire-red);
+        box-shadow: 0 0 6px 0 rgb(224 48 62 / 70%);
+    }
+
+    .mx_DisambiguatedProfile {
+        letter-spacing: 0.02em;
+    }
+
+    .mx_HolonetStatusBar {
+        background: linear-gradient(180deg, rgb(224 48 62 / 8%), transparent);
+        border-top: 1px solid rgb(224 48 62 / 35%);
+    }
+}
+
+/* People who ask for less motion also get no glow transitions */
+@media (prefers-reduced-motion: reduce) {
+    body[data-holonet-theme="kyber"] .mx_MessageComposer_row {
+        transition: none;
+    }
+}
