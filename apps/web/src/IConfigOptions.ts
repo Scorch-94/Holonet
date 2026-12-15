@@ -34,6 +34,12 @@ export interface ConfigOptions extends WebConfigJson {
         /** Room ids (`!id:server`) or aliases (`#alias:server`) of the rooms to put in the section. */
         rooms: string[];
     };
+
+    /**
+     * Holonet: address of the sound clipper service (holonet/server/sound-clipper), which lets `/sound add`
+     * take YouTube links. Without it, YouTube links are refused with an explanation.
+     */
+    holonet_sound_clipper_url?: string;
 }
 
 /**

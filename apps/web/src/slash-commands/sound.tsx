@@ -22,11 +22,12 @@ import { addSound, listSounds, playSound, removeSound } from "../holonet/sounds"
  *   /sound <name>              play a sound (you must be in the room's call)
  *   /sound list                show the room's sounds
  *   /sound add <name> <link>   add or replace a sound (moderators, by default)
+ *   /sound add <name> <youtube link> [start] [seconds]   clip a sound from a YouTube video
  *   /sound remove <name>       remove a sound
  */
 export const soundCommand = new Command({
     command: "sound",
-    args: "<name> | list | add <name> <link> | remove <name>",
+    args: "<name> | list | add <name> <link> [start] [seconds] | remove <name>",
     description: _td("slash_command|holonet_sound|description"),
     isEnabled: (cli) => !isCurrentLocalRoom(cli),
     runFn: function (cli, roomId, _threadId, args) {
@@ -48,9 +49,15 @@ export const soundCommand = new Command({
                 return success();
             }
             case "add": {
-                const [name, link] = splitAtFirstSpace(rest ?? "");
-                if (!name || !link) return reject(new UserFriendlyError("slash_command|holonet_sound|usage"));
-                return success(addSound(cli, roomId, name, link));
+                const [name, ...more] = (rest ?? "").trim().split(/\s+/);
+                const [link, start, seconds, ...extra] = more;
+                if (/^(https?|mxc):\/\//i.test(name ?? "") && !link) {
+                    return reject(new UserFriendlyError("slash_command|holonet_sound|missing_name"));
+                }
+                if (!name || !link || extra.length) {
+                    return reject(new UserFriendlyError("slash_command|holonet_sound|usage"));
+                }
+                return success(addSound(cli, roomId, name, link, start, seconds));
             }
             case "remove":
                 if (!rest) return reject(new UserFriendlyError("slash_command|holonet_sound|usage"));
