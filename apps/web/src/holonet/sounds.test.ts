@@ -16,6 +16,7 @@ import {
     MAX_SOUND_BYTES,
     SOUND_EVENT_TYPE,
     addSound,
+    addSoundFromFile,
     findCallSoundboard,
     isYouTubeLink,
     listSounds,
@@ -137,6 +138,33 @@ describe("addSound and removeSound", () => {
         const client = mkClient();
         await removeSound(client, ROOM_ID, "Horn");
         expect(client.sendStateEvent).toHaveBeenCalledWith(ROOM_ID, SOUND_EVENT_TYPE, {}, "horn");
+    });
+});
+
+describe("addSoundFromFile", () => {
+    it("uploads a picked audio file under its name", async () => {
+        const client = mkClient();
+        const file = new File(["OggS"], "Bonk.ogg", { type: "audio/ogg" });
+
+        await addSoundFromFile(client, ROOM_ID, "Bonk", file);
+
+        expect(client.uploadContent).toHaveBeenCalledWith(file, { type: "audio/ogg" });
+        expect(client.sendStateEvent).toHaveBeenCalledWith(
+            ROOM_ID,
+            SOUND_EVENT_TYPE,
+            { url: "mxc://trevors.cloud/sound" },
+            "bonk",
+        );
+    });
+
+    it("refuses files that aren't audio or are too large", async () => {
+        const client = mkClient();
+        await expect(
+            addSoundFromFile(client, ROOM_ID, "pic", new File(["x"], "a.png", { type: "image/png" })),
+        ).rejects.toThrow(UserFriendlyError);
+        const big = new File([new Uint8Array(MAX_SOUND_BYTES + 1)], "big.mp3", { type: "audio/mpeg" });
+        await expect(addSoundFromFile(client, ROOM_ID, "big", big)).rejects.toThrow(UserFriendlyError);
+        expect(client.uploadContent).not.toHaveBeenCalled();
     });
 });
 

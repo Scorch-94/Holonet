@@ -214,6 +214,23 @@ export async function addSound(
             throw new UserFriendlyError("slash_command|holonet_sound|download_failed", { cause });
         }
     }
+    await uploadSound(client, roomId, key, blob);
+}
+
+/**
+ * Adds a sound from an audio file the user picked, or replaces one with the same name.
+ * @param client - The Matrix client.
+ * @param roomId - The room.
+ * @param name - The sound's name.
+ * @param file - The audio file.
+ * @throws UserFriendlyError when the name or file isn't usable.
+ */
+export async function addSoundFromFile(client: MatrixClient, roomId: string, name: string, file: Blob): Promise<void> {
+    await uploadSound(client, roomId, parseSoundName(name), file);
+}
+
+/** Checks an audio file, uploads it to the homeserver and saves it as the room's sound called `key`. */
+async function uploadSound(client: MatrixClient, roomId: string, key: string, blob: Blob): Promise<void> {
     if (!blob.type.startsWith("audio/")) throw new UserFriendlyError("slash_command|holonet_sound|not_audio");
     if (blob.size > MAX_SOUND_BYTES) throw new UserFriendlyError("slash_command|holonet_sound|too_large");
 
