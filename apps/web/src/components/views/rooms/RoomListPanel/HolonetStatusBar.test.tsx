@@ -12,11 +12,10 @@ import React from "react";
 import { render, screen } from "test-utils-rtl";
 import { clientAndSDKContextRenderOptions, createTestClient, TestSDKContext } from "test-utils";
 import userEvent from "@testing-library/user-event";
+import { Room } from "matrix-js-sdk/src/matrix";
 
 import { HolonetStatusBar } from "./HolonetStatusBar";
 import { VoiceControls } from "../../../../holonet/voiceControls";
-import defaultDispatcher from "../../../../dispatcher/dispatcher";
-import { Action } from "../../../../dispatcher/actions";
 
 describe("<HolonetStatusBar />", () => {
     const client = createTestClient();
@@ -27,11 +26,12 @@ describe("<HolonetStatusBar />", () => {
 
     afterEach(() => VoiceControls.instance.destroy());
 
-    it("shows mute, deafen and settings buttons", () => {
+    it("shows mute, deafen and soundboard buttons, and no settings gear", () => {
         renderBar();
         expect(screen.getByRole("button", { name: "Mute" })).toBeInTheDocument();
         expect(screen.getByRole("button", { name: "Deafen" })).toBeInTheDocument();
-        expect(screen.getByRole("button", { name: "User settings" })).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Soundboard" })).toBeInTheDocument();
+        expect(screen.queryByRole("button", { name: "User settings" })).not.toBeInTheDocument();
     });
 
     it("toggles mute and deafen", async () => {
@@ -42,11 +42,17 @@ describe("<HolonetStatusBar />", () => {
         expect(screen.getByRole("button", { name: "Undeafen" })).toHaveAttribute("aria-pressed", "true");
     });
 
-    it("opens the user settings", async () => {
-        const spy = vi.spyOn(defaultDispatcher, "dispatch");
+    it("opens the soundboard for the room you're looking at", async () => {
+        const room = new Room("!room:example.org", client, client.getSafeUserId());
+        room.name = "Outlander Club";
+        vi.mocked(client.getRoom).mockImplementation((id) => (id === room.roomId ? room : null));
+        vi.spyOn(sdkContext.roomViewStore, "getRoomId").mockReturnValue(room.roomId);
         renderBar();
-        await userEvent.click(screen.getByRole("button", { name: "User settings" }));
-        expect(spy).toHaveBeenCalledWith({ action: Action.ViewUserSettings });
+
+        await userEvent.click(screen.getByRole("button", { name: "Soundboard" }));
+        expect(screen.getByRole("heading", { name: "Soundboard" })).toBeInTheDocument();
+        expect(screen.getByText("Outlander Club")).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Soundboard" })).toHaveAttribute("aria-expanded", "true");
     });
 
     it("doesn't show the voice strip outside a call", () => {
