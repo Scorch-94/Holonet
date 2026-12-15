@@ -10,15 +10,15 @@ import { logger } from "matrix-js-sdk/src/logger";
 
 import { _td } from "../languageHandler";
 import SdkConfig from "../SdkConfig";
+import { type AchievementRecord, type AchievementStat } from "./AchievementRecord";
+
+export type { AchievementRecord, AchievementStat } from "./AchievementRecord";
 
 /**
  * State event the achievements bot keeps in the achievements room, one per person (state key = user id).
  * Must match holonet/server/achievements-bot/achievements.json.
  */
 export const ACHIEVEMENTS_STATE_EVENT_TYPE = "cloud.trevors.holonet.achievements";
-
-/** Things the achievements bot counts. */
-export type AchievementStat = "gifsSent";
 
 export type AchievementTier = "bronze" | "silver" | "gold" | "holo";
 
@@ -69,14 +69,6 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
         description: _td("holonet_achievements|gifs_500_description"),
     },
 ];
-
-/** One person's progress, as the bot saves it. */
-export interface AchievementRecord {
-    /** Stat to count. */
-    stats: Partial<Record<AchievementStat, number>>;
-    /** Achievement id to the time it was unlocked (ms since epoch). */
-    unlocked: Record<string, number>;
-}
 
 /** Makes a clean record from state event content, dropping anything malformed. */
 export function normaliseRecord(content: unknown): AchievementRecord {
