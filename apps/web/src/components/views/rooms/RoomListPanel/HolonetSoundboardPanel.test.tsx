@@ -17,6 +17,13 @@ import { EventType, type MatrixClient, MatrixEvent, Room } from "matrix-js-sdk/s
 import { HolonetSoundboardPanel } from "./HolonetSoundboardPanel";
 import { SOUND_EVENT_TYPE } from "../../../../holonet/sounds";
 import { SOUND_FAVOURITES_EVENT_TYPE } from "../../../../holonet/soundFavourites";
+import { createSoundboardRoom, findSoundboardRoom, joinSoundboardRoom } from "../../../../holonet/soundboardRoom";
+
+vi.mock("../../../../holonet/soundboardRoom", () => ({
+    findSoundboardRoom: vi.fn(),
+    joinSoundboardRoom: vi.fn(),
+    createSoundboardRoom: vi.fn(),
+}));
 
 const ROOM_ID = "!room:example.org";
 
@@ -43,6 +50,7 @@ describe("<HolonetSoundboardPanel />", () => {
         room = new Room(ROOM_ID, client, client.getSafeUserId());
         room.name = "Outlander Club";
         vi.mocked(client.getRoom).mockImplementation((id) => (id === ROOM_ID ? room : null));
+        vi.mocked(findSoundboardRoom).mockReturnValue(room);
         vi.spyOn(room.currentState, "maySendStateEvent").mockReturnValue(true);
         ["quack", "airhorn", "cackle", "bonk"].forEach(addSoundState);
         vi.mocked(client.getAccountData).mockImplementation((type) =>
@@ -53,10 +61,7 @@ describe("<HolonetSoundboardPanel />", () => {
     });
 
     const renderPanel = () =>
-        render(
-            <HolonetSoundboardPanel roomId={ROOM_ID} onFinished={onFinished} />,
-            withClientContextRenderOptions(client),
-        );
+        render(<HolonetSoundboardPanel onFinished={onFinished} />, withClientContextRenderOptions(client));
 
     it("lists favourites first, then the rest alphabetically", () => {
         renderPanel();
@@ -82,10 +87,40 @@ describe("<HolonetSoundboardPanel />", () => {
         expect(client.setAccountData).toHaveBeenLastCalledWith(SOUND_FAVOURITES_EVENT_TYPE, { rooms: {} });
     });
 
+    it("offers to set up the soundboard when it doesn't exist, and opens it once made", async () => {
+        vi.mocked(findSoundboardRoom).mockReturnValue(null);
+        vi.mocked(joinSoundboardRoom).mockResolvedValue(null);
+        vi.mocked(createSoundboardRoom).mockResolvedValue(ROOM_ID);
+        renderPanel();
+        await userEvent.click(await screen.findByRole("button", { name: "Set up the soundboard" }));
+        expect(createSoundboardRoom).toHaveBeenCalledWith(client);
+        expect(await screen.findByRole("button", { name: "Play bonk" })).toBeInTheDocument();
+    });
+
+    it("joins the soundboard room when you haven't yet", async () => {
+        vi.mocked(findSoundboardRoom).mockReturnValue(null);
+        vi.mocked(joinSoundboardRoom).mockResolvedValue(room);
+        renderPanel();
+        expect(await screen.findByRole("button", { name: "Play bonk" })).toBeInTheDocument();
+    });
+
+    it("lets admins remove sounds, and only admins", async () => {
+        const { unmount } = renderPanel();
+        await userEvent.click(screen.getByRole("button", { name: "Remove bonk" }));
+        expect(client.sendStateEvent).toHaveBeenCalledWith(ROOM_ID, SOUND_EVENT_TYPE, {}, "bonk");
+        unmount();
+
+        vi.mocked(room.currentState.maySendStateEvent).mockImplementation((type) => type === SOUND_EVENT_TYPE);
+        renderPanel();
+        expect(screen.queryByRole("button", { name: "Remove bonk" })).not.toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Add sound" })).toBeInTheDocument();
+    });
+
     it("says to join the call when playing outside one", async () => {
         renderPanel();
         await userEvent.click(screen.getByRole("button", { name: "Play bonk" }));
         expect(await screen.findByRole("alert")).toHaveTextContent(/Join this room's call/);
+        expect(screen.getByText("Join a call to play sounds")).toBeInTheDocument();
     });
 
     it("explains why adding is unavailable when you can't change the soundboard", () => {
@@ -107,7 +142,7 @@ describe("<HolonetSoundboardPanel />", () => {
             }),
         ]);
         renderPanel();
-        await userEvent.click(screen.getByRole("button", { name: "Let everyone in this room add sounds" }));
+        await userEvent.click(screen.getByRole("button", { name: "Let everyone add sounds" }));
         expect(client.sendStateEvent).toHaveBeenCalledWith(
             ROOM_ID,
             EventType.RoomPowerLevels,

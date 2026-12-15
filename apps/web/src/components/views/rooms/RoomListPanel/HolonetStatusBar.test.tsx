@@ -15,6 +15,13 @@ import userEvent from "@testing-library/user-event";
 import { Room } from "matrix-js-sdk/src/matrix";
 
 import { HolonetStatusBar } from "./HolonetStatusBar";
+import { findSoundboardRoom } from "../../../../holonet/soundboardRoom";
+
+vi.mock("../../../../holonet/soundboardRoom", () => ({
+    findSoundboardRoom: vi.fn(),
+    joinSoundboardRoom: vi.fn().mockResolvedValue(null),
+    createSoundboardRoom: vi.fn(),
+}));
 import { VoiceControls } from "../../../../holonet/voiceControls";
 
 describe("<HolonetStatusBar />", () => {
@@ -42,16 +49,15 @@ describe("<HolonetStatusBar />", () => {
         expect(screen.getByRole("button", { name: "Undeafen" })).toHaveAttribute("aria-pressed", "true");
     });
 
-    it("opens the soundboard for the room you're looking at", async () => {
-        const room = new Room("!room:example.org", client, client.getSafeUserId());
-        room.name = "Outlander Club";
+    it("opens the shared soundboard", async () => {
+        const room = new Room("!sounds:example.org", client, client.getSafeUserId());
+        vi.mocked(findSoundboardRoom).mockReturnValue(room);
         vi.mocked(client.getRoom).mockImplementation((id) => (id === room.roomId ? room : null));
-        vi.spyOn(sdkContext.roomViewStore, "getRoomId").mockReturnValue(room.roomId);
         renderBar();
 
         await userEvent.click(screen.getByRole("button", { name: "Soundboard" }));
         expect(screen.getByRole("heading", { name: "Soundboard" })).toBeInTheDocument();
-        expect(screen.getByText("Outlander Club")).toBeInTheDocument();
+        expect(screen.getByText("Join a call to play sounds")).toBeInTheDocument();
         expect(screen.getByRole("button", { name: "Soundboard" })).toHaveAttribute("aria-expanded", "true");
     });
 

@@ -53,6 +53,12 @@ export interface ConfigOptions extends WebConfigJson {
      * opens this page instead of the homeserver's own registration.
      */
     holonet_signup_url?: string;
+
+    /**
+     * Holonet: alias of the shared soundboard room, such as "#soundboard:trevors.cloud". Defaults to #soundboard on
+     * the user's homeserver.
+     */
+    holonet_soundboard_room?: string;
 }
 
 /**

@@ -5,11 +5,13 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
 Please see LICENSE files in the repository root for full details.
 */
 
-import React, { type JSX, type FormEvent, useCallback, useRef, useState } from "react";
+import React, { type JSX, type FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { ClientEvent, type Room } from "matrix-js-sdk/src/matrix";
 import classNames from "classnames";
 import { Button, IconButton } from "@vector-im/compound-web";
 import {
     CloseIcon,
+    DeleteIcon,
     FavouriteIcon,
     FavouriteSolidIcon,
     PlaySolidIcon,
@@ -20,14 +22,18 @@ import { _t, UserFriendlyError } from "../../../../languageHandler";
 import { useMatrixClientContext } from "../../../../contexts/MatrixClientContext";
 import { useRoomState } from "../../../../hooks/useRoomState";
 import { useAccountData } from "../../../../hooks/useAccountData";
+import { useEventEmitterState } from "../../../../hooks/useEventEmitter";
+import { createSoundboardRoom, findSoundboardRoom, joinSoundboardRoom } from "../../../../holonet/soundboardRoom";
 import {
     addSound,
     addSoundFromFile,
     canLetEveryoneAddSounds,
+    canManageSounds,
     letEveryoneAddSounds,
     listSounds,
     MAX_SOUND_SECONDS,
     playSound,
+    removeSound,
     SOUND_EVENT_TYPE,
 } from "../../../../holonet/sounds";
 import {
@@ -44,24 +50,105 @@ function errorText(error: unknown): string {
 }
 
 interface Props {
-    /** The room whose soundboard to show: the room of your call, or else the room you're looking at. */
-    roomId: string;
+    /** The room of the call you're in, which sounds play into. Undefined outside a call. */
+    callRoomId?: string;
     /** Closes the panel. */
     onFinished: () => void;
 }
 
+type Status = "loading" | "missing" | "creating" | "error" | "ready";
+
 /**
- * Holonet: the soundboard panel opened from the status bar. Lists the room's sounds with your starred ones first,
- * plays them into the call, and adds new ones from a saved file or a link.
+ * Holonet: the soundboard panel opened from the status bar. Shows the shared soundboard (one for the whole app),
+ * joining its room first if needed, or offers to set it up when it doesn't exist yet.
  */
-export function HolonetSoundboardPanel({ roomId, onFinished }: Props): JSX.Element {
+export function HolonetSoundboardPanel({ callRoomId, onFinished }: Props): JSX.Element {
     const client = useMatrixClientContext();
-    const room = client.getRoom(roomId) ?? undefined;
-    const sounds = useRoomState(room, () => (room ? listSounds(room) : [])) ?? [];
-    const canAdd =
-        useRoomState(room, (state) => state.maySendStateEvent(SOUND_EVENT_TYPE, client.getSafeUserId())) ?? false;
-    const canOpenToEveryone =
-        useRoomState(room, () => (room ? canLetEveryoneAddSounds(room, client.getSafeUserId()) : false)) ?? false;
+    const [roomId, setRoomId] = useState<string | null>(() => findSoundboardRoom(client)?.roomId ?? null);
+    const [status, setStatus] = useState<Status>(roomId ? "ready" : "loading");
+
+    useEffect(() => {
+        if (roomId) return;
+        let cancelled = false;
+        joinSoundboardRoom(client).then(
+            (room) => {
+                if (cancelled) return;
+                setRoomId(room?.roomId ?? null);
+                setStatus(room ? "ready" : "missing");
+            },
+            () => !cancelled && setStatus("error"),
+        );
+        return () => {
+            cancelled = true;
+        };
+    }, [client, roomId]);
+
+    // A room we just created only shows up once it has synced
+    const getRoom = useCallback(() => (roomId ? client.getRoom(roomId) : null), [client, roomId]);
+    const room = useEventEmitterState(client, ClientEvent.Room, getRoom) ?? getRoom();
+
+    const setUp = async (): Promise<void> => {
+        setStatus("creating");
+        try {
+            setRoomId(await createSoundboardRoom(client));
+            setStatus("ready");
+        } catch {
+            setStatus("error");
+        }
+    };
+
+    const callRoomName = callRoomId ? client.getRoom(callRoomId)?.name : undefined;
+    const subtitle = callRoomName
+        ? _t("holonet_soundboard|playing_into", { room: callRoomName })
+        : _t("holonet_soundboard|join_call_to_play");
+
+    if (status === "ready" && room) {
+        return <SoundboardContents room={room} callRoomId={callRoomId} subtitle={subtitle} onFinished={onFinished} />;
+    }
+    return (
+        <div className="mx_HolonetSoundboard">
+            <PanelHeader title={_t("holonet_soundboard|title")} roomName={subtitle} onFinished={onFinished} />
+            <div className="mx_HolonetSoundboard_setup">
+                {status === "missing" && (
+                    <>
+                        <p>{_t("holonet_soundboard|not_set_up")}</p>
+                        <Button kind="primary" size="md" onClick={() => void setUp()}>
+                            {_t("holonet_soundboard|set_up")}
+                        </Button>
+                    </>
+                )}
+                {status === "error" && (
+                    <p className="mx_HolonetSoundboard_error" role="alert">
+                        {_t("holonet_soundboard|load_failed")}
+                    </p>
+                )}
+                {(status === "loading" || status === "creating" || (status === "ready" && !room)) && (
+                    <p>{_t("holonet_soundboard|loading")}</p>
+                )}
+            </div>
+        </div>
+    );
+}
+
+/** The soundboard itself: the shared room's sounds with your starred ones first, and the add form. */
+function SoundboardContents({
+    room,
+    callRoomId,
+    subtitle,
+    onFinished,
+}: {
+    room: Room;
+    callRoomId?: string;
+    subtitle: string;
+    onFinished: () => void;
+}): JSX.Element {
+    const client = useMatrixClientContext();
+    const roomId = room.roomId;
+    const sounds = useRoomState(room, () => listSounds(room));
+    const canAdd = useRoomState(room, (state) => state.maySendStateEvent(SOUND_EVENT_TYPE, client.getSafeUserId()));
+    const canOpenToEveryone = useRoomState(room, () => canLetEveryoneAddSounds(room, client.getSafeUserId()));
+    // Only the soundboard room's admins can remove and replace sounds
+    const canManage = useRoomState(room, () => canManageSounds(room, client.getSafeUserId()));
     const favourites = favouritesIn(useAccountData<SoundFavourites>(client, SOUND_FAVOURITES_EVENT_TYPE), roomId);
 
     const [adding, setAdding] = useState(false);
@@ -71,23 +158,22 @@ export function HolonetSoundboardPanel({ roomId, onFinished }: Props): JSX.Eleme
 
     const play = useCallback(
         async (name: string): Promise<void> => {
-            if (!room) return;
             setError(null);
             setPlaying(name);
             try {
-                await playSound(client, room, name);
+                if (!callRoomId) throw new UserFriendlyError("slash_command|holonet_sound|not_in_call");
+                await playSound(client, room, name, callRoomId);
             } catch (e) {
                 setError(errorText(e));
             } finally {
                 setPlaying((current) => (current === name ? null : current));
             }
         },
-        [client, room],
+        [client, room, callRoomId],
     );
 
     const [opening, setOpening] = useState(false);
     const openToEveryone = useCallback(async (): Promise<void> => {
-        if (!room) return;
         setError(null);
         setOpening(true);
         try {
@@ -98,6 +184,14 @@ export function HolonetSoundboardPanel({ roomId, onFinished }: Props): JSX.Eleme
             setOpening(false);
         }
     }, [client, room]);
+
+    const remove = useCallback(
+        (name: string): void => {
+            setError(null);
+            removeSound(client, roomId, name).catch((e) => setError(errorText(e)));
+        },
+        [client, roomId],
+    );
 
     const toggleFavourite = useCallback(
         (name: string, favourite: boolean): void => {
@@ -140,21 +234,29 @@ export function HolonetSoundboardPanel({ roomId, onFinished }: Props): JSX.Eleme
                 >
                     {favourite ? <FavouriteSolidIcon /> : <FavouriteIcon />}
                 </IconButton>
+                {canManage && (
+                    <IconButton
+                        size="28px"
+                        className="mx_HolonetSoundboard_remove"
+                        onClick={() => remove(name)}
+                        aria-label={_t("holonet_soundboard|remove", { name })}
+                    >
+                        <DeleteIcon />
+                    </IconButton>
+                )}
             </li>
         );
     };
 
-    const roomName = room?.name ?? "";
-
     if (adding) {
         return (
-            <AddSoundForm roomId={roomId} roomName={roomName} onDone={() => setAdding(false)} onFinished={onFinished} />
+            <AddSoundForm roomId={roomId} roomName={subtitle} onDone={() => setAdding(false)} onFinished={onFinished} />
         );
     }
 
     return (
         <div className="mx_HolonetSoundboard">
-            <PanelHeader title={_t("holonet_soundboard|title")} roomName={roomName} onFinished={onFinished} />
+            <PanelHeader title={_t("holonet_soundboard|title")} roomName={subtitle} onFinished={onFinished} />
             {sounds.length > 0 && (
                 <input
                     className="mx_HolonetSoundboard_search"

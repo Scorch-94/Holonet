@@ -12,13 +12,19 @@ import { stubClient } from "test-utils";
 
 import { soundCommand } from "./sound";
 import { UserFriendlyError } from "../i18n";
-import { addSound } from "../holonet/sounds";
+import { addSound, playSound } from "../holonet/sounds";
+import { joinSoundboardRoom } from "../holonet/soundboardRoom";
 
 vi.mock("../holonet/sounds", () => ({
     addSound: vi.fn().mockResolvedValue(undefined),
     listSounds: vi.fn().mockReturnValue([]),
     playSound: vi.fn().mockResolvedValue(undefined),
     removeSound: vi.fn().mockResolvedValue(undefined),
+}));
+
+const SOUND_ROOM = { roomId: "!sounds:example.com" };
+vi.mock("../holonet/soundboardRoom", () => ({
+    joinSoundboardRoom: vi.fn(),
 }));
 
 describe("/sound add", () => {
@@ -30,6 +36,7 @@ describe("/sound add", () => {
     beforeEach(() => {
         client = stubClient();
         vi.mocked(addSound).mockClear();
+        vi.mocked(joinSoundboardRoom).mockResolvedValue(SOUND_ROOM as never);
     });
 
     function run(args: string) {
@@ -43,9 +50,19 @@ describe("/sound add", () => {
         expect(addSound).not.toHaveBeenCalled();
     });
 
-    it("passes the start time and length through for YouTube links", () => {
-        run(`add cackle ${link} 1:23 5`);
-        expect(addSound).toHaveBeenCalledWith(client, roomId, "cackle", link, "1:23", "5");
+    it("adds to the shared soundboard, passing the YouTube start and length through", async () => {
+        await run(`add cackle ${link} 1:23 5`).promise;
+        expect(addSound).toHaveBeenCalledWith(client, SOUND_ROOM.roomId, "cackle", link, "1:23", "5");
+    });
+
+    it("plays a shared sound into this room's call", async () => {
+        await run("cackle").promise;
+        expect(playSound).toHaveBeenCalledWith(client, SOUND_ROOM, "cackle", roomId);
+    });
+
+    it("explains when the soundboard isn't set up", async () => {
+        vi.mocked(joinSoundboardRoom).mockResolvedValue(null);
+        await expect(run("cackle").promise).rejects.toThrow(UserFriendlyError);
     });
 
     it("rejects extra words", () => {
