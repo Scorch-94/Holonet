@@ -4,6 +4,31 @@ Instructions for AI coding agents working in this repository. Humans should read
 [CONTRIBUTING.md](./CONTRIBUTING.md) and [code_style.md](./code_style.md) instead — this file summarises those and
 adds the things that are easy to get wrong here.
 
+## Holonet (read this first)
+
+This repository is **Holonet**, a fork of Element for the trevors.cloud community. The rest of this file is upstream
+Element's guidance and still applies, except where this section says otherwise.
+
+- Start with [`holonet/docs/README.md`](./holonet/docs/README.md): what Holonet is, the owner's ground rules, and a map
+  of the code. Then [`architecture.md`](./holonet/docs/architecture.md) (every upstream file Holonet changes) and
+  [`status.md`](./holonet/docs/status.md) (what's released, unreleased and in progress).
+- Default branch is **`holonet`**, not `develop`. Branch from it and open PRs into it; the owner (Scorch-94) merges.
+  Unlike upstream's rule below, opening the PR is fine here when the owner asked for the work.
+- Ground rules that must survive any change or upstream merge: Matrix calls (Element Call) are the default with no
+  call-type prompt and legacy calls opt-in; calls start mic on, camera off; one shared soundboard; sign-in is
+  email/username + password on `matrix.trevors.cloud`. Details in `holonet/docs/README.md`.
+- Keep Holonet logic in Holonet files (`apps/web/src/holonet/`, `Holonet*` components, `apps/web/res/css/holonet/`)
+  and keep upstream edits small, marked with a `Holonet:` comment. Custom Matrix types are `cloud.trevors.holonet.*`,
+  config keys `holonet_*`.
+- New Holonet files use the `Copyright <year> Holonet contributors` / `AGPL-3.0-only OR GPL-3.0-only` header, not
+  Element's.
+- Holonet CI runs only the tests listed in [`holonet/docs/development.md`](./holonet/docs/development.md); run those.
+- Add a line to [`holonet/CHANGELOG.md`](./holonet/CHANGELOG.md) under "Unreleased" for every user-visible change, and
+  update `holonet/docs/` when behaviour, config or event types change. Leave the root `CHANGELOG.md` alone.
+- Releases need a security review and the owner's go-ahead first: see
+  [`holonet/docs/releases.md`](./holonet/docs/releases.md).
+- Never commit secrets (passwords, access tokens, `.env` files) — this repository is public.
+
 ## Repository layout
 
 A pnpm + nx monorepo (`element-web-monorepo`). Workspaces are `apps/*`, `packages/*`, `modules` and `modules/*`.
