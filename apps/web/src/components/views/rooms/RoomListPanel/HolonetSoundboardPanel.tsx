@@ -23,6 +23,8 @@ import { useAccountData } from "../../../../hooks/useAccountData";
 import {
     addSound,
     addSoundFromFile,
+    canLetEveryoneAddSounds,
+    letEveryoneAddSounds,
     listSounds,
     MAX_SOUND_SECONDS,
     playSound,
@@ -58,6 +60,8 @@ export function HolonetSoundboardPanel({ roomId, onFinished }: Props): JSX.Eleme
     const sounds = useRoomState(room, () => (room ? listSounds(room) : [])) ?? [];
     const canAdd =
         useRoomState(room, (state) => state.maySendStateEvent(SOUND_EVENT_TYPE, client.getSafeUserId())) ?? false;
+    const canOpenToEveryone =
+        useRoomState(room, () => (room ? canLetEveryoneAddSounds(room, client.getSafeUserId()) : false)) ?? false;
     const favourites = favouritesIn(useAccountData<SoundFavourites>(client, SOUND_FAVOURITES_EVENT_TYPE), roomId);
 
     const [adding, setAdding] = useState(false);
@@ -80,6 +84,20 @@ export function HolonetSoundboardPanel({ roomId, onFinished }: Props): JSX.Eleme
         },
         [client, room],
     );
+
+    const [opening, setOpening] = useState(false);
+    const openToEveryone = useCallback(async (): Promise<void> => {
+        if (!room) return;
+        setError(null);
+        setOpening(true);
+        try {
+            await letEveryoneAddSounds(client, room);
+        } catch (e) {
+            setError(errorText(e));
+        } finally {
+            setOpening(false);
+        }
+    }, [client, room]);
 
     const toggleFavourite = useCallback(
         (name: string, favourite: boolean): void => {
@@ -172,14 +190,29 @@ export function HolonetSoundboardPanel({ roomId, onFinished }: Props): JSX.Eleme
                     {error}
                 </p>
             )}
-            {canAdd && (
-                <div className="mx_HolonetSoundboard_footer">
+            <div className="mx_HolonetSoundboard_footer">
+                {canAdd ? (
                     <button type="button" className="mx_HolonetSoundboard_addButton" onClick={() => setAdding(true)}>
                         <PlusIcon width="16px" height="16px" aria-hidden />
                         {_t("holonet_soundboard|add")}
                     </button>
-                </div>
-            )}
+                ) : (
+                    // Adding a sound changes room state, which needs the room's level for sounds
+                    <p className="mx_HolonetSoundboard_hint mx_HolonetSoundboard_noPermission">
+                        {_t("holonet_soundboard|no_permission")}
+                    </p>
+                )}
+                {canOpenToEveryone && (
+                    <button
+                        type="button"
+                        className="mx_HolonetSoundboard_link mx_HolonetSoundboard_openToEveryone"
+                        onClick={() => void openToEveryone()}
+                        disabled={opening}
+                    >
+                        {_t("holonet_soundboard|let_everyone_add")}
+                    </button>
+                )}
+            </div>
         </div>
     );
 }

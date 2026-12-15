@@ -17,6 +17,9 @@ import {
     SOUND_EVENT_TYPE,
     addSound,
     addSoundFromFile,
+    canLetEveryoneAddSounds,
+    letEveryoneAddSounds,
+    soundAddLevel,
     findCallSoundboard,
     isYouTubeLink,
     listSounds,
@@ -165,6 +168,43 @@ describe("addSoundFromFile", () => {
         const big = new File([new Uint8Array(MAX_SOUND_BYTES + 1)], "big.mp3", { type: "audio/mpeg" });
         await expect(addSoundFromFile(client, ROOM_ID, "big", big)).rejects.toThrow(UserFriendlyError);
         expect(client.uploadContent).not.toHaveBeenCalled();
+    });
+});
+
+describe("who can add sounds", () => {
+    function mkPlRoom(content?: object, maySend = true): Room {
+        return {
+            roomId: ROOM_ID,
+            currentState: {
+                getStateEvents: (type: string) =>
+                    type === "m.room.power_levels" && content ? { getContent: () => content } : null,
+                maySendStateEvent: () => maySend,
+            },
+        } as unknown as Room;
+    }
+
+    it("reads the level for sounds", () => {
+        expect(soundAddLevel(mkPlRoom())).toBe(0);
+        expect(soundAddLevel(mkPlRoom({}))).toBe(50);
+        expect(soundAddLevel(mkPlRoom({ state_default: 25 }))).toBe(25);
+        expect(soundAddLevel(mkPlRoom({ state_default: 50, events: { [SOUND_EVENT_TYPE]: 0 } }))).toBe(0);
+    });
+
+    it("only offers opening sounds up when it would change something and you're allowed", () => {
+        expect(canLetEveryoneAddSounds(mkPlRoom({ state_default: 50 }), "@me:x")).toBe(true);
+        expect(canLetEveryoneAddSounds(mkPlRoom({ state_default: 50 }, false), "@me:x")).toBe(false);
+        expect(canLetEveryoneAddSounds(mkPlRoom({ events: { [SOUND_EVENT_TYPE]: 0 } }), "@me:x")).toBe(false);
+    });
+
+    it("sets the sound level to 0 and keeps the other levels", async () => {
+        const client = mkClient();
+        await letEveryoneAddSounds(client, mkPlRoom({ ban: 50, events: { "m.room.name": 50 } }));
+        expect(client.sendStateEvent).toHaveBeenCalledWith(
+            ROOM_ID,
+            "m.room.power_levels",
+            { ban: 50, events: { "m.room.name": 50, [SOUND_EVENT_TYPE]: 0 } },
+            "",
+        );
     });
 });
 

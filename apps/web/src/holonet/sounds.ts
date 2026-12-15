@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
 Please see LICENSE files in the repository root for full details.
 */
 
-import { type MatrixClient, type Room } from "matrix-js-sdk/src/matrix";
+import { EventType, type IPowerLevelsContent, type MatrixClient, type Room } from "matrix-js-sdk/src/matrix";
 
 import { mediaFromMxc } from "../customisations/Media";
 import { UserFriendlyError } from "../languageHandler";
@@ -236,6 +236,44 @@ async function uploadSound(client: MatrixClient, roomId: string, key: string, bl
 
     const { content_uri: url } = await client.uploadContent(blob, { type: blob.type });
     await client.sendStateEvent(roomId, SOUND_EVENT_TYPE, { url }, key);
+}
+
+/**
+ * The power level needed to add, replace or remove sounds in a room.
+ * @param room - The room.
+ */
+export function soundAddLevel(room: Room): number {
+    const content = room.currentState.getStateEvents(EventType.RoomPowerLevels, "")?.getContent<IPowerLevelsContent>();
+    if (!content) return 0;
+    const level = content.events?.[SOUND_EVENT_TYPE];
+    if (Number.isSafeInteger(level)) return level!;
+    return Number.isSafeInteger(content.state_default) ? content.state_default! : 50;
+}
+
+/**
+ * Whether the user can let everyone in the room add sounds: only sounds aren't open to everyone yet, and they're
+ * allowed to change the room's permissions.
+ * @param room - The room.
+ * @param userId - The user.
+ */
+export function canLetEveryoneAddSounds(room: Room, userId: string): boolean {
+    return soundAddLevel(room) > 0 && room.currentState.maySendStateEvent(EventType.RoomPowerLevels, userId);
+}
+
+/**
+ * Lets everyone in the room add, replace and remove sounds, by setting the sound event's power level to 0.
+ * @param client - The Matrix client.
+ * @param room - The room.
+ */
+export async function letEveryoneAddSounds(client: MatrixClient, room: Room): Promise<void> {
+    const content =
+        room.currentState.getStateEvents(EventType.RoomPowerLevels, "")?.getContent<IPowerLevelsContent>() ?? {};
+    await client.sendStateEvent(
+        room.roomId,
+        EventType.RoomPowerLevels,
+        { ...content, events: { ...content.events, [SOUND_EVENT_TYPE]: 0 } },
+        "",
+    );
 }
 
 /**

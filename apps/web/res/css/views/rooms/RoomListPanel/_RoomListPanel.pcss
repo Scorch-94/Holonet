@@ -155,6 +155,22 @@
         white-space: normal;
     }
 
+    .mx_HolonetSoundboard_noPermission {
+        margin: 0;
+        text-align: center;
+    }
+
+    .mx_HolonetSoundboard_openToEveryone {
+        display: block;
+        margin: var(--cpd-space-2x) auto 0;
+        font: var(--cpd-font-body-xs-semibold);
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+    }
+
     input:not([type="file"]) {
         box-sizing: border-box;
         width: 100%;

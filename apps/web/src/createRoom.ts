@@ -49,6 +49,7 @@ import { ElementCallMemberEventType } from "./call-types";
 import { htmlSerializeFromMdIfNeeded } from "./editor/serialize";
 import { SDKContextClass } from "./contexts/SDKContextClass.ts";
 import SdkConfig from "./SdkConfig";
+import { SOUND_EVENT_TYPE } from "./holonet/sounds";
 
 // we define a number of interfaces which take their names from the js-sdk
 export interface IOpts {
@@ -201,6 +202,17 @@ export default async function createRoom(client: MatrixClient, opts: IOpts): Pro
                 ...DEFAULT_EVENTS_POWER_LEVEL,
                 // It should always (including non video rooms) be possible to join a group call.
                 [ElementCallMemberEventType.name]: 0,
+            },
+        };
+    }
+
+    // Holonet: let everyone in a new room add soundboard sounds, not just moderators
+    if (opts.roomType !== RoomType.Space) {
+        createOpts.power_level_content_override = {
+            ...createOpts.power_level_content_override,
+            events: {
+                ...(createOpts.power_level_content_override?.events ?? DEFAULT_EVENTS_POWER_LEVEL),
+                [SOUND_EVENT_TYPE]: 0,
             },
         };
     }

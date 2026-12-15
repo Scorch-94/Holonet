@@ -12,7 +12,7 @@ import React from "react";
 import { render, screen, waitFor, within } from "test-utils-rtl";
 import { createTestClient, mkEvent, withClientContextRenderOptions } from "test-utils";
 import userEvent from "@testing-library/user-event";
-import { type MatrixClient, MatrixEvent, Room } from "matrix-js-sdk/src/matrix";
+import { EventType, type MatrixClient, MatrixEvent, Room } from "matrix-js-sdk/src/matrix";
 
 import { HolonetSoundboardPanel } from "./HolonetSoundboardPanel";
 import { SOUND_EVENT_TYPE } from "../../../../holonet/sounds";
@@ -88,10 +88,36 @@ describe("<HolonetSoundboardPanel />", () => {
         expect(await screen.findByRole("alert")).toHaveTextContent(/Join this room's call/);
     });
 
-    it("hides adding when you can't change the soundboard", () => {
+    it("explains why adding is unavailable when you can't change the soundboard", () => {
         vi.mocked(room.currentState.maySendStateEvent).mockReturnValue(false);
         renderPanel();
         expect(screen.queryByRole("button", { name: "Add sound" })).not.toBeInTheDocument();
+        expect(screen.getByText(/Only moderators can add sounds/)).toBeInTheDocument();
+    });
+
+    it("lets an admin open adding sounds to everyone", async () => {
+        room.currentState.setStateEvents([
+            mkEvent({
+                event: true,
+                type: EventType.RoomPowerLevels,
+                room: ROOM_ID,
+                user: client.getSafeUserId(),
+                skey: "",
+                content: { users: { [client.getSafeUserId()]: 100 }, state_default: 50, events: { "m.room.name": 50 } },
+            }),
+        ]);
+        renderPanel();
+        await userEvent.click(screen.getByRole("button", { name: "Let everyone in this room add sounds" }));
+        expect(client.sendStateEvent).toHaveBeenCalledWith(
+            ROOM_ID,
+            EventType.RoomPowerLevels,
+            {
+                users: { [client.getSafeUserId()]: 100 },
+                state_default: 50,
+                events: { "m.room.name": 50, [SOUND_EVENT_TYPE]: 0 },
+            },
+            "",
+        );
     });
 
     it("adds a sound from a saved file", async () => {
