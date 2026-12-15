@@ -1,0 +1,13 @@
+diff --git a/dist/element-call.js b/dist/element-call.js
+index 7942463..4534c86 100644
+--- a/dist/element-call.js
++++ b/dist/element-call.js
+@@ -24842,7 +24842,7 @@ function OH(e, t, n) {
+ 		videoEnabled: !1
+ 	} : {
+ 		audioEnabled: !0,
+-		videoEnabled: t != "audio"
++		videoEnabled: !1
+ 	};
+ }
+ // src/state/useMuteStates.ts
