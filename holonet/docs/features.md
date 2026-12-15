@@ -12,6 +12,19 @@ Each section: what members see, how it works, and where the code is. Event types
   installs alongside Element without clashing.
 - Files: `holonet/config.json`, `holonet/build.json`, `apps/web/res/vector-icons/`, `apps/desktop/build/icon.*`.
 
+## Themes
+
+- **Holonet Dark** is the default. Members can switch to **Holonet Kyber** (Star Wars: deep space, purple kyber glow,
+  a lightsaber blade on the open room) or **Holonet Empire** (Imperial: gunmetal hull plating, square corners,
+  Imperial red) from Quick settings → Theme, or Settings → Appearance. Element's Light and Dark stay available.
+- Themes are Element custom themes in `setting_defaults.custom_themes`. A theme can also set `holonet_style`; the
+  app then puts `data-holonet-theme="<style>"` on `<body>` and the matching rules in `_HolonetThemes.pcss` add what a
+  colour list can't (star fields, glows, header type). Only styles listed in `HOLONET_THEME_STYLES` are applied.
+- To add a theme: add an entry to `custom_themes` in `holonet/config.json`; for extra CSS, add its style name to
+  `HOLONET_THEME_STYLES` and a `body[data-holonet-theme="<style>"]` block to the CSS file.
+- Files: `holonet/config.json`, `apps/web/src/holonet/themeStyle.ts`, `apps/web/src/theme.ts` (one call in
+  `setTheme`), `apps/web/res/css/holonet/_HolonetThemes.pcss`.
+
 ## Sign-in
 
 - One-step sign-in: the page asks only for **Email or username** and a password. No homeserver box, no "Edit" link,

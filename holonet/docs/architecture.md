@@ -86,6 +86,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/components/views/rooms/RoomHeader/RoomHeader.tsx`                                    | No call-type picker; expand/collapse icons; phone icon on Join                         |
 | `apps/web/src/models/Call.ts`                                                                      | Tracks Element Call's mic state; `setMicrophoneEnabled` for the status bar             |
 | `apps/web/src/createRoom.ts`                                                                       | New rooms let everyone (PL 0) send `cloud.trevors.holonet.sound`                       |
+| `apps/web/src/theme.ts`                                                                            | Custom themes can set `holonet_style`; `setTheme` marks the body with it               |
 | `apps/web/src/stores/right-panel/RightPanelStore.ts`                                               | Rooms open with the member list showing                                                |
 | `apps/web/src/stores/room-list-v3/section.ts`, `skip-list/filters/SectionFilter.ts`                | Adds the Voice rooms section (`holonet.voice`)                                         |
 | `apps/web/src/viewmodels/room-list/RoomListItemViewModel.ts` (+ section header / list VMs)         | Call participants and banner under rooms; clicking a voice room joins its call         |
