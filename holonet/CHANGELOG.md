@@ -1,0 +1,99 @@
+# Holonet changelog
+
+Holonet's own changes on top of Element. The root [`CHANGELOG.md`](../CHANGELOG.md) is upstream Element's and is left
+as it is so upstream merges stay clean.
+
+Versions are `2.<CI run number>.0`, so gaps between versions are normal (see
+[docs/releases.md](docs/releases.md)). Add new entries under **Unreleased**; when releasing, rename that heading to
+the version and date and start a new empty Unreleased section.
+
+## Unreleased
+
+Merged into `holonet` after v2.38.0 (PRs 13–17).
+
+### Soundboard
+- One shared soundboard for the whole server, in the room `#soundboard:trevors.cloud` (or `holonet_soundboard_room`).
+  The panel joins it automatically, or offers **Set up the soundboard** if it doesn't exist yet; whoever sets it up
+  is its admin. `/sound` uses the same room and plays into the call you're in. (PR 16)
+- Everyone can add sounds; only soundboard admins can replace or remove them, and admins get a remove button on each
+  sound. (PRs 13, 16)
+- The panel explains why you can't add sounds instead of hiding the button; room admins get a "Let everyone add
+  sounds" button. New rooms let everyone add sounds. (PR 13)
+
+### Calls
+- Every call starts with the microphone **on** and the camera **off** (Element Call patched). (PR 15)
+- The Join button for an ongoing call shows a phone icon. (PR 14)
+
+### Sign-in
+- One-step sign-in: just **Email or username** and password, always on `matrix.trevors.cloud`. No homeserver box or
+  "Sign in with" dropdown. **Create account** opens `https://signup.trevors.cloud`. New config keys
+  `holonet_simple_login`, `holonet_signup_url`. (PR 17)
+
+### Docs
+- Added `holonet/docs/` (architecture, features, reference, development, releases, servers, status), this changelog,
+  a Holonet section in the README and Holonet notes for AI assistants in `AGENTS.md` / `CLAUDE.md`.
+
+## 2.38.0 (2026-12-15)
+
+- **New layout:** the Discord-style layout tested as "Holocord" is now the main Holonet app (PR 9):
+  - member list on the right, open by default, grouped into Online / Away / Offline;
+  - **Voice rooms** section in the room list; `/voiceroom on|off` marks a room (`cloud.trevors.holonet.voice_room`);
+    clicking a voice room joins its call with the mic only, showing who's in it underneath;
+  - **status bar** at the bottom-left with presence, mute, deafen and disconnect;
+  - compact message layout on by default.
+- **Soundboard panel:** the status bar's settings gear became a soundboard button that opens a panel to search sounds,
+  star favourites (synced in account data), play, and add from a file or a link. Settings are now only in the space
+  bar's gear. Holonet accent colour and gold stars. (PRs 11, 12)
+- **YouTube sounds:** `/sound add <name> <YouTube link> [start] [length]` clips up to 15 s through the new sound
+  clipper service (`holonet/server/sound-clipper`), once it is deployed and `holonet_sound_clipper_url` is set.
+  `/sound add` also explains a missing name. (PR 10)
+- The separate Holocord app and its pre-release channel were removed.
+
+## 2.33.0 (2026-12-14)
+
+- **Matrix calls by default:** call buttons start an Element Call straight away with no "which kind of call?" prompt.
+  Legacy calls are an opt-in in Settings → Voice & video. (PR 7)
+- **One-click join** from the room header: call and Join buttons skip the lobby; shift-click opens it. Maximise /
+  minimise call uses expand/collapse arrows. (PR 3)
+- **Animated avatars in the timeline:** GIF avatars play next to messages. (PR 4)
+
+## 2.29.0 (2026-12-13)
+
+- **Animated profile pictures** play in the full profile panel. (PR 1)
+- **Presence badges** in the lower-right corner of avatars (online, away, busy, offline) in the member list, DM
+  avatars in the room list and the DM room header. Needs presence enabled on Synapse. (PR 2)
+
+## 2.26.0 (2026-12-06)
+
+- A downloaded update shows as a floating **Update ready** box in the bottom-right corner, with Restart now / Later.
+
+## 2.22.0 (2026-12-06)
+
+- **Soundboard:** `/sound` plays sounds into a room's call for everyone in it, mixed into the player's microphone.
+  Sounds are room state `cloud.trevors.holonet.sound`.
+
+## 2.20.0 (2026-12-06)
+
+- **Call banner:** `/callbanner <image link>|clear` sets a GIF or image shown above the people in a room's call.
+
+## 2.17.0 (2026-12-06)
+
+- The room list shows who is in a room's call underneath the room.
+
+## 2.14.0 (2026-12-06)
+
+- **Auto-updates** from GitHub Releases: each build is `2.<build number>.0`, releases carry the Squirrel `RELEASES`
+  file and package, and the desktop updater reads them.
+- Voice backend groundwork (server only): MatrixRTC runbook, TrueNAS test stack, fixes for `OPEN_ID_ERROR`, lk-jwt
+  connection and ghost participants.
+
+## 1.12.36-holonet.10 (2026-11-28)
+
+- Holonet icons, and Holonet branding on the sign-in and home pages; signup guide and Help Desk links; desktop download links point at
+  this repo's releases.
+
+## 1.12.36-holonet.7 (2026-11-28)
+
+- First Holonet build, forked from Element 1.12.36: Holonet config (trevors.cloud, Holonet Dark theme), Windows
+  installer with its own app identity, CI type checks and tests, GitHub Releases from manual builds.
+- **Help section** seeded into every member's room list from `holonet_help_section`.

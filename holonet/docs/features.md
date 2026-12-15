@@ -1,0 +1,166 @@
+# Holonet features
+
+Each section: what members see, how it works, and where the code is. Event types and config keys are collected in
+[matrix-and-config.md](matrix-and-config.md). Release versions are in [../CHANGELOG.md](../CHANGELOG.md).
+
+## Branding and identity
+
+- Name "Holonet", purple "Holonet Dark" custom theme (default), Holonet logo on sign-in/home, icons for web and desktop.
+- Signup guide and Help Desk links replace element.io links. Labs settings hidden; guests disabled; custom homeserver
+  URLs disabled.
+- Desktop identity comes from `holonet/build.json` (app id `cloud.trevors.holonet`, `holonet://` links), so it
+  installs alongside Element without clashing.
+- Files: `holonet/config.json`, `holonet/build.json`, `apps/web/res/vector-icons/`, `apps/desktop/build/icon.*`.
+
+## Sign-in
+
+- One-step sign-in: the page asks only for **Email or username** and a password. No homeserver box, no "Edit" link,
+  no "Sign in with" dropdown. Anything with an `@` in the middle is sent as an email address, anything else as a
+  username on `matrix.trevors.cloud`.
+- "Create account" opens `https://signup.trevors.cloud` instead of the homeserver's own registration.
+- Config: `holonet_simple_login: true`, `holonet_signup_url`.
+- Files: `apps/web/src/components/structures/auth/Login.tsx`, `apps/web/src/components/views/auth/PasswordLogin.tsx`
+  (tests in `Login.test.tsx`).
+
+## Layout (formerly "Holocord")
+
+A Discord-style layout, first built as a separate test app called Holocord and made the main Holonet layout in PR 9.
+
+- **Member list on the right, open by default** in every room (not spaces). Members are grouped under **Online**,
+  **Away** and **Offline** headings with counts; busy (do not disturb) counts as online. If the server doesn't share
+  presence, everyone is under one **Members** heading. Invited people keep their own group.
+    - `apps/web/src/holonet/memberGroups.ts`, `MemberListViewModel.ts`, `MemberList/MemberListHeadingView.tsx`,
+      `RightPanelStore.ts`.
+- **Voice rooms section** in the room list, after the text rooms. See [Voice rooms](#voice-rooms).
+- **Status bar** at the bottom-left of the room list. See [Status bar](#status-bar-mute-deafen).
+- **Compact message layout** on by default (`setting_defaults.useCompactLayout: true`; upstream only allowed that per
+  device, Holonet made it configurable). Timeline tweaks in `apps/web/res/css/holonet/_HolonetTimeline.pcss`.
+- Spaces stay in Element's left icon rail. Settings are reached from the gear in the space bar.
+
+## Presence badges
+
+- Avatars get a small badge in the lower-right corner: green dot = online, amber moon = away, red dot with a bar =
+  busy, grey ring = offline. Shown in the member list, on DM avatars in the room list and in the DM room header.
+- Only meaningful if Synapse has `presence: enabled: true`.
+- Files: `apps/web/src/components/views/avatars/PresenceBadge.tsx` (+ `.pcss`), used by `DecoratedRoomAvatarView.tsx`
+  and `PresenceIconView.tsx`.
+
+## Animated (GIF) avatars
+
+- GIF avatars play in the full profile panel and next to messages in the timeline. Elsewhere they stay as still
+  thumbnails (cheaper).
+- How: `MemberAvatar` has an `animated` prop that loads the original upload instead of a server thumbnail (thumbnails
+  are a still first frame), falling back to the thumbnail if that fails.
+- Files: `MemberAvatar.tsx`, `UserInfoHeaderView.tsx`, `EventTileAvatarAdapter.tsx`.
+
+## Help section
+
+- On first start every member gets a **Help** section at the top of their room list containing the configured Help
+  rooms (FAQ, Holonet help, Empire support). Each room is added the first time the member is found in it.
+- Members can collapse it, move rooms out, or delete it; those choices are remembered and never undone, via account
+  data `cloud.trevors.holonet.help_section`. Rooms the member already put in another section stay there.
+- Config: `holonet_help_section: { name, rooms[] }` (room ids or aliases).
+- Files: `apps/web/src/holonet/HelpSectionSeeder.ts`, started from `MatrixChat.tsx` after the first sync.
+
+## Calls
+
+Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [servers.md](servers.md).
+
+- **Matrix calls by default, no prompt.** The voice/video buttons in the room header start a call straight away with
+  the preferred type. Matrix calls come first unless the member turns on legacy calls in Settings → Voice & video
+  (`enableLegacyCallsVoip`, default `false` in Holonet, `true` upstream). Files: `hooks/room/useRoomCall.ts`,
+  `RoomHeader.tsx`, `settings/Settings.tsx`.
+- **One-click join.** Call buttons and the Join button skip Element Call's lobby. **Shift-click** opens the lobby to
+  pick devices first. Video rooms still show the lobby.
+- **Join button shows a phone icon** for an ongoing call, whatever kind of session it is.
+- Maximise/minimise call uses expand/collapse arrows instead of a camera icon.
+- **Mic on, camera off on join**, always. Element Call has no option for this, so `calculateInitialMuteState` is
+  patched in both `@element-hq/element-call-embedded` and `@element-hq/element-call-component` (pinned to **0.28.2** in
+  `pnpm-workspace.yaml`, patches in `patches/`). Redo the patches when bumping Element Call.
+
+## Voice rooms
+
+- Any room can be made a voice room with `/voiceroom on` (and back with `/voiceroom off`). Element video rooms also
+  count as voice rooms.
+- Voice rooms appear in their own **Voice rooms** section of the room list, show who's in the call underneath, and
+  **clicking one joins its call** straight away with the microphone only, skipping the lobby. The call keeps running in
+  the floating window while the room's chat shows.
+- Marker: room state `cloud.trevors.holonet.voice_room` `{ "enabled": true }` (state key `""`). The older Holocord marker
+  `cloud.trevors.holocord.voice_room` is still read; the Holonet marker wins once set.
+- The section tag `holonet.voice` is automatic: rooms can't be dragged into or out of it.
+- Files: `apps/web/src/holonet/voiceRooms.ts`, `slash-commands/voiceroom.ts`, `stores/room-list-v3/section.ts`,
+  `skip-list/filters/SectionFilter.ts`, `viewmodels/room-list/RoomListItemViewModel.ts`.
+
+## Call participants and call banner in the room list
+
+- Under any room with an active call, the room list shows the people in it (avatars + names, sorted by name).
+- `/callbanner <image URL>` sets a GIF or image shown above those people; `/callbanner clear` removes it. Web images
+  are downloaded and re-uploaded to the homeserver (max 8 MB) so the banner survives the original link disappearing.
+  The full image is used, not a thumbnail, so GIFs animate.
+- Banner: room state `cloud.trevors.holonet.call_banner` `{ "url": "mxc://..." }`.
+- Files: `apps/web/src/holonet/callParticipants.ts`, `callBanner.ts`, `slash-commands/callbanner.ts`,
+  `RoomListItemViewModel.ts`, and the view `packages/shared-components/src/room-list/VirtualizedRoomListView/CallParticipantsView/`.
+
+## Status bar (mute, deafen)
+
+- Bottom-left of the room list: your avatar and presence, "Voice connected" + Disconnect when in a call, and buttons
+  for **Mute**, **Deafen** and the **Soundboard**. (The old settings gear here was replaced by the soundboard button.)
+- Mute turns your mic off. Deafen silences everyone else and also mutes your mic; undeafening turns the mic back on
+  unless you had muted it yourself; pressing mute while deafened undoes both. Both can be set before joining, and a
+  call joined while muted/deafened starts that way.
+- How: `models/Call.ts` now tracks Element Call's mic state and exposes `setMicrophoneEnabled` (via the widget API or
+  the React embedding). Deafen silences the `audio`/`video` elements inside the same-origin Element Call iframe,
+  re-checked periodically for people who join later.
+- Files: `apps/web/src/holonet/voiceControls.ts`, `HolonetStatusBar.tsx`, `models/Call.ts`.
+- Not verified on a real multi-person call in CI (no LiveKit there).
+
+## Soundboard
+
+One shared soundboard for the whole server. Sounds play **into the call**, so everyone in it hears them.
+
+- **Where the sounds live:** state events `cloud.trevors.holonet.sound` (state key = sound name,
+  content `{ "url": "mxc://..." }`, `{}` = removed) in **one shared room**, alias `holonet_soundboard_room` from config
+  or `#soundboard:<your server>` (so `#soundboard:trevors.cloud`). The app auto-joins it the first time the panel or
+  `/sound` is used. If no room has that alias, the panel offers **Set up the soundboard**, which creates it (public to
+  join, unencrypted, everyone can add sounds). The person who sets it up becomes its admin.
+- **Permissions:** anyone who may send `cloud.trevors.holonet.sound` can add new sounds. Only people who can change
+  the soundboard room's power levels (its admins) can **replace or remove** sounds. Matrix can't tell add from replace,
+  so the replace/remove rule is enforced **in the app only**. New rooms created in Holonet also set that event's power
+  level to 0, and room admins get a "Let everyone add sounds" button for older rooms.
+- **Panel** (status bar button): search, starred favourites first (stored in account data
+  `cloud.trevors.holonet.sound_favourites`, so they follow you between devices), play, add from an audio file
+  (drag-and-drop or picker; MP3/OGG/WAV up to 2 MB) or from a link (audio file or YouTube with optional start and
+  length), and admin-only remove. Shows a clear reason when you can't add.
+- **Slash command:**
+    ```
+    /sound <name>                                     play into this room's call (you must be in it, mic on)
+    /sound list                                       list sounds
+    /sound add <name> <link>                          add from https://, mxc:// or a YouTube link
+    /sound add <name> <youtube link> [start] [secs]   clip from YouTube, e.g. 1:23 5
+    /sound remove <name>                              admins only
+    ```
+    Names: lowercase letters, digits, `-`, `_`, up to 32 characters. Sounds: max 2 MB, played for max 15 s.
+- **How playback works:** at build time `webpack.config.ts` copies `apps/web/res/holonet/holonet-soundboard.js` into
+  the bundled Element Call page and adds a `<script>` at the top of its `<head>` (`injectSoundboard.ts`). That script
+  wraps `getUserMedia` so the microphone track Element Call sends is a mix of the real mic and a soundboard channel.
+  Holonet (same origin) calls `iframe.contentWindow.holonetSoundboard.play(arrayBuffer)`. Because the sound rides in
+  the player's own mic track, it works in encrypted calls and is heard by every client, including Element X. Sounds
+  are silent while the player is muted. CI fails the build if the script is missing from the Element Call page.
+- **YouTube links** need the sound clipper service (see [servers.md](servers.md#sound-clipper)). The app sends the
+  link, start, length and a short-lived Matrix **OpenID token** (never the access token) to
+  `holonet_sound_clipper_url`, gets back an Ogg Opus clip and uploads it like any other sound. Without that config
+  key, YouTube links are refused with an explanation.
+- Files: `apps/web/src/holonet/sounds.ts`, `soundboardRoom.ts`, `soundFavourites.ts`, `injectSoundboard.ts`,
+  `res/holonet/holonet-soundboard.js`, `slash-commands/sound.tsx`, `RoomListPanel/HolonetSoundboardPanel.tsx`,
+  `HolonetSoundboardIcon.tsx`, `createRoom.ts`.
+
+## Desktop updates
+
+- Releases are published to this repo's GitHub Releases; the desktop app's `update_base_url` is
+  `https://github.com/Scorch-94/Holonet/releases/latest/download/`. Squirrel.Windows reads `RELEASES` and the `.nupkg`
+  from the latest release. `apps/desktop/src/holonet-update-feed.ts` makes that URL work (Element's own server uses
+  per-platform folders; GitHub can't).
+- When an update has downloaded, a floating **Update ready** box appears bottom-right with **Restart now** / **Later**,
+  instead of Element's toast and changelog dialog. Files: `apps/web/src/holonet/UpdatePrompt.tsx`, `updatePrompt.ts`,
+  `toasts/UpdateToast.tsx`.
+- See [releases.md](releases.md) for versioning.

@@ -1,3 +1,30 @@
+# Holonet
+
+**Holonet** is the chat app for the trevors.cloud Matrix community: a fork of Element Web / Element Desktop with a
+Discord-style layout (member list grouped by presence, voice rooms, a status bar with mute and deafen), one-click
+Matrix calls, a shared soundboard that plays into calls, call banners, presence badges, animated avatars and a
+one-step sign-in.
+
+- **Download (Windows):** [latest release](https://github.com/Scorch-94/Holonet/releases/latest), file
+  `Holonet-Setup-<version>.exe`. Installed copies update themselves.
+- **Documentation:** [`holonet/docs/`](holonet/docs/README.md), starting with the
+  [overview and ground rules](holonet/docs/README.md).
+- **Changelog:** [`holonet/CHANGELOG.md`](holonet/CHANGELOG.md). (The root `CHANGELOG.md` is upstream Element's.)
+- **Working on the code, or an AI assistant helping someone who is:** read [`AGENTS.md`](AGENTS.md) (Holonet section
+  first) and [`holonet/docs/`](holonet/docs/README.md).
+
+|                |                                                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Default branch | `holonet`                                                                                                            |
+| Based on       | Element 1.12.36                                                                                                      |
+| Server         | `matrix.trevors.cloud` (server name `trevors.cloud`)                                                                 |
+| Builds         | [`.github/workflows/holonet-build.yml`](.github/workflows/holonet-build.yml): every push builds; releases are manual |
+| Licence        | Same as upstream Element: AGPL-3.0 or GPL-3.0 (see the `LICENSE-*` files)                                            |
+
+Everything below this line is upstream Element's README, kept for reference.
+
+---
+
 [![Chat](https://img.shields.io/matrix/element-web:matrix.org?logo=matrix)](https://matrix.to/#/#element-web:matrix.org)
 ![Tests](https://github.com/element-hq/element-web/actions/workflows/tests.yaml/badge.svg)
 ![Static Analysis](https://github.com/element-hq/element-web/actions/workflows/static_analysis.yaml/badge.svg)

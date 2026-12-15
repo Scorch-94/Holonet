@@ -1,0 +1,75 @@
+# Builds and releases
+
+Everything is done by one workflow: [`.github/workflows/holonet-build.yml`](../../.github/workflows/holonet-build.yml)
+("Holonet build").
+
+## What the workflow does
+
+| Job       | Runs on | Does                                                                                                                                                   |
+| --------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `check`   | Ubuntu  | Type checks (web, shared components, desktop) and the Holonet unit tests                                                                               |
+| `web`     | Ubuntu  | `pnpm install`, copies `holonet/config.json` in, builds `apps/web`, checks the soundboard script is in the Element Call page, uploads `holonet-webapp` |
+| `windows` | Windows | Sets the version, packages the web app into Electron, builds the Squirrel installer with `holonet/build.json`, uploads `holonet-windows-x64`           |
+| `release` | Ubuntu  | Only for a manual run on `holonet` with **Publish** ticked: creates the GitHub Release                                                                 |
+
+Triggers:
+
+- **Every push to `holonet`** builds and tests (artifacts kept 14 days). Changes only under `holonet/server/**` don't
+  trigger a build.
+- **Manual run** (Actions → Holonet build → Run workflow, branch `holonet`, tick "Publish this build as a GitHub
+  Release") publishes a release. Same thing from the API:
+    ```sh
+    gh api -X POST repos/Scorch-94/Holonet/actions/workflows/holonet-build.yml/dispatches \
+        -f ref=holonet -F 'inputs[publish_release]=true'
+    ```
+    A run takes about 10 minutes.
+
+## Versions
+
+- Version = **`2.<workflow run number>.0`**, set in CI (no version-bump commits). Tag `v2.N.0`. Run numbers only go
+  up, so every build is newer than the last, which Squirrel needs to auto-update.
+- 2.x started at run 14; earlier releases were `v1.12.36-holonet.N`. The Element version it's based on goes in the
+  release notes.
+- Because the number comes from the run, the next version isn't known until the run starts. Gaps (e.g. 2.33 → 2.38)
+  are normal: pushes to `holonet` use up run numbers too.
+
+## Release assets
+
+- `Holonet-Setup-<version>.exe`: the installer for new installs. **Not code-signed**, so Windows SmartScreen shows a
+  prompt ("More info → Run anyway").
+- `RELEASES` and `holonet-desktop-<version>-full.nupkg`: what installed copies update from. Names must stay as built.
+- `holonet-webapp-<version>.tar.gz`: the static web app, for hosting.
+
+Installed copies check `https://github.com/Scorch-94/Holonet/releases/latest/download/` and update to the repo's
+**latest** release. So:
+
+- Never publish anything else as the repo's latest release (mark test/spinoff builds as pre-releases).
+- Only the `holonet` branch can publish (enforced in the workflow).
+
+## Release notes
+
+The workflow writes a fixed body ("Based on Element X… download Holonet-Setup…"). Feature notes are added by hand:
+edit the release on GitHub and paste the notes above the install text. Take them from
+[`holonet/CHANGELOG.md`](../CHANGELOG.md), then move that section's "Unreleased" heading to the new version.
+
+## Security review
+
+Required before **every** release (owner's standing rule):
+
+1. List every commit since the previous release tag: `git log v2.<prev>.0..origin/holonet`.
+2. Check authorship on GitHub, not just `git log` (names can be faked): `gh api repos/Scorch-94/Holonet/pulls/<n>/commits`
+   shows verified signatures. Expected authors: Claude (GitHub-verified signature), Scorch-94, tpz84. **Flag anything
+   else.**
+3. Read the diff for anything questionable: unexpected network calls, obfuscated code, access to credentials or tokens,
+   new or changed dependencies (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `patches/`), changes to
+   `.github/workflows/` or build scripts (`webpack.config.ts`, `apps/desktop` build config).
+4. Report the findings to the owner and wait for the go-ahead before running the publish.
+
+At the time of writing, everything up to
+`205b616` (v2.38.0) was reviewed and clean.
+
+## Hosting the web app
+
+The `holonet-webapp-<version>.tar.gz` asset (or the `holonet-webapp` CI artifact) is a static site. Extract it into
+a folder served by Caddy (or any web server). `config.json` is already inside. Serve it over HTTPS; Element Call
+needs a secure context for the microphone.
