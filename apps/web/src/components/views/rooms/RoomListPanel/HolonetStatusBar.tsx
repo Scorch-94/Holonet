@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
 Please see LICENSE files in the repository root for full details.
 */
 
-import React, { type JSX, useCallback, useContext, useRef, useState, useSyncExternalStore } from "react";
+import React, { type JSX, useCallback, useRef, useState, useSyncExternalStore } from "react";
 import classNames from "classnames";
 import { IconButton, Tooltip } from "@vector-im/compound-web";
 import {
@@ -26,7 +26,6 @@ import BaseAvatar from "../../avatars/BaseAvatar";
 import { PresenceBadge, toPresenceBadgeState } from "../../avatars/PresenceBadge";
 import { VoiceControls, VoiceControlsEvent } from "../../../../holonet/voiceControls";
 import { CallStore } from "../../../../stores/CallStore";
-import { SDKContext } from "../../../../contexts/SDKContext";
 import ContextMenu, { alwaysAboveRightOf, ChevronFace } from "../../../structures/ContextMenu";
 import { HolonetSoundboardPanel } from "./HolonetSoundboardPanel";
 import { HolonetSoundboardIcon } from "./HolonetSoundboardIcon";
@@ -59,7 +58,6 @@ export function HolonetStatusBar(): JSX.Element {
     const client = useMatrixClientContext();
     const userId = client.getSafeUserId();
     const controls = VoiceControls.instance;
-    const sdkContext = useContext(SDKContext);
     const { muted, deafened, inCall } = useVoiceControls(controls);
 
     const displayName = useEventEmitterState(
@@ -78,13 +76,10 @@ export function HolonetStatusBar(): JSX.Element {
     const callRoomId = inCall ? [...CallStore.instance.connectedCalls][0]?.roomId : undefined;
     const connectedRoom = callRoomId ? client.getRoom(callRoomId)?.name : undefined;
 
-    // The soundboard shows the sounds of the room you're in a call with, or else the room you're looking at
+    // The shared soundboard opens above the bar; its sounds play into the call you're in
     const barRef = useRef<HTMLDivElement>(null);
-    const [soundboardRoomId, setSoundboardRoomId] = useState<string | null>(null);
-    const toggleSoundboard = (): void => {
-        if (soundboardRoomId) setSoundboardRoomId(null);
-        else setSoundboardRoomId(callRoomId ?? sdkContext.roomViewStore.getRoomId() ?? null);
-    };
+    const [soundboardOpen, setSoundboardOpen] = useState(false);
+    const toggleSoundboard = (): void => setSoundboardOpen((open) => !open);
     const soundboardLabel = _t("holonet_status_bar|soundboard");
 
     const presenceLabel = presence ? _t(`holonet_status_bar|${presence === "unavailable" ? "away" : presence}`) : "";
@@ -150,25 +145,25 @@ export function HolonetStatusBar(): JSX.Element {
                     <Tooltip label={soundboardLabel}>
                         <IconButton
                             size="32px"
-                            className={classNames({ mx_HolonetStatusBar_active: !!soundboardRoomId })}
+                            className={classNames({ mx_HolonetStatusBar_active: soundboardOpen })}
                             onClick={toggleSoundboard}
                             aria-label={soundboardLabel}
-                            aria-expanded={!!soundboardRoomId}
+                            aria-expanded={soundboardOpen}
                         >
                             <HolonetSoundboardIcon />
                         </IconButton>
                     </Tooltip>
                 </div>
             </div>
-            {soundboardRoomId && barRef.current && (
+            {soundboardOpen && barRef.current && (
                 <ContextMenu
                     {...alwaysAboveRightOf(barRef.current.getBoundingClientRect(), ChevronFace.None, 8)}
-                    onFinished={() => setSoundboardRoomId(null)}
+                    onFinished={() => setSoundboardOpen(false)}
                     managed={false}
                     focusLock={true}
                     wrapperClassName="mx_HolonetSoundboard_wrapper"
                 >
-                    <HolonetSoundboardPanel roomId={soundboardRoomId} onFinished={() => setSoundboardRoomId(null)} />
+                    <HolonetSoundboardPanel callRoomId={callRoomId} onFinished={() => setSoundboardOpen(false)} />
                 </ContextMenu>
             )}
         </div>

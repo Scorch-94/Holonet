@@ -59,6 +59,8 @@ function mkClient(): MatrixClient {
         sendStateEvent: vi.fn().mockResolvedValue({}),
         uploadContent: vi.fn().mockResolvedValue({ content_uri: "mxc://trevors.cloud/sound" }),
         getOpenIdToken: vi.fn().mockResolvedValue({ access_token: "openid", matrix_server_name: "trevors.cloud" }),
+        getRoom: vi.fn().mockReturnValue(null),
+        getSafeUserId: () => "@me:trevors.cloud",
     } as unknown as MatrixClient;
 }
 
@@ -208,6 +210,41 @@ describe("who can add sounds", () => {
     });
 });
 
+describe("admin-only replacing and removing", () => {
+    function soundRoom(admin: boolean): Room {
+        const room = mkRoom({ horn: { url: "mxc://trevors.cloud/h" } });
+        (room.currentState as unknown as { maySendStateEvent: () => boolean }).maySendStateEvent = () => admin;
+        return room;
+    }
+
+    it("lets anyone add a new sound but only admins replace one", async () => {
+        const client = mkClient();
+        vi.mocked(client.getRoom).mockReturnValue(soundRoom(false));
+        await addSound(client, ROOM_ID, "quack", "mxc://trevors.cloud/q");
+        expect(client.sendStateEvent).toHaveBeenCalledTimes(1);
+        await expect(addSound(client, ROOM_ID, "horn", "mxc://trevors.cloud/x")).rejects.toThrow(UserFriendlyError);
+        await expect(
+            addSoundFromFile(client, ROOM_ID, "horn", new File(["x"], "h.ogg", { type: "audio/ogg" })),
+        ).rejects.toThrow(UserFriendlyError);
+        expect(client.sendStateEvent).toHaveBeenCalledTimes(1);
+
+        vi.mocked(client.getRoom).mockReturnValue(soundRoom(true));
+        await addSound(client, ROOM_ID, "horn", "mxc://trevors.cloud/x");
+        expect(client.sendStateEvent).toHaveBeenCalledTimes(2);
+    });
+
+    it("only lets admins remove sounds", async () => {
+        const client = mkClient();
+        vi.mocked(client.getRoom).mockReturnValue(soundRoom(false));
+        await expect(removeSound(client, ROOM_ID, "horn")).rejects.toThrow(UserFriendlyError);
+        expect(client.sendStateEvent).not.toHaveBeenCalled();
+
+        vi.mocked(client.getRoom).mockReturnValue(soundRoom(true));
+        await removeSound(client, ROOM_ID, "horn");
+        expect(client.sendStateEvent).toHaveBeenCalledWith(ROOM_ID, SOUND_EVENT_TYPE, {}, "horn");
+    });
+});
+
 describe("YouTube links", () => {
     const LINK = "https://www.youtube.com/watch?v=9FLRHejWAo8";
     const CLIPPER = "https://rtc.trevors.cloud/holonet/sound-clip";
@@ -297,16 +334,21 @@ describe("playSound", () => {
         const soundboard = { isReady: () => true, play: vi.fn().mockResolvedValue(undefined) };
         addCallIframe(ROOM_ID, soundboard);
 
-        await playSound(mkClient(), mkRoom({ horn: { url: "mxc://trevors.cloud/h" } }), "horn");
+        // The sounds live in the shared soundboard room and play into another room's call
+        const soundRoom = {
+            ...mkRoom({ horn: { url: "mxc://trevors.cloud/h" } }),
+            roomId: "!sounds:trevors.cloud",
+        } as Room;
+        await playSound(mkClient(), soundRoom, "horn", ROOM_ID);
 
         expect(fetch).toHaveBeenCalledWith("https://media.example/trevors.cloud/h");
         expect(soundboard.play).toHaveBeenCalledWith(data);
     });
 
     it("explains when the sound doesn't exist or the user isn't in the call", async () => {
-        await expect(playSound(mkClient(), mkRoom({}), "horn")).rejects.toBeInstanceOf(UserFriendlyError);
+        await expect(playSound(mkClient(), mkRoom({}), "horn", ROOM_ID)).rejects.toBeInstanceOf(UserFriendlyError);
         await expect(
-            playSound(mkClient(), mkRoom({ horn: { url: "mxc://trevors.cloud/h" } }), "horn"),
+            playSound(mkClient(), mkRoom({ horn: { url: "mxc://trevors.cloud/h" } }), "horn", ROOM_ID),
         ).rejects.toBeInstanceOf(UserFriendlyError);
     });
 });

@@ -40,6 +40,12 @@ export interface ConfigOptions extends WebConfigJson {
      * take YouTube links. Without it, YouTube links are refused with an explanation.
      */
     holonet_sound_clipper_url?: string;
+
+    /**
+     * Holonet: alias of the shared soundboard room, such as "#soundboard:trevors.cloud". Defaults to #soundboard on
+     * the user's homeserver.
+     */
+    holonet_soundboard_room?: string;
 }
 
 /**

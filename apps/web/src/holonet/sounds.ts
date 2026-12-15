@@ -173,7 +173,28 @@ async function clipFromYouTube(client: MatrixClient, link: string, range: ClipRa
 }
 
 /**
- * Adds a sound to the room's soundboard, or replaces one with the same name.
+ * Whether the user can replace and remove the room's sounds: only room admins (people who can change the room's
+ * permissions). Anyone who can add sounds can add new ones.
+ * Note: this is checked by Holonet, not the server. Matrix permissions can't tell adding a sound from replacing or
+ * removing one, since all three send the same state event.
+ * @param room - The room.
+ * @param userId - The user.
+ */
+export function canManageSounds(room: Room, userId: string): boolean {
+    return room.currentState.maySendStateEvent(EventType.RoomPowerLevels, userId);
+}
+
+/** Stops anyone but an admin from replacing a sound that already exists. */
+function checkNameFree(client: MatrixClient, roomId: string, key: string): void {
+    const room = client.getRoom(roomId);
+    if (!room || canManageSounds(room, client.getSafeUserId())) return;
+    const existing = room.currentState.getStateEvents(SOUND_EVENT_TYPE, key)?.getContent<SoundContent>().url;
+    if (existing)
+        throw new UserFriendlyError("slash_command|holonet_sound|name_taken", { name: key, cause: undefined });
+}
+
+/**
+ * Adds a sound to the room's soundboard, or replaces one with the same name (admins only).
  * @param client - The Matrix client.
  * @param roomId - The room.
  * @param name - The sound's name.
@@ -195,6 +216,7 @@ export async function addSound(
     if (/^(https?|mxc):\/\//i.test(name.trim()))
         throw new UserFriendlyError("slash_command|holonet_sound|missing_name");
     const key = parseSoundName(name);
+    checkNameFree(client, roomId, key);
     const value = link.trim();
     if (value.startsWith("mxc://")) {
         await client.sendStateEvent(roomId, SOUND_EVENT_TYPE, { url: value }, key);
@@ -218,7 +240,7 @@ export async function addSound(
 }
 
 /**
- * Adds a sound from an audio file the user picked, or replaces one with the same name.
+ * Adds a sound from an audio file the user picked, or replaces one with the same name (admins only).
  * @param client - The Matrix client.
  * @param roomId - The room.
  * @param name - The sound's name.
@@ -226,7 +248,9 @@ export async function addSound(
  * @throws UserFriendlyError when the name or file isn't usable.
  */
 export async function addSoundFromFile(client: MatrixClient, roomId: string, name: string, file: Blob): Promise<void> {
-    await uploadSound(client, roomId, parseSoundName(name), file);
+    const key = parseSoundName(name);
+    checkNameFree(client, roomId, key);
+    await uploadSound(client, roomId, key, file);
 }
 
 /** Checks an audio file, uploads it to the homeserver and saves it as the room's sound called `key`. */
@@ -261,7 +285,8 @@ export function canLetEveryoneAddSounds(room: Room, userId: string): boolean {
 }
 
 /**
- * Lets everyone in the room add, replace and remove sounds, by setting the sound event's power level to 0.
+ * Lets everyone in the room add sounds, by setting the sound event's power level to 0. Holonet still keeps replacing
+ * and removing sounds to admins (see canManageSounds).
  * @param client - The Matrix client.
  * @param room - The room.
  */
@@ -277,13 +302,19 @@ export async function letEveryoneAddSounds(client: MatrixClient, room: Room): Pr
 }
 
 /**
- * Removes a sound from the room's soundboard.
+ * Removes a sound from the room's soundboard. Only room admins can.
  * @param client - The Matrix client.
  * @param roomId - The room.
  * @param name - The sound's name.
+ * @throws UserFriendlyError when the user isn't an admin of the room.
  */
 export async function removeSound(client: MatrixClient, roomId: string, name: string): Promise<void> {
-    await client.sendStateEvent(roomId, SOUND_EVENT_TYPE, {}, parseSoundName(name));
+    const key = parseSoundName(name);
+    const room = client.getRoom(roomId);
+    if (room && !canManageSounds(room, client.getSafeUserId())) {
+        throw new UserFriendlyError("slash_command|holonet_sound|remove_admins_only");
+    }
+    await client.sendStateEvent(roomId, SOUND_EVENT_TYPE, {}, key);
 }
 
 /**
@@ -313,18 +344,24 @@ export function findCallSoundboard(roomId: string, doc: Document = document): So
 }
 
 /**
- * Plays one of the room's sounds into the room's call, for everyone in it.
+ * Plays one of the soundboard's sounds into a call, for everyone in it.
  * @param client - The Matrix client.
- * @param room - The room.
+ * @param soundRoom - The room holding the sounds (the shared soundboard room).
  * @param name - The sound's name.
+ * @param callRoomId - The room whose call to play into.
  * @throws UserFriendlyError when the sound doesn't exist, the user isn't in the call, or it can't play.
  */
-export async function playSound(client: MatrixClient, room: Room, name: string): Promise<void> {
+export async function playSound(
+    client: MatrixClient,
+    soundRoom: Room,
+    name: string,
+    callRoomId: string,
+): Promise<void> {
     const key = parseSoundName(name);
-    const mxc = room.currentState.getStateEvents(SOUND_EVENT_TYPE, key)?.getContent<SoundContent>().url;
+    const mxc = soundRoom.currentState.getStateEvents(SOUND_EVENT_TYPE, key)?.getContent<SoundContent>().url;
     if (!mxc) throw new UserFriendlyError("slash_command|holonet_sound|unknown_sound", { name: key, cause: undefined });
 
-    const soundboard = findCallSoundboard(room.roomId);
+    const soundboard = findCallSoundboard(callRoomId);
     if (!soundboard) throw new UserFriendlyError("slash_command|holonet_sound|not_in_call");
 
     try {
