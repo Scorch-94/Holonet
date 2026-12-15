@@ -19,7 +19,7 @@ import { KnownMembership, type Membership } from "matrix-js-sdk/src/types";
 import { logger as rootLogger } from "matrix-js-sdk/src/logger";
 import { secureRandomString } from "matrix-js-sdk/src/randomstring";
 import { CallType } from "matrix-js-sdk/src/webrtc/call";
-import { type IWidgetApiRequest, type ClientWidgetApi } from "matrix-widget-api";
+import { type IWidgetApiRequest, type IWidgetApiRequestData, type ClientWidgetApi } from "matrix-widget-api";
 import {
     type MatrixRTCSession,
     MatrixRTCSessionEvent,
@@ -102,6 +102,8 @@ export enum CallEvent {
     Close = "close",
     Destroy = "destroy",
     CallTypeChanged = "call_type_changed",
+    /** Holonet: Element Call reported whether the microphone is on. */
+    MicrophoneChanged = "microphone_changed",
 }
 
 interface CallEventHandlerMap {
@@ -113,6 +115,7 @@ interface CallEventHandlerMap {
     [CallEvent.Close]: () => void;
     [CallEvent.Destroy]: () => void;
     [CallEvent.CallTypeChanged]: (callType: CallType) => void;
+    [CallEvent.MicrophoneChanged]: (enabled: boolean) => void;
 }
 
 /**
@@ -1188,14 +1191,42 @@ export class ElementCall extends Call {
     }
 
     /** Element Call reports its mute state (`HostBridge.notifyDeviceMute` / `io.element.device_mute`). */
-    public handleDeviceMute(_state?: DeviceMuteState): void {
-        // Nothing to do yet; Element Web does not track the call's mute state.
+    public handleDeviceMute(state?: DeviceMuteState): void {
+        // Holonet: remember whether the microphone is on, for the status bar's mute button
+        if (typeof state?.audio_enabled !== "boolean") return;
+        this.microphoneEnabled = state.audio_enabled;
+        this.emit(CallEvent.MicrophoneChanged, state.audio_enabled);
+    }
+
+    /** Holonet: whether Element Call last said the microphone is on; null until it says. */
+    public microphoneEnabled: boolean | null = null;
+
+    /**
+     * Holonet: asks Element Call to turn the microphone on or off.
+     * @param enabled - Whether the microphone should be on.
+     */
+    public async setMicrophoneEnabled(enabled: boolean): Promise<void> {
+        let state: DeviceMuteState | undefined;
+        if (ElementCall.usesReactComponent) {
+            if (!this.componentHandle) return;
+            state = await this.componentHandle.setDeviceMute({ audio_enabled: enabled });
+        } else {
+            if (!this.widgetApi) return;
+            const response = await this.widgetApi.transport.send<IWidgetApiRequestData, Partial<DeviceMuteState>>(
+                ElementWidgetActions.DeviceMute,
+                { audio_enabled: enabled },
+            );
+            if (typeof response?.audio_enabled === "boolean") {
+                state = { audio_enabled: response.audio_enabled, video_enabled: !!response.video_enabled };
+            }
+        }
+        this.handleDeviceMute(state ?? { audio_enabled: enabled, video_enabled: false });
     }
 
     private readonly onDeviceMute = (ev: CustomEvent<IWidgetApiRequest>): void => {
         ev.preventDefault();
         this.widgetApi!.transport.reply(ev.detail, {}); // ack
-        this.handleDeviceMute();
+        this.handleDeviceMute(ev.detail.data as unknown as DeviceMuteState);
     };
 
     private readonly onJoin = (ev: CustomEvent<IWidgetApiRequest>): void => {

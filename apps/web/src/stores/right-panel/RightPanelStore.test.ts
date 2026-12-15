@@ -77,6 +77,8 @@ describe("RightPanelStore", () => {
         });
         it("is false if a room other than the current room is open", async () => {
             await viewRoom("!1:example.org");
+            // Holonet: close the member list the current room opens with
+            store.togglePanel("!1:example.org");
             setCard("!2:example.org", RightPanelPhases.RoomSummary);
             expect(store.isOpen).toEqual(false);
         });
@@ -87,14 +89,33 @@ describe("RightPanelStore", () => {
         });
     });
 
+    describe("Holonet: default panel", () => {
+        it("opens the member list in a room with no saved panel", async () => {
+            await viewRoom("!1:example.org");
+            expect(store.isOpen).toEqual(true);
+            expect(store.roomPhaseHistory).toEqual([
+                { phase: RightPanelPhases.RoomSummary, state: {} },
+                { phase: RightPanelPhases.MemberList, state: {} },
+            ]);
+        });
+        it("keeps the panel closed once the user closes it", async () => {
+            await viewRoom("!1:example.org");
+            store.togglePanel("!1:example.org");
+            await viewRoom("!2:example.org");
+            await viewRoom("!1:example.org");
+            expect(store.isOpen).toEqual(false);
+        });
+    });
+
     describe("currentCard", () => {
         it("has a phase of null if nothing is open", () => {
             expect(store.currentCard.phase).toEqual(null);
         });
-        it("has a phase of null if the panel is open but in another room", async () => {
+        it("does not show another room's card", async () => {
             await viewRoom("!1:example.org");
             setCard("!2:example.org", RightPanelPhases.RoomSummary);
-            expect(store.currentCard.phase).toEqual(null);
+            // Holonet: the current room keeps the member list it opens with
+            expect(store.currentCard.phase).toEqual(RightPanelPhases.MemberList);
         });
         it("reflects the phase of the current room", async () => {
             await viewRoom("!1:example.org");

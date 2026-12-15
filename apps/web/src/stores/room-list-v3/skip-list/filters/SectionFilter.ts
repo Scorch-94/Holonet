@@ -9,7 +9,8 @@ import { type Room, KnownMembership } from "matrix-js-sdk/src/matrix";
 
 import { type FilterKey, type MultiKeyFilter } from ".";
 import DMRoomMap from "../../../../utils/DMRoomMap";
-import { CHATS_TAG } from "../../section";
+import { CHATS_TAG, VOICE_TAG } from "../../section";
+import { isVoiceRoom } from "../../../../holonet/voiceRooms";
 import { DefaultTagID } from "../tag";
 
 /**
@@ -28,17 +29,24 @@ export class SectionFilter implements MultiKeyFilter {
      */
     private readonly hasPeopleSection: boolean;
 
+    /** Holonet: whether the Voice rooms section is one of the sections being displayed. */
+    private readonly hasVoiceSection: boolean;
+
     /**
      * @param sectionTags All the section tags, in display order.
      */
     public constructor(private readonly sectionTags: string[]) {
         this.hasPeopleSection = sectionTags.includes(DefaultTagID.DM);
+        this.hasVoiceSection = sectionTags.includes(VOICE_TAG);
     }
 
     public keyFor(room: Room): FilterKey | undefined {
         // The invite tag comes from the membership rather than from account data, so it is not in
         // room.tags. A pending invitation wins over every tag the user applied.
         if (room.getMyMembership() === KnownMembership.Invite) return DefaultTagID.Invite;
+
+        // Holonet: voice rooms always sit in the Voice rooms section, whatever the user tagged them with
+        if (this.hasVoiceSection && isVoiceRoom(room)) return VOICE_TAG;
 
         // A tag the user applied wins over being a direct message. A room carrying the invite tag
         // without a pending invitation belongs to no section.

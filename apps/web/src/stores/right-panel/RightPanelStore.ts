@@ -331,7 +331,17 @@ export default class RightPanelStore extends ReadyWatchingStore {
                 this.byRoom[this.viewedRoomId] =
                     this.byRoom[this.viewedRoomId] ??
                     convertToStatePanel(SettingsStore.getValue("RightPanel.phases", this.viewedRoomId), room) ??
-                    undefined;
+                    // Holonet: rooms show the member list until the user closes it or opens something else
+                    (room.isSpaceRoom()
+                        ? undefined
+                        : {
+                              // Room info first, so the member list's back button leads to it, as when opening it by hand
+                              history: [
+                                  { phase: RightPanelPhases.RoomSummary, state: {} },
+                                  { phase: RightPanelPhases.MemberList, state: {} },
+                              ],
+                              isOpen: true,
+                          });
             } else {
                 logger.warn(
                     "Could not restore the right panel after load because there was no associated room object.",

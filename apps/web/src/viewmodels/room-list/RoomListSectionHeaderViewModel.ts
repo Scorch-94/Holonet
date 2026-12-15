@@ -29,6 +29,7 @@ import {
     isReorderableSection,
     isSectionExpanded,
     setSectionExpanded,
+    VOICE_TAG,
 } from "../../stores/room-list-v3/section";
 import PosthogTrackers from "../../PosthogTrackers";
 import { CallStore, CallStoreEvent } from "../../stores/CallStore";
@@ -44,6 +45,8 @@ import throttle from "lodash/throttle";
 function getAcceptedRoomKind(tag: string): AcceptedRoomKind {
     // Membership decides what is in the Invites section, so rooms can't be moved into it
     if (tag === DefaultTagID.Invite) return "none";
+    // Holonet: the room's voice room setting decides what is in the Voice rooms section
+    if (tag === VOICE_TAG) return "none";
     if (tag === DefaultTagID.DM) return "dm";
     if (tag === CHATS_TAG) {
         // Chats holds the direct messages too when the People section is not shown. The setting is

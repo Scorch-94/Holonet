@@ -26,6 +26,7 @@ import {
     CHATS_TAG,
     CUSTOM_SECTION_TAG_PREFIX,
     isSectionTag,
+    VOICE_TAG,
     reorderSection,
 } from "./section";
 import { SettingLevel } from "../../settings/SettingLevel";
@@ -542,7 +543,14 @@ describe("section", () => {
                 description: "pins Favourite at the top and LowPriority at the bottom",
                 stored: [customTag, CHATS_TAG],
                 showPeopleSection: false,
-                expected: [DefaultTagID.Invite, DefaultTagID.Favourite, customTag, CHATS_TAG, DefaultTagID.LowPriority],
+                expected: [
+                    DefaultTagID.Invite,
+                    DefaultTagID.Favourite,
+                    customTag,
+                    CHATS_TAG,
+                    VOICE_TAG,
+                    DefaultTagID.LowPriority,
+                ],
             },
             {
                 description: "includes the People tag when the setting is enabled",
@@ -554,6 +562,7 @@ describe("section", () => {
                     DefaultTagID.DM,
                     customTag,
                     CHATS_TAG,
+                    VOICE_TAG,
                     DefaultTagID.LowPriority,
                 ],
             },
@@ -561,7 +570,14 @@ describe("section", () => {
                 description: "drops the People tag when the setting is disabled, keeping the other sections in order",
                 stored: [customTag, CHATS_TAG, DefaultTagID.DM],
                 showPeopleSection: false,
-                expected: [DefaultTagID.Invite, DefaultTagID.Favourite, customTag, CHATS_TAG, DefaultTagID.LowPriority],
+                expected: [
+                    DefaultTagID.Invite,
+                    DefaultTagID.Favourite,
+                    customTag,
+                    CHATS_TAG,
+                    VOICE_TAG,
+                    DefaultTagID.LowPriority,
+                ],
             },
             {
                 description: "keeps the stored position of the People tag when the setting is enabled",
@@ -573,6 +589,7 @@ describe("section", () => {
                     customTag,
                     CHATS_TAG,
                     DefaultTagID.DM,
+                    VOICE_TAG,
                     DefaultTagID.LowPriority,
                 ],
             },

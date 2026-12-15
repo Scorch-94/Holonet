@@ -604,6 +604,24 @@ describe("RoomListItemViewModel", () => {
             });
         });
 
+        it("Holonet: joins the call with the microphone when opening a voice room", () => {
+            vi.spyOn(room, "isCallRoom").mockReturnValue(true);
+            viewModel = new RoomListItemViewModel({ room, client: matrixClient });
+
+            const dispatchSpy = vi.spyOn(dispatcher, "dispatch");
+
+            viewModel.onOpenRoom();
+
+            expect(dispatchSpy).toHaveBeenCalledWith({
+                action: Action.ViewRoom,
+                room_id: "!room:server",
+                metricsTrigger: "RoomList",
+                view_call: true,
+                voiceOnly: true,
+                skipLobby: true,
+            });
+        });
+
         it("should return room object", () => {
             viewModel = new RoomListItemViewModel({ room, client: matrixClient });
 
