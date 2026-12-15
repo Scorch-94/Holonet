@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
 Please see LICENSE files in the repository root for full details.
 */
 
-import React, { type JSX, useCallback, useSyncExternalStore } from "react";
+import React, { type JSX, useCallback, useContext, useRef, useState, useSyncExternalStore } from "react";
 import classNames from "classnames";
 import { IconButton, Tooltip } from "@vector-im/compound-web";
 import {
@@ -14,7 +14,6 @@ import {
     HeadphonesSolidIcon,
     MicOffSolidIcon,
     MicOnSolidIcon,
-    SettingsSolidIcon,
 } from "@vector-im/compound-design-tokens/assets/web/icons";
 import { UserEvent } from "matrix-js-sdk/src/matrix";
 
@@ -27,8 +26,10 @@ import BaseAvatar from "../../avatars/BaseAvatar";
 import { PresenceBadge, toPresenceBadgeState } from "../../avatars/PresenceBadge";
 import { VoiceControls, VoiceControlsEvent } from "../../../../holonet/voiceControls";
 import { CallStore } from "../../../../stores/CallStore";
-import defaultDispatcher from "../../../../dispatcher/dispatcher";
-import { Action } from "../../../../dispatcher/actions";
+import { SDKContext } from "../../../../contexts/SDKContext";
+import ContextMenu, { alwaysAboveRightOf, ChevronFace } from "../../../structures/ContextMenu";
+import { HolonetSoundboardPanel } from "./HolonetSoundboardPanel";
+import { HolonetSoundboardIcon } from "./HolonetSoundboardIcon";
 
 /** Re-renders when the mute, deafen or call state changes. */
 function useVoiceControls(controls: VoiceControls): { muted: boolean; deafened: boolean; inCall: boolean } {
@@ -51,13 +52,14 @@ function useVoiceControls(controls: VoiceControls): { muted: boolean; deafened: 
 
 /**
  * Holonet: the bar at the bottom of the room list with your avatar, name and presence, plus buttons
- * to mute, deafen and open settings. While you're in a call it also says which room you're connected
+ * to mute, deafen and open the soundboard. (Settings is the gear at the bottom of the space bar.) While you're in a call it also says which room you're connected
  * to, with a button to leave.
  */
 export function HolonetStatusBar(): JSX.Element {
     const client = useMatrixClientContext();
     const userId = client.getSafeUserId();
     const controls = VoiceControls.instance;
+    const sdkContext = useContext(SDKContext);
     const { muted, deafened, inCall } = useVoiceControls(controls);
 
     const displayName = useEventEmitterState(
@@ -73,14 +75,24 @@ export function HolonetStatusBar(): JSX.Element {
     const user = client.getUser(userId) ?? undefined;
     const presence = toPresenceBadgeState(useEventEmitterState(user, UserEvent.Presence, () => user?.presence));
 
-    const connectedRoom = inCall ? client.getRoom([...CallStore.instance.connectedCalls][0]?.roomId)?.name : undefined;
+    const callRoomId = inCall ? [...CallStore.instance.connectedCalls][0]?.roomId : undefined;
+    const connectedRoom = callRoomId ? client.getRoom(callRoomId)?.name : undefined;
+
+    // The soundboard shows the sounds of the room you're in a call with, or else the room you're looking at
+    const barRef = useRef<HTMLDivElement>(null);
+    const [soundboardRoomId, setSoundboardRoomId] = useState<string | null>(null);
+    const toggleSoundboard = (): void => {
+        if (soundboardRoomId) setSoundboardRoomId(null);
+        else setSoundboardRoomId(callRoomId ?? sdkContext.roomViewStore.getRoomId() ?? null);
+    };
+    const soundboardLabel = _t("holonet_status_bar|soundboard");
 
     const presenceLabel = presence ? _t(`holonet_status_bar|${presence === "unavailable" ? "away" : presence}`) : "";
     const muteLabel = muted ? _t("holonet_status_bar|unmute") : _t("holonet_status_bar|mute");
     const deafenLabel = deafened ? _t("holonet_status_bar|undeafen") : _t("holonet_status_bar|deafen");
 
     return (
-        <div className="mx_HolonetStatusBar" role="region" aria-label={_t("holonet_status_bar|label")}>
+        <div className="mx_HolonetStatusBar" role="region" aria-label={_t("holonet_status_bar|label")} ref={barRef}>
             {inCall && (
                 <div className="mx_HolonetStatusBar_voice">
                     <div className="mx_HolonetStatusBar_voiceText">
@@ -135,17 +147,30 @@ export function HolonetStatusBar(): JSX.Element {
                             {deafened ? <HeadphonesOffSolidIcon /> : <HeadphonesSolidIcon />}
                         </IconButton>
                     </Tooltip>
-                    <Tooltip label={_t("holonet_status_bar|settings")}>
+                    <Tooltip label={soundboardLabel}>
                         <IconButton
                             size="32px"
-                            onClick={() => defaultDispatcher.dispatch({ action: Action.ViewUserSettings })}
-                            aria-label={_t("holonet_status_bar|settings")}
+                            className={classNames({ mx_HolonetStatusBar_active: !!soundboardRoomId })}
+                            onClick={toggleSoundboard}
+                            aria-label={soundboardLabel}
+                            aria-expanded={!!soundboardRoomId}
                         >
-                            <SettingsSolidIcon />
+                            <HolonetSoundboardIcon />
                         </IconButton>
                     </Tooltip>
                 </div>
             </div>
+            {soundboardRoomId && barRef.current && (
+                <ContextMenu
+                    {...alwaysAboveRightOf(barRef.current.getBoundingClientRect(), ChevronFace.None, 8)}
+                    onFinished={() => setSoundboardRoomId(null)}
+                    managed={false}
+                    focusLock={true}
+                    wrapperClassName="mx_HolonetSoundboard_wrapper"
+                >
+                    <HolonetSoundboardPanel roomId={soundboardRoomId} onFinished={() => setSoundboardRoomId(null)} />
+                </ContextMenu>
+            )}
         </div>
     );
 }
