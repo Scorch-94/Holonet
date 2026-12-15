@@ -42,6 +42,19 @@ export interface ConfigOptions extends WebConfigJson {
     holonet_sound_clipper_url?: string;
 
     /**
+     * Holonet: one-step sign-in. Hides the homeserver box and the "Sign in with" dropdown, so the
+     * sign-in page only asks for "Email or username" and a password. Anything with an `@` in the middle
+     * is sent as an email address, everything else as a username on the default homeserver.
+     */
+    holonet_simple_login?: boolean;
+
+    /**
+     * Holonet: where new members make an account. When set, "Create account" on the sign-in page
+     * opens this page instead of the homeserver's own registration.
+     */
+    holonet_signup_url?: string;
+
+    /**
      * Holonet: alias of the shared soundboard room, such as "#soundboard:trevors.cloud". Defaults to #soundboard on
      * the user's homeserver.
      */

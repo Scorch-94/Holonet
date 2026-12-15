@@ -204,6 +204,7 @@
         "forgot_password_email_required": "The email address linked to your account must be entered.",
         "forgot_password_prompt": "Forgotten your password?",
         "forgot_password_send_email": "Send email",
+        "holonet_email_or_username": "Email or username",
         "identifier_label": "Sign in with",
         "incorrect_credentials": "Incorrect username and/or password.",
         "incorrect_credentials_detail": "Please note you are logging into the %(hs)s server, not matrix.org.",

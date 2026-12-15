@@ -6,7 +6,9 @@
         }
     },
     "brand": "Holonet",
-    "disable_custom_urls": false,
+    "disable_custom_urls": true,
+    "holonet_simple_login": true,
+    "holonet_signup_url": "https://signup.trevors.cloud",
     "disable_guests": true,
     "force_verification": true,
     "default_country_code": "US",
