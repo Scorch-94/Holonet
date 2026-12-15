@@ -72,6 +72,116 @@
                     "--cpd-color-icon-accent-tertiary": "#a594ff",
                     "--cpd-color-bg-accent-rest": "#7c6cf2"
                 }
+            },
+            {
+                "name": "Holonet Kyber",
+                "is_dark": true,
+                "holonet_style": "kyber",
+                "fonts": {
+                    "general": "Inter, \"Segoe UI\", sans-serif",
+                    "monospace": "\"Fira Code\", Consolas, monospace"
+                },
+                "colors": {
+                    "accent-color": "#9d6bff",
+                    "primary-color": "#9d6bff",
+                    "warning-color": "#ff3b4e",
+                    "sidebar-color": "#07060f",
+                    "roomlist-background-color": "#0e0b1c",
+                    "roomlist-text-color": "#a69fc9",
+                    "roomlist-text-secondary-color": "#efeaff",
+                    "roomlist-highlights-color": "#1f1838",
+                    "roomlist-separator-color": "#2a2148",
+                    "timeline-background-color": "#110d21",
+                    "timeline-text-color": "#e4defa",
+                    "timeline-text-secondary-color": "#8f87b5",
+                    "timeline-highlights-color": "#1d1733",
+                    "username-colors": [
+                        "#c49bff",
+                        "#4fc3ff",
+                        "#5cff9d",
+                        "#ffd84a",
+                        "#ff5a6a",
+                        "#f2f0ff",
+                        "#ff9f43",
+                        "#9d6bff"
+                    ],
+                    "avatar-background-colors": [
+                        "#6a3fd6",
+                        "#1f78c4",
+                        "#1f9a5a",
+                        "#b8901c",
+                        "#b8303f",
+                        "#5a5778",
+                        "#c46a1f",
+                        "#4b2fa0"
+                    ]
+                },
+                "compound": {
+                    "--cpd-color-text-action-accent": "#c49bff",
+                    "--cpd-color-icon-accent-primary": "#c49bff",
+                    "--cpd-color-icon-accent-tertiary": "#c49bff",
+                    "--cpd-color-bg-accent-rest": "#9d6bff",
+                    "--cpd-color-bg-accent-hovered": "#b088ff",
+                    "--cpd-color-bg-accent-pressed": "#8452f0",
+                    "--cpd-color-bg-canvas-default": "#110d21",
+                    "--cpd-color-bg-subtle-secondary": "#0e0b1c",
+                    "--cpd-color-border-interactive-primary": "#7a5cc7"
+                }
+            },
+            {
+                "name": "Holonet Empire",
+                "is_dark": true,
+                "holonet_style": "empire",
+                "fonts": {
+                    "general": "Inter, \"Segoe UI\", sans-serif",
+                    "monospace": "\"Fira Code\", Consolas, monospace"
+                },
+                "colors": {
+                    "accent-color": "#e0303e",
+                    "primary-color": "#e0303e",
+                    "warning-color": "#ff5a2a",
+                    "sidebar-color": "#08090b",
+                    "roomlist-background-color": "#111317",
+                    "roomlist-text-color": "#9aa0aa",
+                    "roomlist-text-secondary-color": "#f2f3f5",
+                    "roomlist-highlights-color": "#23262d",
+                    "roomlist-separator-color": "#2c3038",
+                    "timeline-background-color": "#16181d",
+                    "timeline-text-color": "#e2e4e8",
+                    "timeline-text-secondary-color": "#8a909b",
+                    "timeline-highlights-color": "#1f2228",
+                    "username-colors": [
+                        "#ff4a57",
+                        "#e8eaee",
+                        "#9ab0c8",
+                        "#ffb03a",
+                        "#c3c8d0",
+                        "#ff7a45",
+                        "#7fa6d6",
+                        "#d9a5a9"
+                    ],
+                    "avatar-background-colors": [
+                        "#a3222d",
+                        "#4a4f59",
+                        "#3a4f68",
+                        "#a86a14",
+                        "#5e636d",
+                        "#a3471f",
+                        "#2f4f78",
+                        "#6e3a40"
+                    ]
+                },
+                "compound": {
+                    "--cpd-color-text-action-accent": "#ff4a57",
+                    "--cpd-color-icon-accent-primary": "#ff4a57",
+                    "--cpd-color-icon-accent-tertiary": "#ff4a57",
+                    "--cpd-color-bg-accent-rest": "#e0303e",
+                    "--cpd-color-bg-accent-hovered": "#f04452",
+                    "--cpd-color-bg-accent-pressed": "#c0202e",
+                    "--cpd-color-bg-canvas-default": "#16181d",
+                    "--cpd-color-bg-subtle-secondary": "#111317",
+                    "--cpd-color-border-interactive-primary": "#8a2a32"
+                }
             }
         ],
         "useCompactLayout": true
