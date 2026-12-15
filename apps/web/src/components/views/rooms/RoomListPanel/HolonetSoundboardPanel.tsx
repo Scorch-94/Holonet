@@ -172,14 +172,19 @@ export function HolonetSoundboardPanel({ roomId, onFinished }: Props): JSX.Eleme
                     {error}
                 </p>
             )}
-            {canAdd && (
-                <div className="mx_HolonetSoundboard_footer">
+            <div className="mx_HolonetSoundboard_footer">
+                {canAdd ? (
                     <button type="button" className="mx_HolonetSoundboard_addButton" onClick={() => setAdding(true)}>
                         <PlusIcon width="16px" height="16px" aria-hidden />
                         {_t("holonet_soundboard|add")}
                     </button>
-                </div>
-            )}
+                ) : (
+                    // Adding a sound changes room state, which needs the room's "Change settings" level
+                    <p className="mx_HolonetSoundboard_hint mx_HolonetSoundboard_noPermission">
+                        {_t("holonet_soundboard|no_permission")}
+                    </p>
+                )}
+            </div>
         </div>
     );
 }

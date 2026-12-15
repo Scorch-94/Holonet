@@ -88,10 +88,11 @@ describe("<HolonetSoundboardPanel />", () => {
         expect(await screen.findByRole("alert")).toHaveTextContent(/Join this room's call/);
     });
 
-    it("hides adding when you can't change the soundboard", () => {
+    it("explains why adding is unavailable when you can't change the soundboard", () => {
         vi.mocked(room.currentState.maySendStateEvent).mockReturnValue(false);
         renderPanel();
         expect(screen.queryByRole("button", { name: "Add sound" })).not.toBeInTheDocument();
+        expect(screen.getByText(/Only people who can change this room's settings/)).toBeInTheDocument();
     });
 
     it("adds a sound from a saved file", async () => {

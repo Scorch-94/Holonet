@@ -1315,6 +1315,7 @@
         "link_hint": "For YouTube, start and length are optional. Clips are up to %(max)s seconds.",
         "name": "Name",
         "name_placeholder": "e.g. bonk",
+        "no_permission": "Only people who can change this room's settings (moderators, by default) can add sounds. An admin can change that in Room settings > Roles & Permissions.",
         "no_results": "No sounds match.",
         "play": "Play %(name)s",
         "search": "Search sounds",
