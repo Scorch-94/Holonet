@@ -92,9 +92,13 @@
     }
 }
 
-.mx_HolonetStatusBar .mx_HolonetStatusBar_active {
-    color: var(--cpd-color-icon-on-solid-primary);
-    background-color: var(--cpd-color-bg-action-primary-rest);
+.mx_HolonetStatusBar .mx_HolonetStatusBar_buttons .mx_HolonetStatusBar_active {
+    background-color: var(--cpd-color-bg-accent-rest);
+
+    /* Compound colours the icon through its children, so override it there */
+    * {
+        color: #fff;
+    }
 }
 
 /* Holonet: the soundboard panel that opens above the status bar */
@@ -168,7 +172,7 @@
         }
     }
 
-    .mx_HolonetSoundboard_search {
+    input.mx_HolonetSoundboard_search {
         margin: 0 var(--cpd-space-3x) var(--cpd-space-2x);
         width: auto;
     }
@@ -206,8 +210,8 @@
             background-color: var(--cpd-color-bg-subtle-secondary);
 
             .mx_HolonetSoundboard_playIcon {
-                color: var(--cpd-color-icon-on-solid-primary);
-                background-color: var(--cpd-color-bg-action-primary-rest);
+                color: #fff;
+                background-color: var(--cpd-color-bg-accent-rest);
             }
         }
     }
@@ -244,8 +248,8 @@
     }
 
     .mx_HolonetSoundboard_playing .mx_HolonetSoundboard_playIcon {
-        color: var(--cpd-color-icon-on-solid-primary);
-        background-color: var(--cpd-color-bg-action-primary-rest);
+        color: #fff;
+        background-color: var(--cpd-color-bg-accent-rest);
     }
 
     .mx_HolonetSoundboard_name {
@@ -259,7 +263,7 @@
         color: var(--cpd-color-icon-tertiary);
     }
 
-    .mx_HolonetSoundboard_starred {
+    .mx_HolonetSoundboard_row .mx_HolonetSoundboard_starred * {
         color: #f5b545;
     }
 
@@ -338,8 +342,8 @@
         }
 
         .mx_HolonetSoundboard_tabSelected {
-            color: var(--cpd-color-text-on-solid-primary);
-            background-color: var(--cpd-color-bg-action-primary-rest);
+            color: #fff;
+            background-color: var(--cpd-color-bg-accent-rest);
         }
     }
 
@@ -357,7 +361,7 @@
     }
 
     .mx_HolonetSoundboard_dragging {
-        border-color: var(--cpd-color-border-accent-subtle);
+        border-color: var(--cpd-color-text-action-accent);
         background-color: var(--cpd-color-bg-subtle-secondary);
     }
 
