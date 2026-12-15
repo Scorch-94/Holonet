@@ -47,6 +47,7 @@ import { getCustomSectionData, isDefaultSectionTag } from "../../stores/room-lis
 import { _t } from "../../languageHandler";
 import { fetchUserStatus } from "../../utils/userStatus";
 import { getCallParticipants } from "../../holonet/callParticipants";
+import { isVoiceRoom } from "../../holonet/voiceRooms";
 import { CALL_BANNER_EVENT_TYPE, getCallBannerUrl } from "../../holonet/callBanner";
 
 /**
@@ -465,10 +466,14 @@ export class RoomListItemViewModel
     }
 
     public onOpenRoom = (): void => {
+        // Holonet: clicking a voice room joins its call straight away with the microphone only, skipping
+        // the lobby. The call carries on in the floating window while the room's chat shows.
+        const joinCall = isVoiceRoom(this.props.room);
         dispatcher.dispatch<ViewRoomPayload>({
             action: Action.ViewRoom,
             room_id: this.props.room.roomId,
             metricsTrigger: "RoomList",
+            ...(joinCall && { view_call: true, voiceOnly: true, skipLobby: true }),
         });
     };
 

@@ -125,8 +125,8 @@ function RoomHeaderButtons({ room, extraButtons }: { room: Room; extraButtons?: 
             <Button
                 size="md"
                 onClick={activeCallSessionType === CallType.Video ? videoClick : voiceClick}
-                // If we know this is a voice session, show the voice call. All other kinds of call are video calls.
-                Icon={activeCallSessionType === CallType.Voice ? VoiceCallIcon : VideoCallIcon}
+                // Holonet: joining a call always shows a phone, whatever kind of session it is.
+                Icon={VoiceCallIcon}
                 className="mx_RoomHeader_join_button"
                 disabled={!!videoCallDisabledReason}
                 color="primary"

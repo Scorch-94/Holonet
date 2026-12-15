@@ -22,6 +22,8 @@ interface Props {
     iconJsx?: JSX.Element;
     tabIndex?: number;
     focused?: boolean;
+    /** Holonet: fade the tile, for members who are offline. */
+    dimmed?: boolean;
 }
 
 export function MemberTileView(props: Props): JSX.Element {
@@ -40,7 +42,7 @@ export function MemberTileView(props: Props): JSX.Element {
         <div>
             <AccessibleButton
                 ref={ref}
-                className="mx_MemberTileView"
+                className={props.dimmed ? "mx_MemberTileView mx_MemberTileView_dimmed" : "mx_MemberTileView"}
                 onClick={props.onClick}
                 onFocus={props.onFocus}
                 aria-label={props?.ariaLabel}

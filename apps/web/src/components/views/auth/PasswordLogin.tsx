@@ -263,6 +263,7 @@ export default class PasswordLogin extends React.PureComponent<IProps, IState> {
     };
 
     private renderLoginField(loginType: IState["loginType"], autoFocus: boolean): JSX.Element {
+        const simpleLogin = !!SdkConfig.get().holonet_simple_login;
         const classes = {
             error: false,
         };
@@ -300,8 +301,8 @@ export default class PasswordLogin extends React.PureComponent<IProps, IState> {
                         autoComplete="username"
                         key="username_input"
                         type="text"
-                        label={_t("common|username")}
-                        placeholder={_t("common|username")}
+                        label={simpleLogin ? _t("auth|holonet_email_or_username") : _t("common|username")}
+                        placeholder={simpleLogin ? _t("auth|holonet_email_or_username") : _t("common|username")}
                         value={this.props.username}
                         onChange={this.onUsernameChanged}
                         onBlur={this.onUsernameBlur}
@@ -384,8 +385,12 @@ export default class PasswordLogin extends React.PureComponent<IProps, IState> {
         const autoFocusPassword = !this.isLoginEmpty();
         const loginField = this.renderLoginField(this.state.loginType, !autoFocusPassword);
 
+        // Holonet: in one-step sign-in the username box also takes an email address (Login.ts sends
+        // anything with an `@` in the middle as an email), so the "Sign in with" dropdown is not needed.
+        const simpleLogin = !!SdkConfig.get().holonet_simple_login;
+
         let loginType;
-        if (!SdkConfig.get().disable_3pid_login) {
+        if (!SdkConfig.get().disable_3pid_login && !simpleLogin) {
             loginType = (
                 <div className="mx_Login_type_container">
                     <label className="mx_Login_type_label">{_t("auth|identifier_label")}</label>

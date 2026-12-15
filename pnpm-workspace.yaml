@@ -123,6 +123,11 @@ patchedDependencies:
     # Chat timeline fixes pending upstream: isValidAnchorItem for placeholder rows (TanStack/virtual#1211), staying
     # at the end when the scroller shrinks (#1298) and reading the scroller's size with each scroll event (#1378)
     "@tanstack/virtual-core@3": patches/@tanstack__virtual-core@3.patch
+    # Holonet: join every Matrix call with the camera off (the mic stays on). Element Call turns the camera on
+    # for video calls; there is no URL parameter or host option for it, so its initial mute state is patched.
+    # Re-check calculateInitialMuteState (src/state/initialMuteState.ts) when bumping Element Call.
+    "@element-hq/element-call-component@0.28.2": patches/@element-hq__element-call-component.patch
+    "@element-hq/element-call-embedded@0.28.2": patches/@element-hq__element-call-embedded.patch
     # Tweaks to record screenshot diffs as vitest artifacts
     vitest-plugin-vis@5: patches/vitest-plugin-vis@5.1.5.patch
     storybook-addon-vis@4: patches/storybook-addon-vis@4.3.1.patch
