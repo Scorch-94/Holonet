@@ -9,6 +9,7 @@ import { type MatrixClient, type Room } from "matrix-js-sdk/src/matrix";
 
 import { mediaFromMxc } from "../customisations/Media";
 import { UserFriendlyError } from "../languageHandler";
+import SdkConfig from "../SdkConfig";
 
 /** Room state event for one soundboard sound. The state key is the sound's name. */
 export const SOUND_EVENT_TYPE = "cloud.trevors.holonet.sound";
@@ -27,6 +28,12 @@ declare module "matrix-js-sdk/src/types" {
 
 /** Largest sound file accepted, so sounds stay short and quick to load. */
 export const MAX_SOUND_BYTES = 2 * 1024 * 1024;
+
+/** Longest sound the call soundboard plays (see res/holonet/holonet-soundboard.js). */
+export const MAX_SOUND_SECONDS = 15;
+
+/** Length of a YouTube clip when none is given. */
+export const DEFAULT_CLIP_SECONDS = 10;
 
 /** Sound names: lowercase letters, numbers, dashes and underscores. */
 const SOUND_NAME = /^[a-z0-9_-]{1,32}$/;
@@ -59,15 +66,134 @@ export function parseSoundName(name: string): string {
     return normalised;
 }
 
+/** Which part of a YouTube video to use as a sound, in seconds. */
+export interface ClipRange {
+    start: number;
+    seconds: number;
+}
+
+const YOUTUBE_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"]);
+
+/**
+ * Whether a link points at a YouTube video page (which needs the sound clipper service), not an audio file.
+ * @param link - The link.
+ */
+export function isYouTubeLink(link: string): boolean {
+    try {
+        const url = new URL(link.trim());
+        return url.protocol === "https:" && YOUTUBE_HOSTS.has(url.hostname.toLowerCase());
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * Reads a time such as "83", "1:23", "1:02:03", "83s" or "1m23s" as seconds.
+ * @returns The seconds, or null if it isn't a time.
+ */
+export function parseTime(text: string): number | null {
+    const value = text.trim().toLowerCase();
+    if (/^\d+(\.\d+)?$/.test(value)) return Number(value);
+    if (/^\d+(:\d{1,2}){1,2}(\.\d+)?$/.test(value)) {
+        return value.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+    }
+    const units = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(value);
+    if (units && value) return Number(units[1] ?? 0) * 3600 + Number(units[2] ?? 0) * 60 + Number(units[3] ?? 0);
+    return null;
+}
+
+/**
+ * Works out which part of a YouTube video to clip, from the optional start and length the user typed.
+ * Without a start, the link's own time (`?t=1m5s`, from YouTube's Share > Start at) is used.
+ * @param link - The YouTube link.
+ * @param startText - The start time the user typed, if any.
+ * @param secondsText - The length the user typed, if any.
+ * @throws UserFriendlyError when the times aren't usable.
+ */
+export function parseClipRange(link: string, startText?: string, secondsText?: string): ClipRange {
+    let start = 0;
+    if (startText) {
+        const parsed = parseTime(startText);
+        if (parsed === null) throw new UserFriendlyError("slash_command|holonet_sound|bad_time");
+        start = parsed;
+    } else {
+        const fromLink = new URL(link.trim()).searchParams.get("t");
+        start = (fromLink && parseTime(fromLink)) || 0;
+    }
+    let seconds = DEFAULT_CLIP_SECONDS;
+    if (secondsText) {
+        const parsed = parseTime(secondsText);
+        if (parsed === null || parsed <= 0 || parsed > MAX_SOUND_SECONDS) {
+            throw new UserFriendlyError("slash_command|holonet_sound|bad_length", {
+                max: MAX_SOUND_SECONDS,
+                cause: undefined,
+            });
+        }
+        seconds = parsed;
+    }
+    return { start, seconds };
+}
+
+/**
+ * Asks the Holonet sound clipper service (holonet/server/sound-clipper) for a short clip of a YouTube video.
+ * The service checks we're a member of the homeserver with an OpenID token, so our access token never leaves it.
+ * @param client - The Matrix client.
+ * @param link - The YouTube link.
+ * @param range - Which part of the video to use.
+ * @returns The clip, as Ogg Opus audio.
+ * @throws UserFriendlyError when the service isn't set up or the clip can't be made.
+ */
+async function clipFromYouTube(client: MatrixClient, link: string, range: ClipRange): Promise<Blob> {
+    const service = SdkConfig.get().holonet_sound_clipper_url;
+    if (!service) throw new UserFriendlyError("slash_command|holonet_sound|youtube_unavailable");
+
+    let response: Response;
+    try {
+        const token = await client.getOpenIdToken();
+        response = await fetch(service, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                url: link,
+                start: range.start,
+                seconds: range.seconds,
+                openid_token: token.access_token,
+            }),
+        });
+    } catch (cause) {
+        throw new UserFriendlyError("slash_command|holonet_sound|youtube_failed", { cause });
+    }
+    if (response.status === 429) throw new UserFriendlyError("slash_command|holonet_sound|youtube_slow_down");
+    if (!response.ok) {
+        throw new UserFriendlyError("slash_command|holonet_sound|youtube_failed", {
+            cause: new Error(`HTTP ${response.status}`),
+        });
+    }
+    return response.blob();
+}
+
 /**
  * Adds a sound to the room's soundboard, or replaces one with the same name.
  * @param client - The Matrix client.
  * @param roomId - The room.
  * @param name - The sound's name.
- * @param link - An mxc:// or https:// link to an audio file. Web files are uploaded to the homeserver.
+ * @param link - An mxc:// link, an https:// link to an audio file, or a YouTube link. Web files are uploaded to the
+ *     homeserver.
+ * @param startText - For YouTube links: where the clip starts, such as "1:23". Defaults to the link's own time.
+ * @param secondsText - For YouTube links: how long the clip is, up to 15 seconds. Defaults to 10.
  * @throws UserFriendlyError when the name or file isn't usable.
  */
-export async function addSound(client: MatrixClient, roomId: string, name: string, link: string): Promise<void> {
+export async function addSound(
+    client: MatrixClient,
+    roomId: string,
+    name: string,
+    link: string,
+    startText?: string,
+    secondsText?: string,
+): Promise<void> {
+    // A link where the name should be means the name was left out: say so rather than "bad name"
+    if (/^(https?|mxc):\/\//i.test(name.trim()))
+        throw new UserFriendlyError("slash_command|holonet_sound|missing_name");
     const key = parseSoundName(name);
     const value = link.trim();
     if (value.startsWith("mxc://")) {
@@ -77,12 +203,16 @@ export async function addSound(client: MatrixClient, roomId: string, name: strin
     if (!value.startsWith("https://")) throw new UserFriendlyError("slash_command|holonet_sound|usage");
 
     let blob: Blob;
-    try {
-        const response = await fetch(value);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        blob = await response.blob();
-    } catch (cause) {
-        throw new UserFriendlyError("slash_command|holonet_sound|download_failed", { cause });
+    if (isYouTubeLink(value)) {
+        blob = await clipFromYouTube(client, value, parseClipRange(value, startText, secondsText));
+    } else {
+        try {
+            const response = await fetch(value);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            blob = await response.blob();
+        } catch (cause) {
+            throw new UserFriendlyError("slash_command|holonet_sound|download_failed", { cause });
+        }
     }
     if (!blob.type.startsWith("audio/")) throw new UserFriendlyError("slash_command|holonet_sound|not_audio");
     if (blob.size > MAX_SOUND_BYTES) throw new UserFriendlyError("slash_command|holonet_sound|too_large");
