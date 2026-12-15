@@ -57,6 +57,7 @@ import createRoom, { type IOpts } from "../../createRoom";
 import { _t, _td } from "../../languageHandler";
 import SettingsStore from "../../settings/SettingsStore";
 import { startHelpSectionSeeder } from "../../holonet/HelpSectionSeeder";
+import { startAchievementWatcher } from "../../holonet/achievementWatcher";
 import { UpdatePrompt } from "../../holonet/UpdatePrompt";
 import { startAnyRegistrationFlow } from "../../Registration";
 import AutoDiscoveryUtils from "../../utils/AutoDiscoveryUtils";
@@ -223,6 +224,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
 
     private firstSyncComplete = false;
     private firstSyncPromise: PromiseWithResolvers<void>;
+    // Holonet: stops the background check for new achievements
+    private stopAchievementWatcher?: () => void;
 
     private screenAfterLogin?: IScreen;
 
@@ -1566,6 +1569,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
      * Called when the session is logged out
      */
     private onLoggedOut(): void {
+        this.stopAchievementWatcher?.();
+        this.stopAchievementWatcher = undefined;
         this.viewWelcome({
             ready: false,
             currentRoomId: null,
@@ -1828,6 +1833,11 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
 
         // Holonet: set up the Help section once the room list knows about the member's rooms
         void this.firstSyncPromise.promise.then(() => startHelpSectionSeeder(cli));
+        // Holonet: show a toast when the achievements bot unlocks something for this person
+        void this.firstSyncPromise.promise.then(() => {
+            this.stopAchievementWatcher?.();
+            this.stopAchievementWatcher = startAchievementWatcher(cli);
+        });
 
         const shouldForceVerification = await this.shouldForceVerification();
 

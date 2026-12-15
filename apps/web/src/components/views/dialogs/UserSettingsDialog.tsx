@@ -23,6 +23,7 @@ import LockIcon from "@vector-im/compound-design-tokens/assets/web/icons/lock";
 import LabsIcon from "@vector-im/compound-design-tokens/assets/web/icons/labs";
 import BlockIcon from "@vector-im/compound-design-tokens/assets/web/icons/block";
 import HelpIcon from "@vector-im/compound-design-tokens/assets/web/icons/help";
+import VerifiedIcon from "@vector-im/compound-design-tokens/assets/web/icons/verified";
 import { ToastContext, useActiveToast } from "@element-hq/web-shared-components";
 
 import TabbedView, { Tab, useActiveTabWithDefault } from "../../structures/TabbedView";
@@ -43,6 +44,7 @@ import SidebarUserSettingsTab from "../settings/tabs/user/SidebarUserSettingsTab
 import KeyboardUserSettingsTab from "../settings/tabs/user/KeyboardUserSettingsTab";
 import SessionManagerTab from "../settings/tabs/user/SessionManagerTab";
 import { UserTab } from "./UserTab";
+import { AchievementsUserSettingsTab } from "../settings/tabs/user/AchievementsUserSettingsTab";
 import { ModuleApi } from "../../../modules/Api";
 import { type NonEmptyArray } from "../../../@types/common";
 import { SDKContext } from "../../../contexts/SDKContext";
@@ -97,6 +99,8 @@ function titleForTabID(tabId: UserTab): React.ReactNode {
             return _t("settings|labs|dialog_title", undefined, subs);
         case UserTab.Mjolnir:
             return _t("settings|labs_mjolnir|dialog_title", undefined, subs);
+        case UserTab.Achievements:
+            return _t("holonet_achievements|dialog_title", undefined, subs);
         case UserTab.Help:
             return _t("setting|help_about|dialog_title", undefined, subs);
     }
@@ -246,6 +250,15 @@ export default function UserSettingsDialog(props: IProps): JSX.Element {
                 ),
             );
         }
+        // Holonet: achievements earned by using the app.
+        tabs.push(
+            new Tab(
+                UserTab.Achievements,
+                _td("holonet_achievements|title"),
+                <VerifiedIcon />,
+                <AchievementsUserSettingsTab />,
+            ),
+        );
         tabs.push(
             new Tab(
                 UserTab.Help,

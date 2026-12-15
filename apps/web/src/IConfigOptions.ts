@@ -36,6 +36,12 @@ export interface ConfigOptions extends WebConfigJson {
     };
 
     /**
+     * Holonet: alias (or id) of the world-readable room where the achievements bot keeps everyone's
+     * progress, e.g. `#achievements:trevors.cloud`. Achievements are hidden when unset.
+     */
+    holonet_achievements_room?: string;
+
+    /**
      * Holonet: address of the sound clipper service (holonet/server/sound-clipper), which lets `/sound add`
      * take YouTube links. Without it, YouTube links are refused with an explanation.
      */

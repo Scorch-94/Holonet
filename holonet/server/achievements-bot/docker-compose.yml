@@ -1,0 +1,10 @@
+# Holonet achievements bot. See README.md before starting it.
+services:
+    achievements-bot:
+        build: .
+        restart: unless-stopped
+        env_file: .env
+        volumes:
+            # Sync position, the "count from" time and the bot's encryption keys. Back this up:
+            # losing it means the bot can't read encrypted rooms until people send new messages.
+            - ./data:/data
