@@ -10,6 +10,46 @@ Please see LICENSE files in the repository root for full details.
  * Colours come from the theme itself; these rules only add what a colour list can't: backgrounds, glows, type.
  */
 
+/* Display fonts for the themes (SIL Open Font License, see res/fonts/Holonet). Only downloaded when a theme uses them. */
+@font-face {
+    font-family: "Holonet Orbitron";
+    font-weight: 500;
+    font-display: swap;
+    src: url("/res/fonts/Holonet/Orbitron-Medium.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Holonet Orbitron";
+    font-weight: 600 700;
+    font-display: swap;
+    src: url("/res/fonts/Holonet/Orbitron-Bold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Holonet Audiowide";
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/res/fonts/Holonet/Audiowide-Regular.woff2") format("woff2");
+}
+
+/*
+ * The display font goes on headings, room names and usernames only; message text keeps the normal font so it stays
+ * easy to read. Each theme sets --holonet-display-font.
+ */
+body[data-holonet-theme] {
+    .mx_RoomHeader_heading,
+    .mx_RoomListPanel h1,
+    .mx_RoomListItemView,
+    /* Room names in the list (shared-components CSS module, so match the generated class name) */
+    .mx_RoomListItemView [class*="_roomName_"],
+    .mx_DisambiguatedProfile,
+    .mx_DisambiguatedProfile_displayName,
+    .mx_HolonetStatusBar_name,
+    .mx_NewRoomIntro h2 {
+        font-family: var(--holonet-display-font), var(--cpd-font-family-sans);
+    }
+}
+
 /*
  * "kyber": the Star Wars theme. Deep space behind the timeline, a purple kyber glow on whatever is selected or
  * focused, and a lightsaber blade marking the open room.
@@ -18,6 +58,7 @@ body[data-holonet-theme="kyber"] {
     --holonet-kyber-glow: #9d6bff;
     --holonet-kyber-blade-core: #f4eeff;
     --holonet-kyber-holo: #6fd8ff;
+    --holonet-display-font: "Holonet Orbitron";
 
     /* Two star tiles of different sizes laid over each other, so the repeat doesn't show as a grid. */
     --holonet-kyber-stars-near:
@@ -155,6 +196,7 @@ body[data-holonet-theme="empire"] {
     --holonet-empire-red: #e0303e;
     --holonet-empire-blade-core: #fff1f1;
     --holonet-empire-steel: rgb(200 210 225 / 5%);
+    --holonet-display-font: "Holonet Audiowide";
 
     /* Hull plating: a large faint grid with finer seams inside each plate */
     --holonet-empire-plates:
@@ -199,8 +241,7 @@ body[data-holonet-theme="empire"] {
 
     .mx_RoomHeader_heading {
         text-transform: uppercase;
-        letter-spacing: 0.2em;
-        font-weight: var(--cpd-font-weight-semibold);
+        letter-spacing: 0.14em;
     }
 
     /* Square, machined corners on the room list and composer */
