@@ -222,6 +222,22 @@ describe("theme", () => {
             expect(spy).toHaveBeenCalledWith("--sidebar-color-15pct", "#abcdef26");
             expect(spy).toHaveBeenCalledWith("--sidebar-color-50pct", "#abcdef80");
         });
+
+        // Holonet: custom themes can switch on extra Holonet CSS with holonet_style
+        it("marks the body with a custom theme's Holonet style and clears it for other themes", async () => {
+            vi.spyOn(SettingsStore, "getValue").mockReturnValue([{ name: "galaxy", holonet_style: "kyber" }]);
+            await new Promise((resolve) => {
+                void setTheme("custom-galaxy").then(resolve);
+                lightCustomTheme.onload!({} as Event);
+            });
+            expect(document.body.getAttribute("data-holonet-theme")).toBe("kyber");
+
+            await new Promise((resolve) => {
+                void setTheme("light").then(resolve);
+                lightTheme.onload!({} as Event);
+            });
+            expect(document.body.hasAttribute("data-holonet-theme")).toBe(false);
+        });
     });
 
     describe("enumerateThemes", () => {
