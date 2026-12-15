@@ -18,6 +18,7 @@ import { messageForConnectionError, messageForLoginError } from "../../../utils/
 import AutoDiscoveryUtils from "../../../utils/AutoDiscoveryUtils";
 import AuthPage from "../../views/auth/AuthPage";
 import PlatformPeg from "../../../PlatformPeg";
+import SdkConfig from "../../../SdkConfig";
 import SettingsStore from "../../../settings/SettingsStore";
 import { UIFeature } from "../../../settings/UIFeature";
 import { type IMatrixClientCreds } from "../../../utils/createMatrixClient";
@@ -507,6 +508,23 @@ class LoginComponent extends React.PureComponent<IProps, IState> {
                     )}
                 </div>
             );
+        } else if (SdkConfig.get().holonet_signup_url) {
+            // Holonet: accounts are made on the signup site, not through the homeserver's registration.
+            footer = (
+                <span className="mx_AuthBody_changeFlow">
+                    {_t(
+                        "auth|create_account_prompt",
+                        {},
+                        {
+                            a: (sub) => (
+                                <a href={SdkConfig.get().holonet_signup_url} target="_blank" rel="noreferrer noopener">
+                                    {sub}
+                                </a>
+                            ),
+                        },
+                    )}
+                </span>
+            );
         } else if (this.props.onRegisterClick && SettingsStore.getValue(UIFeature.Registration)) {
             footer = (
                 <span className="mx_AuthBody_changeFlow">
@@ -535,11 +553,14 @@ class LoginComponent extends React.PureComponent<IProps, IState> {
                     </h1>
                     {errorTextSection}
                     {serverDeadSection}
-                    <ServerPicker
-                        serverConfig={this.props.serverConfig}
-                        onServerConfigChange={this.props.onServerConfigChange}
-                        disabled={this.isBusy()}
-                    />
+                    {/* Holonet: one-step sign-in always uses the default homeserver, so there's nothing to pick. */}
+                    {!SdkConfig.get().holonet_simple_login && (
+                        <ServerPicker
+                            serverConfig={this.props.serverConfig}
+                            onServerConfigChange={this.props.onServerConfigChange}
+                            disabled={this.isBusy()}
+                        />
+                    )}
                     {this.renderLoginComponentForFlows()}
                     {this.props.children}
                     {footer}

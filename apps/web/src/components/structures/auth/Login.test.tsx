@@ -9,7 +9,7 @@ Please see LICENSE files in the repository root for full details.
 
 import { vi, describe, it, expect, beforeEach, afterEach, type MockedObject } from "vitest";
 import React from "react";
-import { fireEvent, render, screen, waitForElementToBeRemoved } from "test-utils-rtl";
+import { fireEvent, render, screen, waitFor, waitForElementToBeRemoved } from "test-utils-rtl";
 import fetchMock from "@fetch-mock/vitest";
 import {
     OAUTH_AWARE_PREFERRED_FLOW_FIELD,
@@ -142,6 +142,72 @@ describe("Login", function () {
 
         expect(container.querySelector("form")).toBeTruthy();
         expect(container.querySelectorAll(".mx_ServerPicker_change")).toHaveLength(0);
+    });
+
+    describe("Holonet one-step sign-in", () => {
+        beforeEach(() => {
+            SdkConfig.put({
+                brand: "test-brand",
+                disable_custom_urls: true,
+                holonet_simple_login: true,
+                holonet_signup_url: "https://signup.example.org",
+            });
+        });
+
+        it("hides the homeserver box and the sign-in type dropdown", async () => {
+            const { container } = getComponent();
+            await waitForElementToBeRemoved(() => screen.queryAllByLabelText("Loading…"));
+
+            expect(container.querySelector(".mx_ServerPicker")).toBeNull();
+            expect(container.querySelector(".mx_Login_type_container")).toBeNull();
+            expect(screen.getByLabelText("Email or username")).toBeInTheDocument();
+            expect(screen.getByLabelText("Password")).toBeInTheDocument();
+        });
+
+        it("signs in with an email address typed in the username box", async () => {
+            getComponent();
+            await waitForElementToBeRemoved(() => screen.queryAllByLabelText("Loading…"));
+
+            fireEvent.change(screen.getByLabelText("Email or username"), { target: { value: "julia@example.org" } });
+            fireEvent.change(screen.getByLabelText("Password"), { target: { value: "hunter2" } });
+            fireEvent.click(screen.getByText("Sign in", { selector: "button" }));
+
+            await waitFor(() =>
+                expect(mockClient.login).toHaveBeenCalledWith(
+                    "m.login.password",
+                    expect.objectContaining({
+                        identifier: { type: "m.id.thirdparty", medium: "email", address: "julia@example.org" },
+                        password: "hunter2",
+                    }),
+                ),
+            );
+        });
+
+        it("signs in with a plain username", async () => {
+            getComponent();
+            await waitForElementToBeRemoved(() => screen.queryAllByLabelText("Loading…"));
+
+            fireEvent.change(screen.getByLabelText("Email or username"), { target: { value: "julia" } });
+            fireEvent.change(screen.getByLabelText("Password"), { target: { value: "hunter2" } });
+            fireEvent.click(screen.getByText("Sign in", { selector: "button" }));
+
+            await waitFor(() =>
+                expect(mockClient.login).toHaveBeenCalledWith(
+                    "m.login.password",
+                    expect.objectContaining({ identifier: { type: "m.id.user", user: "julia" } }),
+                ),
+            );
+        });
+
+        it("sends Create account to the signup site", async () => {
+            getComponent();
+            await waitForElementToBeRemoved(() => screen.queryAllByLabelText("Loading…"));
+
+            expect(screen.getByText("Create an account").closest("a")).toHaveAttribute(
+                "href",
+                "https://signup.example.org",
+            );
+        });
     });
 
     it("should show SSO button if that flow is available", async () => {

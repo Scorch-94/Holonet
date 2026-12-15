@@ -6,16 +6,16 @@
         }
     },
     "brand": "Holonet",
-    "disable_custom_urls": false,
+    "disable_custom_urls": true,
+    "holonet_simple_login": true,
+    "holonet_signup_url": "https://signup.trevors.cloud",
     "disable_guests": true,
     "force_verification": true,
     "default_country_code": "US",
     "show_labs_settings": false,
     "default_federate": true,
     "room_directory": {
-        "servers": [
-            "trevors.cloud"
-        ]
+        "servers": ["trevors.cloud"]
     },
     "default_theme": "custom-Holonet Dark",
     "setting_defaults": {
@@ -81,11 +81,7 @@
     },
     "holonet_help_section": {
         "name": "Help",
-        "rooms": [
-            "#faq:trevors.cloud",
-            "#holonethelp:trevors.cloud",
-            "#support-empire:trevors.cloud"
-        ]
+        "rooms": ["#faq:trevors.cloud", "#holonethelp:trevors.cloud", "#support-empire:trevors.cloud"]
     },
     "branding": {
         "auth_header_logo_url": "vector-icons/holonet-logo.svg",
