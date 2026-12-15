@@ -60,6 +60,8 @@ const POWER_LEVELS_WITH_CALL_MEMBER = {
     "m.room.tombstone": 100,
     // Custom rtc.member event we expect to be 0
     [ElementCallMemberEventType.name]: 0,
+    // Holonet: everyone can add soundboard sounds
+    "cloud.trevors.holonet.sound": 0,
 };
 
 describe("createRoom", () => {
