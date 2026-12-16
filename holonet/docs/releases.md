@@ -52,7 +52,8 @@ Installed copies check `https://github.com/Scorch-94/Holonet/releases/latest/dow
 The release page starts with what's new, then the standard install text ("Based on Element X… download
 Holonet-Setup…"). What's new comes from the run's **Release notes** box (`release_notes` input) if filled in,
 otherwise from [`holonet/CHANGELOG.md`](../CHANGELOG.md): the new version's section, or else "Unreleased". So keep
-"Unreleased" up to date, and after releasing rename it to the version and date.
+"Unreleased" up to date, and after releasing rename it to the version and date. The same text, bundled into the app
+at build time, is what the "What's new" window shows after an update (see [features.md](features.md#desktop-updates)).
 
 To fill in or fix the notes of a release that's already out, update its changelog section, merge, then run the
 **Holonet release notes** workflow on `holonet` with the tag (or `all` for every Holonet release). It replaces only
