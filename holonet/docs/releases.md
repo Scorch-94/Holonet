@@ -51,9 +51,19 @@ Installed copies check `https://github.com/Scorch-94/Holonet/releases/latest/dow
 
 The release page starts with what's new, then the standard install text ("Based on Element X… download
 Holonet-Setup…"). What's new comes from the run's **Release notes** box (`release_notes` input) if filled in,
-otherwise from [`holonet/CHANGELOG.md`](../CHANGELOG.md): the new version's section, or else "Unreleased". So keep
-"Unreleased" up to date, and after releasing rename it to the version and date. The same text, bundled into the app
-at build time, is what the "What's new" window shows after an update (see [features.md](features.md#desktop-updates)).
+otherwise from [`holonet/CHANGELOG.md`](../CHANGELOG.md): the new version's section, or else "Unreleased". The same
+text, bundled into the app at build time, is what the "What's new" window shows after an update (see
+[features.md](features.md#desktop-updates)).
+
+PRs don't edit the changelog: each adds its own file in [`holonet/changelog.d/`](../changelog.d/README.md), so PRs
+open at the same time never conflict. Those files count as part of "Unreleased" for both the release page and the
+app. Before releasing, check that "Unreleased" plus `changelog.d/` read well:
+`python3 -I holonet/scripts/release_notes.py holonet/CHANGELOG.md next --fallback-unreleased`. After the release is
+published, record it in a PR with
+`python3 -I holonet/scripts/release_notes.py holonet/CHANGELOG.md 2.<N>.0 --collect`, which moves "Unreleased" and
+the entry files into a `## 2.<N>.0 (date)` section and deletes the files. Run it on the commit the release was built
+from (or check the result): an entry file merged after the build would otherwise be recorded under a release it isn't
+in.
 
 To fill in or fix the notes of a release that's already out, update its changelog section, merge, then run the
 **Holonet release notes** workflow on `holonet` with the tag (or `all` for every Holonet release). It replaces only

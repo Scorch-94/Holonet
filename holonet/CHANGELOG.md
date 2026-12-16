@@ -4,8 +4,9 @@ Holonet's own changes on top of Element. The root [`CHANGELOG.md`](../CHANGELOG.
 as it is so upstream merges stay clean.
 
 Versions are `2.<CI run number>.0`, so gaps between versions are normal (see
-[docs/releases.md](docs/releases.md)). Add new entries under **Unreleased**; when releasing, rename that heading to
-the version and date and start a new empty Unreleased section.
+[docs/releases.md](docs/releases.md)). Don't add new entries here: each PR adds its own file in
+[changelog.d/](changelog.d/README.md), which counts as part of **Unreleased** until the release is recorded with
+`release_notes.py --collect`.
 
 ## Unreleased
 

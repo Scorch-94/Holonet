@@ -32,6 +32,7 @@ import { getMinimumBrowserVersions } from "./supportedBrowsers.ts";
 import { injectHolonetSoundboard } from "./src/holonet/injectSoundboard.ts";
 import { injectHolonetHologram } from "./src/holonet/injectHologram.ts";
 import { injectHolonetCallReactions } from "./src/holonet/injectCallReactions.ts";
+import { readHolonetChangelog } from "./src/holonet/readChangelog.ts";
 import type { sentryWebpackPlugin as sentryWebpackPluginType } from "@sentry/webpack-plugin/webpack5";
 
 // Environment variables
@@ -770,6 +771,8 @@ export default (env: string, argv: Record<string, any>): webpack.Configuration =
                 "process.env.VERSION": JSON.stringify(VERSION),
                 // Worked out at build time so browserslist and its data aren't shipped to the browser
                 "__MINIMUM_BROWSER_VERSIONS__": JSON.stringify(getMinimumBrowserVersions()),
+                // Holonet: the changelog (with holonet/changelog.d folded in) for the "What's new" window
+                "__HOLONET_CHANGELOG__": JSON.stringify(readHolonetChangelog(path.join(__dirname, "../../holonet"))),
             }),
             // But we also write it to a file which gets polled for update detection
             new VersionFilePlugin({

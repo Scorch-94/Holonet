@@ -205,12 +205,13 @@ jobs:
         permissions:
             contents: write
         steps:
-            # Only the changelog and the script that reads it, for the release notes
+            # Only the changelog, its entry files and the script that reads them, for the release notes
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
               with:
                   persist-credentials: false
                   sparse-checkout: |
                       holonet/CHANGELOG.md
+                      holonet/changelog.d/
                       holonet/scripts/release_notes.py
                   sparse-checkout-cone-mode: false
 
@@ -237,7 +238,7 @@ jobs:
                   tar -czf "holonet-webapp-${HOLONET_VERSION}.tar.gz" -C artifacts/holonet-webapp .
 
                   # What's new goes first, then the standard install text. It comes from the run's notes box, or
-                  # else from holonet/CHANGELOG.md (this version's section, or "Unreleased").
+                  # else from holonet/CHANGELOG.md (this version's section, or "Unreleased" plus holonet/changelog.d).
                   if [ -z "${RELEASE_NOTES//[[:space:]]/}" ]; then
                       RELEASE_NOTES=$(python3 -I holonet/scripts/release_notes.py holonet/CHANGELOG.md \
                           "$HOLONET_VERSION" --fallback-unreleased)

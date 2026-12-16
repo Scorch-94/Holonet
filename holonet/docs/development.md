@@ -54,6 +54,7 @@ Other Holonet tests outside `apps/web/src/holonet/` that are worth running when 
 - `apps/web/src/stores/room-list-v3/` (`section.test.ts`, `SectionFilter.voice.test.ts`, `RoomListStoreV3.test.ts`)
 - `apps/web/src/stores/right-panel/RightPanelStore.test.ts`, `apps/web/src/createRoom.test.ts`
 - Sound clipper (Python): `cd holonet/server/sound-clipper && python3 -m unittest test_sound_clipper.py`
+- Release notes script (Python): `cd holonet/scripts && python3 -m unittest test_release_notes.py`
 
 Upstream's full suites (`pnpm test:unit`, Playwright e2e) still exist but are not run by Holonet CI.
 
@@ -75,7 +76,8 @@ Upstream's full suites (`pnpm test:unit`, Playwright e2e) still exist but are no
 3. Open a PR into `holonet`. Scorch-94 reviews and merges. (Upstream's AGENTS.md says agents should not open PRs;
    in this fork, Claude sessions open PRs on the owner's behalf, and the owner merges.)
 4. Every push to `holonet` triggers a CI build (not a release). Releases are separate: see [releases.md](releases.md).
-5. Add a line under "Unreleased" in [`holonet/CHANGELOG.md`](../CHANGELOG.md).
+5. For a user-visible change, add a new file in [`holonet/changelog.d/`](../changelog.d/README.md) rather than editing
+   `holonet/CHANGELOG.md`, so PRs open at the same time don't conflict.
 
 ## Gotchas
 
