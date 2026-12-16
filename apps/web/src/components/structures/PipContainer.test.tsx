@@ -52,6 +52,7 @@ import WidgetStore from "../../stores/WidgetStore";
 import { WidgetType } from "../../widgets/WidgetType";
 import { SDKContextClass } from "../../contexts/SDKContextClass";
 import { type WidgetMessaging } from "../../stores/widgets/WidgetMessaging";
+import { callDock } from "../../holonet/callDock";
 
 vi.mock("../../stores/OwnProfileStore", () => ({
     OwnProfileStore: {
@@ -231,6 +232,27 @@ describe("PipContainer", () => {
             });
             await screen.findByTestId("widget-pip-container");
         });
+    });
+
+    // Holonet: calls dock in the right sidebar instead of floating.
+    it("docks an active call in the sidebar slot instead of floating", async () => {
+        const slot = document.createElement("div");
+        document.body.appendChild(slot);
+        act(() => callDock.setSlot(slot));
+        try {
+            renderPip();
+            expect(callDock.hasCall).toBe(false);
+
+            await withCall(async () => {
+                expect(slot.querySelector("[data-testid='widget-pip-container']")).not.toBeNull();
+                expect(document.querySelector(".mx_PictureInPictureDragger")).toBeNull();
+                expect(callDock.hasCall).toBe(true);
+            });
+        } finally {
+            act(() => callDock.setSlot(null, slot));
+            slot.remove();
+        }
+        expect(callDock.hasCall).toBe(false);
     });
 
     it("shows a persistent widget with back button when viewing the room", async () => {

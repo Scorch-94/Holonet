@@ -35,6 +35,8 @@ import { DocumentViewerCard } from "../views/right_panel/DocumentViewerCard";
 import { type XOR } from "../../@types/common";
 import ExtensionsCard from "../views/right_panel/ExtensionsCard";
 import MemberListView from "../views/rooms/MemberList/MemberListView";
+// Holonet: ongoing calls dock at the top of the right panel instead of floating.
+import { HolonetCallDockSlot } from "../views/right_panel/HolonetCallDockSlot";
 
 interface BaseProps {
     overwriteCard?: IRightPanelCard; // used to display a custom card and ignoring the RightPanelStore (used for UserView)
@@ -293,6 +295,8 @@ export default class RightPanel extends React.Component<Props, IState> {
 
         return (
             <aside className="mx_RightPanel" id="mx_RightPanel" data-testid="right-panel">
+                {/* Holonet: docked call window, above the panel's own content. */}
+                <HolonetCallDockSlot />
                 {card}
             </aside>
         );

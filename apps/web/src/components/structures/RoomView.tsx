@@ -64,6 +64,9 @@ import defaultDispatcher from "../../dispatcher/dispatcher";
 import * as Rooms from "../../Rooms";
 import MainSplit from "./MainSplit";
 import RightPanel from "./RightPanel";
+// Holonet: a call-only sidebar for docking an ongoing call while the right panel is closed.
+import { CALL_DOCK_UPDATE, callDock } from "../../holonet/callDock";
+import { HolonetCallDockSlot } from "../views/right_panel/HolonetCallDockSlot";
 import RoomScrollStateStore, { type ScrollState } from "../../stores/RoomScrollStateStore";
 import WidgetEchoStore from "../../stores/WidgetEchoStore";
 import SettingsStore from "../../settings/SettingsStore";
@@ -237,6 +240,8 @@ export interface IRoomState {
     showApps: boolean;
     isPeeking: boolean;
     showRightPanel: boolean;
+    // Holonet: whether an ongoing call is waiting to be docked in the sidebar
+    holonetCallDocked?: boolean;
     // error object, as from the matrix client/server API
     // If we failed to load information about the room,
     // store the error here.
@@ -491,6 +496,7 @@ export class RoomView extends React.Component<IRoomProps, IRoomState> {
             showApps: false,
             isPeeking: false,
             showRightPanel: false,
+            holonetCallDocked: callDock.hasCall,
             joining: false,
             showTopUnreadMessagesBar: false,
             statusBarVisible: false,
@@ -985,6 +991,8 @@ export class RoomView extends React.Component<IRoomProps, IRoomState> {
         this.unmounted = false;
 
         this.dispatcherRef = defaultDispatcher.register(this.onAction);
+        callDock.on(CALL_DOCK_UPDATE, this.onHolonetCallDockUpdate); // Holonet
+        this.onHolonetCallDockUpdate();
         if (this.context.client) {
             this.context.client.on(ClientEvent.Room, this.onRoom);
             this.context.client.on(RoomEvent.Timeline, this.onRoomTimeline);
@@ -1073,12 +1081,19 @@ export class RoomView extends React.Component<IRoomProps, IRoomState> {
         }
     }
 
+    // Holonet: show or hide the call-only sidebar as calls come and go.
+    private onHolonetCallDockUpdate = (): void => {
+        if (this.unmounted) return;
+        this.setState({ holonetCallDocked: callDock.hasCall });
+    };
+
     public componentWillUnmount(): void {
         // set a boolean to say we've been unmounted, which any pending
         // promises can use to throw away their results.
         //
         // (We could use isMounted, but facebook have deprecated that.)
         this.unmounted = true;
+        callDock.off(CALL_DOCK_UPDATE, this.onHolonetCallDockUpdate); // Holonet
 
         this.context.legacyCallHandler.removeListener(LegacyCallHandlerEvent.CallState, this.onCallState);
 
@@ -2659,6 +2674,11 @@ export class RoomView extends React.Component<IRoomProps, IRoomState> {
                 onSearchCancel={this.onCancelSearchClick}
                 searchTerm={this.state.search?.term ?? ""}
             />
+        ) : this.state.room && this.state.holonetCallDocked ? (
+            // Holonet: with the right panel closed, still give an ongoing call a sidebar to dock in.
+            <aside className="mx_RightPanel mx_HolonetCallDock_panel" data-testid="holonet-call-dock-panel">
+                <HolonetCallDockSlot />
+            </aside>
         ) : undefined;
 
         const timelineClasses = classNames("mx_RoomView_timeline", {
