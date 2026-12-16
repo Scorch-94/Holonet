@@ -9,6 +9,10 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Room list
+- Hovering over a room shows a bar beside it with a short description of what the room is for. The description is
+  the room's topic, so set it in the room's settings (or with `/topic`). Rooms without a topic show nothing.
+
 ## 2.73.0 (2026-12-16)
 
 ### Updates

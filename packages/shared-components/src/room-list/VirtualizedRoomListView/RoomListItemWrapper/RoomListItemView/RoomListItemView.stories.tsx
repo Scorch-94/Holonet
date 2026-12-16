@@ -329,3 +329,10 @@ export const WithUserStatus: Story = {
         },
     },
 };
+
+/** Holonet: hovering the room shows a bar beside it saying what the room is for. */
+export const WithDescription: Story = {
+    args: {
+        description: "Plan game nights and share clips from last weekend's sessions.",
+    },
+};

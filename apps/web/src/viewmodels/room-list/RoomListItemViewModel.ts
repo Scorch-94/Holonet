@@ -13,7 +13,7 @@ import {
     type Section,
     type UserStatus,
 } from "@element-hq/web-shared-components";
-import { ClientEvent, KnownMembership, RoomEvent, RoomStateEvent } from "matrix-js-sdk/src/matrix";
+import { ClientEvent, EventType, KnownMembership, RoomEvent, RoomStateEvent } from "matrix-js-sdk/src/matrix";
 import { CallType } from "matrix-js-sdk/src/webrtc/call";
 import { logger } from "matrix-js-sdk/src/logger";
 
@@ -49,6 +49,7 @@ import { fetchUserStatus } from "../../utils/userStatus";
 import { getCallParticipants } from "../../holonet/callParticipants";
 import { isVoiceRoom } from "../../holonet/voiceRooms";
 import { CALL_BANNER_EVENT_TYPE, getCallBannerUrl } from "../../holonet/callBanner";
+import { getRoomDescription } from "../../holonet/roomDescription";
 
 /**
  * View section type without `isSelected` field
@@ -147,7 +148,7 @@ export class RoomListItemViewModel
         // Subscribe to room-specific events
         this.disposables.trackListener(props.room, RoomEvent.Name, this.onRoomChanged);
         this.disposables.trackListener(props.room, RoomEvent.Tags, this.onRoomChanged);
-        // Holonet: the room's call banner lives in room state
+        // Holonet: the room's call banner and its description (topic) live in room state
         props.client.on(RoomStateEvent.Events, this.onRoomStateEvent);
         this.disposables.track(() => {
             props.client.off(RoomStateEvent.Events, this.onRoomStateEvent);
@@ -228,11 +229,12 @@ export class RoomListItemViewModel
     };
 
     /**
-     * Holonet: updates the item when the room's call banner changes.
+     * Holonet: updates the item when the room's call banner or description (topic) changes.
      * @param event - The room state event that changed.
      */
     private onRoomStateEvent: ClientEventHandlerMap[RoomStateEvent.Events] = (event: MatrixEvent): void => {
-        if (event.getRoomId() === this.props.room.roomId && event.getType() === CALL_BANNER_EVENT_TYPE) {
+        if (event.getRoomId() !== this.props.room.roomId) return;
+        if (event.getType() === CALL_BANNER_EVENT_TYPE || event.getType() === EventType.RoomTopic) {
             this.updateItem();
         }
     };
@@ -420,6 +422,7 @@ export class RoomListItemViewModel
         // Holonet: the people in the call, listed under the room
         const callParticipants = getCallParticipants(call?.participants, client);
         const callBannerUrl = getCallBannerUrl(room, client);
+        const description = getRoomDescription(room);
 
         // Build sections list for the "Move to section" submenu
         const sections: Section[] = RoomListItemViewModel.buildSections(roomTags, availableSections);
@@ -462,6 +465,7 @@ export class RoomListItemViewModel
             canChangeSection,
             callParticipants,
             callBannerUrl,
+            description,
         };
     }
 

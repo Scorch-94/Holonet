@@ -51,6 +51,7 @@ Please see LICENSE files in the repository root for full details.
 | `apps/web/src/holonet/UpdatePrompt.tsx`, `updatePrompt.ts`                               | Floating "Update ready" box (desktop)                                                             |
 | `apps/web/src/holonet/whatsNew.ts`, `WhatsNewDialog.tsx`, `showWhatsNew.ts`              | "What's new" window after an update, from the bundled `holonet/CHANGELOG.md`                      |
 | `apps/web/src/holonet/callBanner.ts`                                                     | Call banner state event: read, set, clear                                                         |
+| `apps/web/src/holonet/roomDescription.ts`                                                | Room description (plain topic) shown in the bar beside a hovered room                             |
 | `apps/web/src/holonet/callParticipants.ts`                                               | Lists people in a room's call for the room list                                                   |
 | `apps/web/src/holonet/voiceRooms.ts`                                                     | Voice room marker: `isVoiceRoom`, `setVoiceRoom`                                                  |
 | `apps/web/src/holonet/memberGroups.ts`                                                   | Splits the member list into Online / Away / Offline                                               |
@@ -97,7 +98,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/theme.ts`                                                                            | Custom themes can set `holonet_style`; `setTheme` marks the body with it                                 |
 | `apps/web/src/stores/right-panel/RightPanelStore.ts`                                               | Rooms open with the member list showing                                                                  |
 | `apps/web/src/stores/room-list-v3/section.ts`, `skip-list/filters/SectionFilter.ts`                | Adds the Voice rooms section (`holonet.voice`)                                                           |
-| `apps/web/src/viewmodels/room-list/RoomListItemViewModel.ts` (+ section header / list VMs)         | Call participants and banner under rooms; clicking a voice room joins its call                           |
+| `apps/web/src/viewmodels/room-list/RoomListItemViewModel.ts` (+ section header / list VMs)         | Call participants and banner under rooms; room description; clicking a voice room joins its call         |
 | `apps/web/src/components/viewmodels/memberlist/MemberListViewModel.ts`, `views/rooms/MemberList/*` | Presence-grouped member list with headings                                                               |
 | `apps/web/src/components/views/avatars/MemberAvatar.tsx`                                           | `animated` prop: loads the original image so GIF avatars play                                            |
 | `.../right_panel/user_info/UserInfoHeaderView.tsx`, `.../EventTile/EventTileAvatarAdapter.tsx`     | Use `animated` avatars                                                                                   |
@@ -112,7 +113,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/i18n/strings/en_EN.json`                                                             | Holonet strings (English only)                                                                           |
 | `apps/desktop/src/updater.ts`                                                                      | Uses `getWindowsFeedUrl`                                                                                 |
 | `apps/desktop/build/icon.*`, `apps/web/res/vector-icons/*`                                         | Holonet icons                                                                                            |
-| `packages/shared-components/.../RoomListItemView`, `RoomListItemWrapper`                           | Renders `CallParticipantsView`                                                                           |
+| `packages/shared-components/.../RoomListItemView`, `RoomListItemWrapper`                           | Renders `CallParticipantsView`; room description bar on hover (`HolonetRoomDescriptionTooltip`)          |
 | `pnpm-workspace.yaml`                                                                              | Registers the Element Call patches                                                                       |
 
 ## How the web app and desktop app relate
