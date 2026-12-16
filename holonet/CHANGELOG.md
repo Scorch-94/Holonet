@@ -9,6 +9,10 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Calls
+- When someone's camera is off in a call, their avatar becomes a flickering hologram over a small projector, in the
+  theme's colour (cyan by default, purple with Kyber, red with Empire). The flicker stops if reduced motion is on.
+
 ## 2.57.0 (2026-12-16)
 
 ### Look
