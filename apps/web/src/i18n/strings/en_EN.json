@@ -1354,7 +1354,8 @@
         "source": "Where the sound comes from",
         "start": "Start at",
         "title": "Soundboard",
-        "unfavourite": "Remove %(name)s from favourites"
+        "unfavourite": "Remove %(name)s from favourites",
+        "volume": "Sound volume (everyone in the call hears this level)"
     },
     "holonet_status_bar": {
         "away": "Away",

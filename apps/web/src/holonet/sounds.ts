@@ -38,6 +38,26 @@ export const SOUND_COOLDOWN_MS = 3000;
 /** When this user last started playing a sound (Date.now()), for the cooldown. */
 let lastPlayedAt = -Infinity;
 
+/** Volume sounds play at until the user picks one with the soundboard's slider, from 0 to 1. */
+export const DEFAULT_SOUND_VOLUME = 0.7;
+
+/** Where this device keeps the soundboard volume the user picked. */
+const SOUND_VOLUME_KEY = "holonet_sound_volume";
+
+/** The volume sounds play at, from 0 to 1, as picked with the soundboard's slider on this device. */
+export function getSoundVolume(): number {
+    const value = Number.parseFloat(localStorage.getItem(SOUND_VOLUME_KEY) ?? "");
+    return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : DEFAULT_SOUND_VOLUME;
+}
+
+/**
+ * Remembers the volume sounds play at on this device.
+ * @param volume - From 0 to 1.
+ */
+export function setSoundVolume(volume: number): void {
+    localStorage.setItem(SOUND_VOLUME_KEY, String(Math.min(1, Math.max(0, volume))));
+}
+
 /** Length of a YouTube clip when none is given. */
 export const DEFAULT_CLIP_SECONDS = 10;
 
@@ -350,7 +370,7 @@ export function findCallSoundboard(roomId: string, doc: Document = document): So
 }
 
 /**
- * Plays one of the soundboard's sounds into a call, for everyone in it.
+ * Plays one of the soundboard's sounds into a call, for everyone in it, at the volume from {@link getSoundVolume}.
  * @param client - The Matrix client.
  * @param soundRoom - The room holding the sounds (the shared soundboard room).
  * @param name - The sound's name.
@@ -389,7 +409,7 @@ export async function playSound(
         if (!url) throw new Error("No download URL");
         const response = await fetch(url);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        await soundboard.play(await response.arrayBuffer());
+        await soundboard.play(await response.arrayBuffer(), getSoundVolume());
     } catch (cause) {
         lastPlayedAt = previous;
         throw new UserFriendlyError("slash_command|holonet_sound|play_failed", { cause });

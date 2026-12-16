@@ -22,6 +22,8 @@ import {
     letEveryoneAddSounds,
     soundAddLevel,
     findCallSoundboard,
+    getSoundVolume,
+    setSoundVolume,
     isYouTubeLink,
     listSounds,
     parseClipRange,
@@ -328,6 +330,20 @@ describe("findCallSoundboard", () => {
     });
 });
 
+describe("sound volume", () => {
+    afterEach(() => localStorage.removeItem("holonet_sound_volume"));
+
+    it("defaults to 70% and keeps what's set between 0 and 1", () => {
+        expect(getSoundVolume()).toBe(0.7);
+        setSoundVolume(0.4);
+        expect(getSoundVolume()).toBe(0.4);
+        setSoundVolume(3);
+        expect(getSoundVolume()).toBe(1);
+        localStorage.setItem("holonet_sound_volume", "loud");
+        expect(getSoundVolume()).toBe(0.7);
+    });
+});
+
 describe("playSound", () => {
     // The cooldown remembers the last play across tests, so each test starts well after the one before
     let now = 1_000_000_000_000;
@@ -364,7 +380,18 @@ describe("playSound", () => {
         await playSound(mkClient(), soundRoom, "horn", ROOM_ID);
 
         expect(fetch).toHaveBeenCalledWith("https://media.example/trevors.cloud/h");
-        expect(soundboard.play).toHaveBeenCalledWith(data);
+        expect(soundboard.play).toHaveBeenCalledWith(data, 0.7);
+    });
+
+    it("plays at the volume picked with the slider", async () => {
+        const { soundboard, soundRoom } = setUpCall();
+        setSoundVolume(0.25);
+        try {
+            await playSound(mkClient(), soundRoom, "horn", ROOM_ID);
+            expect(soundboard.play).toHaveBeenCalledWith(expect.any(ArrayBuffer), 0.25);
+        } finally {
+            localStorage.removeItem("holonet_sound_volume");
+        }
     });
 
     it("explains when the sound doesn't exist or the user isn't in the call", async () => {
