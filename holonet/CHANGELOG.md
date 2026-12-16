@@ -18,13 +18,16 @@ the version and date and start a new empty Unreleased section.
   and Holonet switches between them every 15 minutes, 30 minutes or hour. It changes while Holonet is open on any of
   your devices.
 
+### Themes
+- Holonet Empire now uses black panels instead of gunmetal grey, with brighter secondary text, for better contrast.
+
 ### Timeline
 - Messages saying someone changed their profile picture are now hidden. Name changes, joins and leaves still show.
   Anyone who wants them back can turn on "Show avatar changes" in Settings > Preferences.
 
 ### Presence
 - Click your name in the status bar to set your status: Online (automatic), Away, Invisible, and Do not disturb when
-  the homeserver supports it. Your pick follows you to your other devices. (PR 31)
+  the homeserver supports it. Your pick follows you to your other devices.
 
 ### Calls
 - Click the phone on a room in the room list to join its call straight away ("Join call" when you hover it).
@@ -63,7 +66,6 @@ the version and date and start a new empty Unreleased section.
 ### Themes
 - New optional **Holonet Broadcast** theme in Quick settings → Theme: cyan and sky-blue hologram lines on black, with
   a broadcast grid, test-pattern rings, HUD corner brackets and Oxanium headings. The font ships with the app. (PR 24)
-- Holonet Empire now uses black panels instead of gunmetal grey, with brighter secondary text, for better contrast.
 
 ### Releases
 - Release pages show what's new: the build workflow takes the notes when publishing, and a new "Holonet release
