@@ -13,6 +13,7 @@ import { env, platform } from "node:process";
 
 import rootConfig from "../../vitest.config.ts";
 import { getMinimumBrowserVersions } from "./supportedBrowsers.ts";
+import { readHolonetChangelog } from "./src/holonet/readChangelog.ts";
 
 function resolve(specifier: string): string {
     return fileURLToPath(import.meta.resolve(specifier));
@@ -37,6 +38,10 @@ export default defineProject({
     // Matches the DefinePlugin values in webpack.config.ts
     define: {
         __MINIMUM_BROWSER_VERSIONS__: JSON.stringify(getMinimumBrowserVersions()),
+        // Holonet: the changelog for the "What's new" window
+        __HOLONET_CHANGELOG__: JSON.stringify(
+            readHolonetChangelog(fileURLToPath(new URL("../../holonet", import.meta.url))),
+        ),
     },
     resolve: {
         alias: [
