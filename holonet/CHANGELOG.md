@@ -9,6 +9,8 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+## 2.81.0 (2026-12-16)
+
 ### Desktop
 - Hold Ctrl and scroll to make the whole app bigger or smaller. Ctrl + 0 goes back to normal size. Holonet remembers
   the size you picked next time it starts.
