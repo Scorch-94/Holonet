@@ -31,8 +31,6 @@ Versions are `2.<CI run number>.0`, so gaps between versions are normal (see
 ### Desktop
 - Hold Ctrl and scroll to make the whole app bigger or smaller. Ctrl + 0 goes back to normal size. Holonet remembers
   the size you picked next time it starts.
-- Fixed: with Holonet pinned to the taskbar, opening it showed a second Holonet icon beside the pinned one. The
-  window now opens on the pinned icon.
 
 ### Room list
 - Hovering over a room shows a bar beside it with a short description of what the room is for. The description is
