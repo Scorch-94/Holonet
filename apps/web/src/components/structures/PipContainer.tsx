@@ -7,6 +7,7 @@ Please see LICENSE files in the repository root for full details.
 */
 
 import React, { type RefObject, type ReactNode, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { CallEvent, CallState, type MatrixCall } from "matrix-js-sdk/src/webrtc/call";
 import { logger } from "matrix-js-sdk/src/logger";
 import { useCreateAutoDisposedViewModel, WidgetPipView } from "@element-hq/web-shared-components";
@@ -24,6 +25,8 @@ import RoomAvatar from "../views/avatars/RoomAvatar";
 import { WidgetPipViewModel, type Props as WidgetPipViewModelProps } from "../../viewmodels/room/WidgetPipViewModel";
 import { SDKContext } from "../../contexts/SDKContext.ts";
 import { DocumentPipStoreEvent } from "../../stores/DocumentPipStore";
+// Holonet: calls dock in the right sidebar instead of floating over the app.
+import { CALL_DOCK_UPDATE, callDock } from "../../holonet/callDock";
 
 const SHOW_CALL_IN_STATES = [
     CallState.Connected,
@@ -94,6 +97,22 @@ class PipContainerInner extends React.Component<IProps, IState> {
         ActiveWidgetStore.instance.on(ActiveWidgetStoreEvent.Dock, this.onWidgetDockChanges);
         ActiveWidgetStore.instance.on(ActiveWidgetStoreEvent.Undock, this.onWidgetDockChanges);
         this.context.documentPipStore.on(DocumentPipStoreEvent.Update, this.onDocumentPipChanges);
+        callDock.on(CALL_DOCK_UPDATE, this.onCallDockUpdate); // Holonet
+        callDock.setHasCall(this.hasPipContent());
+    }
+
+    // Holonet: tell the sidebar whether it needs to make room for a docked call.
+    public componentDidUpdate(): void {
+        callDock.setHasCall(this.hasPipContent());
+    }
+
+    // Holonet: re-render into (or out of) the sidebar's dock slot when it appears or goes away.
+    private onCallDockUpdate = (): void => {
+        this.forceUpdate();
+    };
+
+    private hasPipContent(): boolean {
+        return Boolean(this.state.primaryCall) || Boolean(this.state.showWidgetInPip && this.state.persistentWidgetId);
     }
 
     public componentWillUnmount(): void {
@@ -109,6 +128,8 @@ class PipContainerInner extends React.Component<IProps, IState> {
         ActiveWidgetStore.instance.off(ActiveWidgetStoreEvent.Dock, this.onWidgetDockChanges);
         ActiveWidgetStore.instance.off(ActiveWidgetStoreEvent.Undock, this.onWidgetDockChanges);
         this.context.documentPipStore.off(DocumentPipStoreEvent.Update, this.onDocumentPipChanges);
+        callDock.off(CALL_DOCK_UPDATE, this.onCallDockUpdate); // Holonet
+        callDock.setHasCall(false);
     }
 
     /**
@@ -275,6 +296,19 @@ class PipContainerInner extends React.Component<IProps, IState> {
                     movePersistedElement={this.props.movePersistedElement}
                 />
             ));
+        }
+
+        // Holonet: dock the call at the top of the right sidebar when one is showing. Only fall back to the
+        // floating window where there is no sidebar at all (e.g. the home page).
+        const dockSlot = callDock.slot;
+        if (pipContent.length && dockSlot) {
+            const noop = (): void => {};
+            return createPortal(
+                <div className="mx_HolonetCallDock_content">
+                    {pipContent.map((create) => create({ onStartMoving: noop, onResize: noop }))}
+                </div>,
+                dockSlot,
+            );
         }
 
         if (pipContent.length) {

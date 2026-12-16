@@ -137,6 +137,13 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   on Element Call's stable hooks (`data-testid="videoTile"`, `data-video-enabled`, the avatar's `data-type`), not on
   its hashed class names; the script adds the SVG tint filter and copies `data-holonet-theme` from the parent page.
   Check it still lines up when bumping Element Call.
+- **The call window is docked, not floating.** Where Element shows an ongoing call that isn't on screen in a draggable
+  picture-in-picture window, Holonet puts it at the top of the right sidebar, above the panel's own content (room
+  info, member list, threads, ...), full sidebar width. With the right panel closed, the room shows a call-only
+  sidebar instead. Only where there is no room open at all (e.g. the home page) does the old floating window still
+  appear. How: `RightPanel` renders `HolonetCallDockSlot`, which registers itself with `holonet/callDock.ts`;
+  `PipContainer` renders its content into that slot with a portal when one exists, and tells the dock whether it has
+  a call so `RoomView` can show the call-only sidebar. Styles: `res/css/holonet/_HolonetCallDock.pcss`.
 
 ## Voice rooms
 
