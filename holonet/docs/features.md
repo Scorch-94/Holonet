@@ -104,6 +104,15 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
 - **Mic on, camera off on join**, always. Element Call has no option for this, so `calculateInitialMuteState` is
   patched in both `@element-hq/element-call-embedded` and `@element-hq/element-call-component` (pinned to **0.28.2** in
   `pnpm-workspace.yaml`, patches in `patches/`). Redo the patches when bumping Element Call.
+- **Hologram avatars.** In a call, a camera-off avatar sits over a small projector that shines a cone of light up over
+  it; the avatar is tinted the hologram colour, with scanlines, a slight flicker and the odd tiny jitter. The colour
+  follows the Holonet theme: cyan by default and with Broadcast, purple with Kyber, red with Empire, and changes live
+  when the theme changes. Animations stop under `prefers-reduced-motion`. Camera-on tiles and the translucent
+  "ringing" avatar are left alone. How: `webpack.config.ts` copies `res/holonet/holonet-hologram.css` and `.js` next
+  to the bundled Element Call page and links them at the end of its `<head>` (`injectHologram.ts`). The CSS keys only
+  on Element Call's stable hooks (`data-testid="videoTile"`, `data-video-enabled`, the avatar's `data-type`), not on
+  its hashed class names; the script adds the SVG tint filter and copies `data-holonet-theme` from the parent page.
+  Check it still lines up when bumping Element Call.
 
 ## Voice rooms
 
@@ -168,6 +177,12 @@ One shared soundboard for the whole server. Sounds play **into the call**, so ev
     /sound remove <name>                              admins only
     ```
     Names: lowercase letters, digits, `-`, `_`, up to 32 characters. Sounds: max 2 MB, played for max 15 s.
+- **Cooldown:** after playing a sound, a user waits 3 s (`SOUND_COOLDOWN_MS` in `sounds.ts`) before they can play
+  another, from `/sound` or the panel; trying sooner says how long to wait. A sound that fails to play doesn't count.
+  It's enforced in the player's own client (sounds ride in their mic, so nobody else can check it).
+- **Volume:** a slider under the panel's search sets how loud the sounds you play are, for everyone in the call
+  (default 70%). Kept per device in `localStorage` `holonet_sound_volume` (0 to 1) and used by `/sound` too. It
+  can't turn down other people's sounds: those arrive mixed into their voice.
 - **How playback works:** at build time `webpack.config.ts` copies `apps/web/res/holonet/holonet-soundboard.js` into
   the bundled Element Call page and adds a `<script>` at the top of its `<head>` (`injectSoundboard.ts`). That script
   wraps `getUserMedia` so the microphone track Element Call sends is a mix of the real mic and a soundboard channel.

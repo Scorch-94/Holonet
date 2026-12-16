@@ -211,6 +211,27 @@
         width: auto;
     }
 
+    .mx_HolonetSoundboard_volume {
+        display: flex;
+        align-items: center;
+        gap: var(--cpd-space-2x);
+        margin: 0 var(--cpd-space-3x) var(--cpd-space-2x);
+        color: var(--cpd-color-icon-secondary);
+
+        input {
+            flex: 1;
+            min-width: 0;
+            accent-color: var(--cpd-color-icon-accent-primary);
+        }
+    }
+
+    .mx_HolonetSoundboard_volumeValue {
+        min-width: 4ch;
+        text-align: end;
+        font: var(--cpd-font-body-sm-regular);
+        color: var(--cpd-color-text-secondary);
+    }
+
     .mx_HolonetSoundboard_list {
         flex: 1;
         min-height: 0;
