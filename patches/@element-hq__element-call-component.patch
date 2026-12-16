@@ -1,8 +1,58 @@
 diff --git a/dist/element-call.js b/dist/element-call.js
-index 7942463..4534c86 100644
+index 7942463..2dcd2d6 100644
 --- a/dist/element-call.js
 +++ b/dist/element-call.js
-@@ -24842,7 +24842,7 @@ function OH(e, t, n) {
+@@ -24778,7 +24778,7 @@ var TH = async (e) => Promise.resolve(e), EH = class {
+ 		this.handler$.next(TH);
+ 	}
+ 	constructor(e, t, n, r) {
+-		this.scope = e, this.device = t, this.enabledByDefault = n, this.forceMute$ = r, this.handler$ = new Gt(TH), this.canControlDevices$ = Dt([this.device.available$, this.forceMute$]).pipe(R(([e, t]) => !t && e.size > 0)), this.data$ = this.scope.behavior(this.canControlDevices$.pipe(M(), R((e) => {
++		this.scope = e, this.device = t, this.enabledByDefault = n, this.forceMute$ = r, this.handler$ = new Gt(TH), this.devicesConnectedBefore = !1, this.canControlDevices$ = Dt([this.device.available$, this.forceMute$]).pipe(R(([e, t]) => !t && e.size > 0)), this.data$ = this.scope.behavior(this.canControlDevices$.pipe(M(), R((e) => {
+ 			if (W.info(`MuteState: canControlDevices: ${e}, enabled by default: ${this.enabledByDefault}`), !e) return W.info(`MuteState: devices connected: ${e}, disabling`), this.handler$.value(!1).catch((e) => {
+ 				W.error("MuteState-disable: handler error", e);
+ 			}), {
+@@ -24787,7 +24787,11 @@ var TH = async (e) => Promise.resolve(e), EH = class {
+ 				set: null,
+ 				toggle: null
+ 			};
+-			let t = this.enabledByDefault, n = new $e(), r = new $e(), i = new Gt(!1), a = he(n, r.pipe(R(() => !t)));
++			// Holonet: backport of Element Call 0.29's fix. When the devices come back, show the mic as it really
++			// is and turn it on if it should be, instead of showing it on while it stays off.
++			let h = this.handler$.value !== TH, c = h && this.devicesConnectedBefore;
++			this.devicesConnectedBefore = !0;
++			let d = !c && this.enabledByDefault, t = !h && d, n = new $e(), r = new $e(), i = new Gt(!1), a = he(n, r.pipe(R(() => !t)));
+ 			return {
+ 				set: (e) => n.next(e),
+ 				toggle: () => {
+@@ -24795,7 +24799,7 @@ var TH = async (e) => Promise.resolve(e), EH = class {
+ 				},
+ 				enabled$: new Tt((e) => {
+ 					e.next(t);
+-					let n = this.enabledByDefault, r = async () => {
++					let n = d, r = async () => {
+ 						if (t === n) i.next(!1);
+ 						else {
+ 							let a = t;
+@@ -24803,12 +24807,14 @@ var TH = async (e) => Promise.resolve(e), EH = class {
+ 								W.error("MuteState: handler error", e);
+ 							}));
+ 						}
+-					}, o = a.subscribe((e) => {
+-						n = e, i.value === !1 && (i.next(!0), r().catch((e) => {
++					}, u = () => {
++						i.next(!0), r().catch((e) => {
+ 							W.error("MuteState: handler error", e);
+-						}));
++						});
++					}, o = a.subscribe((e) => {
++						n = e, i.value === !1 && u();
+ 					});
+-					return () => {
++					return t !== n && u(), () => {
+ 						o.unsubscribe(), i.complete();
+ 					};
+ 				}),
+@@ -24842,7 +24848,7 @@ function OH(e, t, n) {
  		videoEnabled: !1
  	} : {
  		audioEnabled: !0,
