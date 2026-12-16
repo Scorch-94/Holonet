@@ -16,11 +16,13 @@ Each section: what members see, how it works, and where the code is. Event types
 
 - **Holonet Dark** is the default. Members can switch to **Holonet Kyber** (Star Wars: deep space, purple kyber glow,
   a lightsaber blade on the open room) or **Holonet Empire** (Imperial: gunmetal hull plating, square corners,
-  Imperial red) from Quick settings → Theme, or Settings → Appearance. Element's Light and Dark stay available.
+  Imperial red) or **Holonet Broadcast** (cyan and sky-blue hologram
+  lines on black: broadcast grid, test-pattern rings, HUD corner brackets) from Quick settings → Theme, or Settings → Appearance. Element's Light and Dark stay available.
 - Themes are Element custom themes in `setting_defaults.custom_themes`. A theme can also set `holonet_style`; the
   app then puts `data-holonet-theme="<style>"` on `<body>` and the matching rules in `_HolonetThemes.pcss` add what a
   colour list can't (star fields, glows, header type). Only styles listed in `HOLONET_THEME_STYLES` are applied.
-- Each style also sets a display font for headings, room names and usernames (Kyber: Orbitron, Empire: Audiowide);
+- Each style also sets a display font for headings, room names and usernames (Kyber: Orbitron, Empire: Audiowide, Broadcast:
+  Oxanium);
   message text keeps Inter. The fonts are bundled in `apps/web/res/fonts/Holonet/` (SIL Open Font License, licence
   files alongside, from @fontsource 5.3.1) so nothing is fetched from the web.
 - To add a theme: add an entry to `custom_themes` in `holonet/config.json`; for extra CSS, add its style name to
