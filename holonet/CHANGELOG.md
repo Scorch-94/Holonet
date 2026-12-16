@@ -10,7 +10,7 @@ the version and date and start a new empty Unreleased section.
 ## Unreleased
 
 - Release pages show what's new: the build workflow takes the notes when publishing, and a new "Holonet release
-  notes" workflow fills in an existing release from this changelog. (PR 22)
+  notes" workflow fills in an existing release from this changelog. (PRs 22, 23)
 
 ## 2.49.0 (2026-12-15)
 
