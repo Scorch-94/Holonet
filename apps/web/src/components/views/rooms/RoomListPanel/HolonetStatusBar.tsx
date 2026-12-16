@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
 Please see LICENSE files in the repository root for full details.
 */
 
-import React, { type JSX, useCallback, useRef, useState, useSyncExternalStore } from "react";
+import React, { type JSX, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import classNames from "classnames";
 import { IconButton, Tooltip } from "@vector-im/compound-web";
 import {
@@ -16,6 +16,7 @@ import {
     MicOnSolidIcon,
 } from "@vector-im/compound-design-tokens/assets/web/icons";
 import { UserEvent } from "matrix-js-sdk/src/matrix";
+import { logger } from "matrix-js-sdk/src/logger";
 
 import { _t } from "../../../../languageHandler";
 import { useMatrixClientContext } from "../../../../contexts/MatrixClientContext";
@@ -37,6 +38,15 @@ import {
     type PresenceChoiceContent,
 } from "../../../../holonet/presenceChoice";
 import AccessibleButton from "../../elements/AccessibleButton";
+import {
+    getHologramColour,
+    type HologramColourId,
+    installHologramBridge,
+    setHologramColour,
+} from "../../../../holonet/hologramColours";
+import { HologramSwatch, HolonetHologramColourMenu, hologramColourLabel } from "./HolonetHologramColourMenu";
+import Modal from "../../../../Modal";
+import ErrorDialog from "../../dialogs/ErrorDialog";
 
 /** Re-renders when the mute, deafen or call state changes. */
 function useVoiceControls(controls: VoiceControls): { muted: boolean; deafened: boolean; inCall: boolean } {
@@ -60,7 +70,7 @@ function useVoiceControls(controls: VoiceControls): { muted: boolean; deafened: 
 /**
  * Holonet: the bar at the bottom of the room list with your avatar, name and presence, plus buttons
  * to mute, deafen and open the soundboard. Clicking your name lets you pick your status. (Settings is the gear at the bottom of the space bar.) While you're in a call it also says which room you're connected
- * to, with a button to leave.
+ * to, with a button to pick the colour of your hologram in calls and a button to leave.
  */
 export function HolonetStatusBar(): JSX.Element {
     const client = useMatrixClientContext();
@@ -94,6 +104,35 @@ export function HolonetStatusBar(): JSX.Element {
     const toggleSoundboard = (): void => setSoundboardOpen((open) => !open);
     const soundboardLabel = _t("holonet_status_bar|soundboard");
 
+    // Holograms in calls: let the call look up everyone's colour, and pick your own from the voice row
+    useEffect(() => installHologramBridge(client), [client]);
+    const hologramRef = useRef<HTMLDivElement>(null);
+    const [hologramMenuOpen, setHologramMenuOpen] = useState(false);
+    const [ownHologram, setOwnHologram] = useState<HologramColourId | null>(null);
+    useEffect(() => {
+        if (!inCall) return;
+        let cancelled = false;
+        void getHologramColour(client, userId).then((id) => {
+            if (!cancelled) setOwnHologram(id);
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [client, userId, inCall]);
+    const pickHologram = (id: HologramColourId | null): void => {
+        const previous = ownHologram;
+        setOwnHologram(id);
+        setHologramColour(client, id).catch((e) => {
+            logger.error("Failed to save hologram colour", e);
+            setOwnHologram(previous);
+            Modal.createDialog(ErrorDialog, {
+                title: _t("holonet_hologram|error_title"),
+                description: _t("holonet_hologram|error_description"),
+            });
+        });
+    };
+    const hologramLabel = _t("holonet_hologram|button", { colour: hologramColourLabel(ownHologram) });
+
     const userRef = useRef<HTMLDivElement>(null);
     const [presenceMenuOpen, setPresenceMenuOpen] = useState(false);
 
@@ -112,6 +151,19 @@ export function HolonetStatusBar(): JSX.Element {
                             {_t("holonet_status_bar|voice_connected")}
                         </span>
                         <span className="mx_HolonetStatusBar_voiceRoom">{connectedRoom}</span>
+                    </div>
+                    <div ref={hologramRef}>
+                        <Tooltip label={hologramLabel}>
+                            <IconButton
+                                size="32px"
+                                onClick={() => setHologramMenuOpen((open) => !open)}
+                                aria-label={hologramLabel}
+                                aria-haspopup="menu"
+                                aria-expanded={hologramMenuOpen}
+                            >
+                                <HologramSwatch id={ownHologram} className="mx_HolonetStatusBar_hologram" />
+                            </IconButton>
+                        </Tooltip>
                     </div>
                     <Tooltip label={_t("holonet_status_bar|disconnect")}>
                         <IconButton
@@ -180,6 +232,14 @@ export function HolonetStatusBar(): JSX.Element {
                     </Tooltip>
                 </div>
             </div>
+            {hologramMenuOpen && hologramRef.current && (
+                <HolonetHologramColourMenu
+                    current={ownHologram}
+                    anchor={hologramRef.current}
+                    onPick={pickHologram}
+                    onFinished={() => setHologramMenuOpen(false)}
+                />
+            )}
             {presenceMenuOpen && userRef.current && (
                 <HolonetPresenceMenu
                     client={client}

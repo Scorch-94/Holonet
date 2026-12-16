@@ -10,7 +10,9 @@ Please see LICENSE files in the repository root for full details.
  *
  * When someone's camera is off, Element Call shows their avatar in the middle of their tile. This puts a small
  * projector under it, shines a cone of light up over it, and turns the avatar into a flickering, scanlined
- * hologram in the theme's colour.
+ * hologram in the theme's colour, or in the colour that person picked (holonet-hologram.js sets --holonet-holo,
+ * --holonet-holo-glow, --holonet-holo-beam and --holonet-holo-tint on their tile). The "clear" colour keeps the
+ * picture's own colours: its tint is a no-op filter and letter avatars aren't brightened (--holonet-holo-boost).
  *
  * Element Call's class names are hashed, so this only uses its stable hooks: the tile's data-testid and
  * data-video-enabled, the background layer (the tile's first child) and the avatar (the round element in it).
@@ -124,7 +126,7 @@ Please see LICENSE files in the repository root for full details.
 /* The avatar itself: tinted the hologram colour, glowing, with scanlines and a flicker */
 [data-testid="videoTile"][data-video-enabled="false"] > div:first-child > [data-type]:not([data-style="translucent"]) {
     opacity: 0.86;
-    filter: url("#holonet-hologram-tint") drop-shadow(0 0 1.5cqmin var(--holonet-holo-glow));
+    filter: var(--holonet-holo-tint, url("#holonet-hologram-tint")) drop-shadow(0 0 1.5cqmin var(--holonet-holo-glow));
     animation:
         holonet-holo-avatar-flicker 3.2s infinite steps(1),
         holonet-holo-jitter 5s infinite steps(1);
@@ -134,7 +136,8 @@ Please see LICENSE files in the repository root for full details.
 [data-testid="videoTile"][data-video-enabled="false"]
     > div:first-child
     > [data-type]:not([data-style="translucent"], :has(img)) {
-    filter: brightness(2.2) url("#holonet-hologram-tint") drop-shadow(0 0 1.5cqmin var(--holonet-holo-glow));
+    filter: var(--holonet-holo-boost, brightness(2.2)) var(--holonet-holo-tint, url("#holonet-hologram-tint"))
+        drop-shadow(0 0 1.5cqmin var(--holonet-holo-glow));
 }
 
 [data-testid="videoTile"][data-video-enabled="false"]

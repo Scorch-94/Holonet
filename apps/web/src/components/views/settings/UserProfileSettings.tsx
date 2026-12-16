@@ -35,6 +35,7 @@ import { SetStatusViewModel } from "../../../viewmodels/status/SetStatusViewMode
 import SettingsStore from "../../../settings/SettingsStore.ts";
 // Holonet: rotating profile pictures
 import { HolonetAvatarRotation } from "./HolonetAvatarRotation";
+import { HolonetHologramColour } from "./HolonetHologramColour";
 
 const SpinnerToast: React.FC<{ children?: ReactNode }> = ({ children }) => (
     <>
@@ -251,6 +252,8 @@ const UserProfileSettings: React.FC<UserProfileSettingsProps> = ({
                 )}
                 {/* Holonet: rotating profile pictures */}
                 {canSetAvatar && <HolonetAvatarRotation />}
+                {/* Holonet: your hologram colour in calls, saved in your profile */}
+                <HolonetHologramColour />
                 <UsernameBox username={client.getSafeUserId()} />
                 <Flex gap="var(--cpd-space-4x)" className="mx_UserProfileSettings_profile_buttons">
                     {externalAccountManagementUrl && (
