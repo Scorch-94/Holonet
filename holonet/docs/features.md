@@ -15,7 +15,7 @@ Each section: what members see, how it works, and where the code is. Event types
 ## Themes
 
 - **Holonet Dark** is the default. Members can switch to **Holonet Kyber** (Star Wars: deep space, purple kyber glow,
-  a lightsaber blade on the open room) or **Holonet Empire** (Imperial: gunmetal hull plating, square corners,
+  a lightsaber blade on the open room) or **Holonet Empire** (Imperial: black panels, gunmetal hull-plate lines, square corners,
   Imperial red) or **Holonet Broadcast** (cyan and sky-blue hologram
   lines on black: broadcast grid, test-pattern rings, HUD corner brackets) from Quick settings → Theme, or Settings → Appearance. Element's Light and Dark stay available.
 - Themes are Element custom themes in `setting_defaults.custom_themes`. A theme can also set `holonet_style`; the
