@@ -9,6 +9,10 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Timeline
+- Messages saying someone changed their profile picture are now hidden. Name changes, joins and leaves still show.
+  Anyone who wants them back can turn on "Show avatar changes" in Settings > Preferences.
+
 ### Presence
 - Click your name in the status bar to set your status: Online (automatic), Away, Invisible, and Do not disturb when
   the homeserver supports it. Your pick follows you to your other devices. (PR 31)
