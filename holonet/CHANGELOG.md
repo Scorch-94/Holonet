@@ -14,6 +14,7 @@ the version and date and start a new empty Unreleased section.
   the room's topic, so set it in the room's settings (or with `/topic`). Rooms without a topic show nothing.
 
 ### Calls
+- The room list now stays open when you start or join a call, instead of collapsing to the side.
 - Fixed: hologram avatars didn't show in calls when someone's camera had never been turned on, which is the usual
   case since calls start with the camera off.
 
