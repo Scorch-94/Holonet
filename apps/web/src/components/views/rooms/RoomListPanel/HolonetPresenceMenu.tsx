@@ -10,13 +10,19 @@ import { type MatrixClient } from "matrix-js-sdk/src/matrix";
 import { logger } from "matrix-js-sdk/src/logger";
 
 import { _t } from "../../../../languageHandler";
+import { UserProfileIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
+
 import IconizedContextMenu, {
+    IconizedContextMenuOption,
     IconizedContextMenuOptionList,
     IconizedContextMenuRadio,
 } from "../../context_menus/IconizedContextMenu";
 import { alwaysAboveRightOf, ChevronFace } from "../../../structures/ContextMenu";
 import { PresenceBadge } from "../../avatars/PresenceBadge";
 import { type PresenceChoice, setPresenceChoice, supportsBusyPresence } from "../../../../holonet/presenceChoice";
+import dis from "../../../../dispatcher/dispatcher";
+import { Action } from "../../../../dispatcher/actions";
+import { UserTab } from "../../dialogs/UserTab";
 
 /**
  * The status bar's label for a status you can pick.
@@ -48,7 +54,8 @@ interface Props {
 
 /**
  * Holonet: the menu that opens from your name in the status bar, to pick Online, Away, Do not disturb
- * (when the homeserver supports it) or Invisible.
+ * (when the homeserver supports it) or Invisible, or to open your profile settings (name, picture, shape,
+ * rotating pictures, hologram colour).
  */
 export function HolonetPresenceMenu({ client, current, anchor, onFinished }: Props): JSX.Element {
     const [busySupported, setBusySupported] = useState(current === "busy");
@@ -69,6 +76,11 @@ export function HolonetPresenceMenu({ client, current, anchor, onFinished }: Pro
         setPresenceChoice(client, choice).catch((e) => logger.error("Failed to set presence", e));
     };
 
+    const editProfile = (): void => {
+        onFinished();
+        dis.dispatch({ action: Action.ViewUserSettings, initialTabId: UserTab.Account });
+    };
+
     return (
         <IconizedContextMenu
             {...alwaysAboveRightOf(anchor.getBoundingClientRect(), ChevronFace.None, 8)}
@@ -86,6 +98,13 @@ export function HolonetPresenceMenu({ client, current, anchor, onFinished }: Pro
                         onClick={() => pick(choice)}
                     />
                 ))}
+            </IconizedContextMenuOptionList>
+            <IconizedContextMenuOptionList>
+                <IconizedContextMenuOption
+                    label={_t("holonet_status_bar|edit_profile")}
+                    icon={<UserProfileIcon className="mx_HolonetPresenceMenu_icon" />}
+                    onClick={editProfile}
+                />
             </IconizedContextMenuOptionList>
         </IconizedContextMenu>
     );

@@ -16,6 +16,9 @@ import { MatrixEvent, Room } from "matrix-js-sdk/src/matrix";
 
 import { HolonetStatusBar } from "./HolonetStatusBar";
 import { findSoundboardRoom } from "../../../../holonet/soundboardRoom";
+import dis from "../../../../dispatcher/dispatcher";
+import { Action } from "../../../../dispatcher/actions";
+import { UserTab } from "../../dialogs/UserTab";
 
 vi.mock("../../../../holonet/soundboardRoom", () => ({
     findSoundboardRoom: vi.fn(),
@@ -75,7 +78,7 @@ describe("<HolonetStatusBar />", () => {
 
     it("lets you pick your status from your name", async () => {
         renderBar();
-        await userEvent.click(screen.getByRole("button", { name: "Set status" }));
+        await userEvent.click(screen.getByRole("button", { name: "Set status or edit profile" }));
         expect(screen.getByRole("menuitemradio", { name: "Online" })).toHaveAttribute("aria-checked", "true");
         expect(screen.queryByRole("menuitemradio", { name: "Do not disturb" })).not.toBeInTheDocument();
 
@@ -84,10 +87,20 @@ describe("<HolonetStatusBar />", () => {
         expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     });
 
+    it("opens your profile settings from your name", async () => {
+        const spy = vi.spyOn(dis, "dispatch");
+        renderBar();
+        await userEvent.click(screen.getByRole("button", { name: "Set status or edit profile" }));
+        await userEvent.click(screen.getByRole("menuitem", { name: "Edit profile" }));
+        expect(spy).toHaveBeenCalledWith({ action: Action.ViewUserSettings, initialTabId: UserTab.Account });
+        expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+        spy.mockRestore();
+    });
+
     it("offers Do not disturb when the homeserver supports it", async () => {
         vi.mocked(supportsBusyPresence).mockResolvedValue(true);
         renderBar();
-        await userEvent.click(screen.getByRole("button", { name: "Set status" }));
+        await userEvent.click(screen.getByRole("button", { name: "Set status or edit profile" }));
         expect(await screen.findByRole("menuitemradio", { name: "Do not disturb" })).toBeInTheDocument();
     });
 
