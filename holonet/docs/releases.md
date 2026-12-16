@@ -48,9 +48,15 @@ Installed copies check `https://github.com/Scorch-94/Holonet/releases/latest/dow
 
 ## Release notes
 
-The workflow writes a fixed body ("Based on Element X… download Holonet-Setup…"). Feature notes are added by hand:
-edit the release on GitHub and paste the notes above the install text. Take them from
+Put the feature notes (Markdown) in the run's **Release notes** box, or pass them as `release_notes` when
+dispatching from the API. The workflow puts them at the top of the release page, above the standard install text
+("Based on Element X… download Holonet-Setup…"). Left empty, the page has only the install text. Take the notes from
 [`holonet/CHANGELOG.md`](../CHANGELOG.md), then move that section's "Unreleased" heading to the new version.
+
+```sh
+gh api -X POST repos/Scorch-94/Holonet/actions/workflows/holonet-build.yml/dispatches \
+    -f ref=holonet -F 'inputs[publish_release]=true' -f "inputs[release_notes]=$(cat notes.md)"
+```
 
 ## Security review
 

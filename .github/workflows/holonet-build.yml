@@ -1,7 +1,8 @@
 # Builds the Holonet fork: the web app on Linux, then the Windows desktop installer.
 # Trigger: every push to the holonet branch, or manually from the Actions tab ("Run workflow").
 # Tick "Publish this build as a GitHub Release" when running it manually to publish the installer
-# on the repo's Releases page, where the download link doesn't expire.
+# on the repo's Releases page, where the download link doesn't expire, and paste what's new into
+# "Release notes" to put it at the top of the release page.
 # Output: two downloadable artifacts on the run's summary page:
 #   - holonet-webapp      (static files to serve from Caddy)
 #   - holonet-windows-x64 (the Windows installer, Holonet Setup <version>.exe)
@@ -20,6 +21,11 @@ on:
                 description: "Publish this build as a GitHub Release (permanent download link)"
                 type: boolean
                 default: false
+            release_notes:
+                description: "What's new in this release (Markdown), shown at the top of the release page"
+                type: string
+                required: false
+                default: ""
 
 concurrency:
     group: holonet-build-${{ github.ref }}
@@ -210,6 +216,8 @@ jobs:
                   SHA: ${{ github.sha }}
                   HOLONET_VERSION: ${{ needs.windows.outputs.holonet_version }}
                   ELEMENT_VERSION: ${{ needs.windows.outputs.element_version }}
+                  # Passed through the environment, never pasted into the script, so the text can't run as shell
+                  RELEASE_NOTES: ${{ inputs.release_notes }}
               run: |
                   set -euo pipefail
                   win=artifacts/holonet-windows-x64
@@ -219,12 +227,20 @@ jobs:
                   cp "$installer" "Holonet-Setup-${HOLONET_VERSION}.exe"
                   tar -czf "holonet-webapp-${HOLONET_VERSION}.tar.gz" -C artifacts/holonet-webapp .
 
+                  # The feature notes from the run go first, then the standard install text
+                  {
+                      if [ -n "${RELEASE_NOTES//[[:space:]]/}" ]; then
+                          printf '%s\n\n---\n\n' "$RELEASE_NOTES"
+                      fi
+                      echo "Based on Element ${ELEMENT_VERSION}. Installed copies of Holonet update to this automatically. For a new install, download **Holonet-Setup-${HOLONET_VERSION}.exe**; it isn't code-signed yet, so on the SmartScreen prompt choose **More info → Run anyway**."
+                  } > release-notes.md
+
                   # RELEASES and the .nupkg keep their original names: installed copies of Holonet
                   # look for them in the latest release to update themselves.
                   gh release create "v${HOLONET_VERSION}" \
                       --target "$SHA" \
                       --title "Holonet ${HOLONET_VERSION}" \
-                      --notes "Based on Element ${ELEMENT_VERSION}. Installed copies of Holonet update to this automatically. For a new install, download **Holonet-Setup-${HOLONET_VERSION}.exe**; it isn't code-signed yet, so on the SmartScreen prompt choose **More info → Run anyway**." \
+                      --notes-file release-notes.md \
                       "Holonet-Setup-${HOLONET_VERSION}.exe" \
                       "$win/RELEASES" \
                       "$nupkg" \
