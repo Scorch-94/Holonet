@@ -98,7 +98,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/theme.ts`                                                                            | Custom themes can set `holonet_style`; `setTheme` marks the body with it                                 |
 | `apps/web/src/stores/right-panel/RightPanelStore.ts`                                               | Rooms open with the member list showing                                                                  |
 | `apps/web/src/stores/room-list-v3/section.ts`, `skip-list/filters/SectionFilter.ts`                | Adds the Voice rooms section (`holonet.voice`)                                                           |
-| `apps/web/src/viewmodels/room-list/RoomListItemViewModel.ts` (+ section header / list VMs)         | Call participants and banner under rooms; room description; clicking a voice room joins its call         |
+| `apps/web/src/viewmodels/room-list/RoomListItemViewModel.ts` (+ section header / list VMs)         | Call participants and banner under rooms; room description; voice room click / double-click join a call  |
 | `apps/web/src/components/viewmodels/memberlist/MemberListViewModel.ts`, `views/rooms/MemberList/*` | Presence-grouped member list with headings                                                               |
 | `apps/web/src/components/views/avatars/MemberAvatar.tsx`                                           | `animated` prop: loads the original image so GIF avatars play                                            |
 | `.../right_panel/user_info/UserInfoHeaderView.tsx`, `.../EventTile/EventTileAvatarAdapter.tsx`     | Use `animated` avatars                                                                                   |
