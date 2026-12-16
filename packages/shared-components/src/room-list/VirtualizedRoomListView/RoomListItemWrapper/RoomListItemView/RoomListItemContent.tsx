@@ -6,10 +6,12 @@
  */
 
 import React, { type JSX, memo, type ReactNode } from "react";
-import { Text, Tooltip } from "@vector-im/compound-web";
+import { IconButton, Text, Tooltip } from "@vector-im/compound-web";
+import { VoiceCallSolidIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
 import classNames from "classnames";
 
 import { Flex } from "../../../../core/utils/Flex";
+import { _t } from "../../../../core/i18n/i18n";
 import { useViewModel } from "../../../../core/viewmodel";
 import { NotificationDecoration } from "./NotificationDecoration";
 import { RoomListItemHoverMenu } from "./RoomListItemHoverMenu";
@@ -39,6 +41,14 @@ export const RoomListItemContent = memo(function RoomListItemContent({
     isDragging = false,
 }: RoomListItemContentProps): JSX.Element {
     const item = useViewModel(vm);
+    // Holonet: a room with a call going on shows a phone that joins the call. It stays visible on hover,
+    // unlike the rest of the notification decoration, so that it can be clicked.
+    const hasCall = !!item.notification.callType;
+    const onJoinCall = (e: React.MouseEvent): void => {
+        // Don't also open the room through the row's own click
+        e.stopPropagation();
+        vm.onJoinCall();
+    };
 
     return (
         <Flex
@@ -77,9 +87,26 @@ export const RoomListItemContent = memo(function RoomListItemContent({
                     />
                 )}
 
+                {hasCall && !isDragging && (
+                    <Tooltip label={_t("room_list|join_call")}>
+                        <IconButton
+                            className={styles.joinCallButton}
+                            size="24px"
+                            onClick={onJoinCall}
+                            aria-label={_t("room_list|join_call")}
+                            data-testid="room-list-item-join-call"
+                        >
+                            <VoiceCallSolidIcon color="var(--cpd-color-icon-accent-primary)" />
+                        </IconButton>
+                    </Tooltip>
+                )}
+
                 {/* aria-hidden because we summarise the unread count/notification status in a11yLabel */}
                 <div className={styles.notificationDecoration} aria-hidden={true}>
-                    <NotificationDecoration {...item.notification} />
+                    <NotificationDecoration
+                        {...item.notification}
+                        callType={hasCall ? undefined : item.notification.callType}
+                    />
                 </div>
             </Flex>
         </Flex>

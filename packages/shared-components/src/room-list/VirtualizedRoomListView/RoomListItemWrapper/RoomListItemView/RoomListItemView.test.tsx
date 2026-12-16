@@ -9,7 +9,7 @@ import React from "react";
 import { render, screen, waitFor } from "@test-utils";
 import userEvent from "@testing-library/user-event";
 import { composeStories } from "@storybook/react-vite";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 import * as stories from "./RoomListItemView.stories";
 
@@ -90,6 +90,21 @@ describe("<RoomListItemView />", () => {
 
         await user.click(screen.getByRole("option"));
         expect(Default.args.onOpenRoom).toHaveBeenCalled();
+    });
+
+    it("Holonet: joins the call, without opening the room, when the call icon is clicked", async () => {
+        const user = userEvent.setup();
+        vi.mocked(WithVideoCall.args.onOpenRoom!).mockClear();
+        render(<WithVideoCall />);
+
+        await user.click(screen.getByRole("button", { name: "Join call" }));
+        expect(WithVideoCall.args.onJoinCall).toHaveBeenCalled();
+        expect(WithVideoCall.args.onOpenRoom).not.toHaveBeenCalled();
+    });
+
+    it("Holonet: shows no join button when there is no call", () => {
+        render(<Default />);
+        expect(screen.queryByRole("button", { name: "Join call" })).not.toBeInTheDocument();
     });
 
     it("should have aria-selected true when selected", () => {

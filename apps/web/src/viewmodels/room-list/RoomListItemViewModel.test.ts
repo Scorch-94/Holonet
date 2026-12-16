@@ -622,6 +622,47 @@ describe("RoomListItemViewModel", () => {
             });
         });
 
+        it("Holonet: joins a room's video call from its call icon, skipping the lobby", async () => {
+            const mockCall = {
+                callType: CallType.Video,
+                participants: new Map([[matrixClient.getUserId()!, {}]]),
+                off: vi.fn(),
+                on: vi.fn(),
+            } as unknown as Call;
+            vi.spyOn(CallStore.instance, "getCall").mockReturnValue(mockCall);
+            viewModel = new RoomListItemViewModel({ room, client: matrixClient });
+            await flushPromises();
+
+            const dispatchSpy = vi.spyOn(dispatcher, "dispatch");
+            viewModel.onJoinCall();
+
+            expect(dispatchSpy).toHaveBeenCalledWith({
+                action: Action.ViewRoom,
+                room_id: "!room:server",
+                metricsTrigger: "RoomList",
+                view_call: true,
+                voiceOnly: false,
+                skipLobby: true,
+            });
+        });
+
+        it("Holonet: joins a voice call from the room's call icon with the microphone only", async () => {
+            const mockCall = {
+                callType: CallType.Voice,
+                participants: new Map([[matrixClient.getUserId()!, {}]]),
+                off: vi.fn(),
+                on: vi.fn(),
+            } as unknown as Call;
+            vi.spyOn(CallStore.instance, "getCall").mockReturnValue(mockCall);
+            viewModel = new RoomListItemViewModel({ room, client: matrixClient });
+            await flushPromises();
+
+            const dispatchSpy = vi.spyOn(dispatcher, "dispatch");
+            viewModel.onJoinCall();
+
+            expect(dispatchSpy).toHaveBeenCalledWith(expect.objectContaining({ view_call: true, voiceOnly: true }));
+        });
+
         it("should return room object", () => {
             viewModel = new RoomListItemViewModel({ room, client: matrixClient });
 

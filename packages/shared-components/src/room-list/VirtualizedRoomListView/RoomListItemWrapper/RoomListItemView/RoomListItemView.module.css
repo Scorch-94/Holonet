@@ -149,3 +149,8 @@
 .lastItem {
     --padding-bottom: 0px;
 }
+
+/* Holonet: the phone that joins a room's call */
+.joinCallButton {
+    flex-shrink: 0;
+}
