@@ -24,7 +24,7 @@ import {
 function makeClient(profile: Record<string, Record<string, unknown>> = {}): MatrixClient {
     return {
         getSafeUserId: () => "@me:example.org",
-        getExtendedProfileProperty: vi.fn(async (userId: string, key: string) => profile[userId]?.[key]),
+        getExtendedProfile: vi.fn(async (userId: string) => profile[userId] ?? {}),
         setExtendedProfileProperty: vi.fn().mockResolvedValue(undefined),
         deleteExtendedProfileProperty: vi.fn().mockResolvedValue(undefined),
     } as unknown as MatrixClient;
@@ -50,7 +50,18 @@ describe("hologramColours", () => {
         const client = makeClient({ "@a:example.org": { [HOLOGRAM_COLOUR_PROFILE_KEY]: "gold" } });
         expect(await getHologramColour(client, "@a:example.org")).toBe("gold");
         expect(await getHologramColour(client, "@a:example.org")).toBe("gold");
-        expect(client.getExtendedProfileProperty).toHaveBeenCalledTimes(1);
+        expect(client.getExtendedProfile).toHaveBeenCalledTimes(1);
+    });
+
+    it("reads the profile from the server again once the remembered colour is old", async () => {
+        vi.useFakeTimers();
+        const profile = { "@a:example.org": { [HOLOGRAM_COLOUR_PROFILE_KEY]: "gold" } as Record<string, unknown> };
+        const client = makeClient(profile);
+        expect(await getHologramColour(client, "@a:example.org")).toBe("gold");
+        profile["@a:example.org"][HOLOGRAM_COLOUR_PROFILE_KEY] = "teal";
+        vi.advanceTimersByTime(16_000);
+        expect(await getHologramColour(client, "@a:example.org")).toBe("teal");
+        vi.useRealTimers();
     });
 
     it("ignores a value that isn't one of the colours", async () => {
@@ -60,7 +71,7 @@ describe("hologramColours", () => {
 
     it("falls back to the theme colour when the server doesn't support profile fields", async () => {
         const client = makeClient();
-        vi.mocked(client.getExtendedProfileProperty).mockRejectedValue(new Error("unsupported"));
+        vi.mocked(client.getExtendedProfile).mockRejectedValue(new Error("unsupported"));
         expect(await getHologramColour(client, "@a:example.org")).toBeNull();
     });
 
