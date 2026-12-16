@@ -9,6 +9,10 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Room list
+- The phone on a room with a call going on now stays in the same spot when you hover over the room, instead of
+  jumping to the right.
+
 ## 2.81.0 (2026-12-16)
 
 ### Desktop
