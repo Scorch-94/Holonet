@@ -11,6 +11,7 @@ All are namespaced `cloud.trevors.holonet.*` (one legacy `cloud.trevors.holocord
 | `cloud.trevors.holonet.call_banner`      | room state                     | `""`       | `{ "url": "mxc://..." }`, `{}` = cleared                           | Any room                            | `holonet/callBanner.ts`        |
 | `cloud.trevors.holonet.sound`            | room state                     | sound name | `{ "url": "mxc://..." }`, `{}` = removed                           | The shared soundboard room          | `holonet/sounds.ts`            |
 | `cloud.trevors.holonet.sound_favourites` | account data                   | n/a        | `{ "rooms": { "<roomId>": ["name", ...] } }`                       | Per user                            | `holonet/soundFavourites.ts`   |
+| `cloud.trevors.holonet.presence`         | account data                   | n/a        | `{ "presence": "online" \| "unavailable" \| "busy" \| "offline" }` | Per user                            | `holonet/presenceChoice.ts`    |
 | `cloud.trevors.holonet.help_section`     | account data                   | n/a        | `{ "section_created": true, "seeded_rooms": ["!id:server", ...] }` | Per user                            | `holonet/HelpSectionSeeder.ts` |
 
 Notes:

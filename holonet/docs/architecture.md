@@ -97,6 +97,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `.../right_panel/user_info/UserInfoHeaderView.tsx`, `.../EventTile/EventTileAvatarAdapter.tsx`     | Use `animated` avatars                                                                 |
 | `.../avatars/DecoratedRoomAvatarView.tsx`, `.../MemberList/tiles/common/PresenceIconView.tsx`      | Use `PresenceBadge`                                                                    |
 | `apps/web/src/components/views/rooms/RoomListPanel/RoomListPanel.tsx`                              | Mounts `HolonetStatusBar`                                                              |
+| `apps/web/src/Presence.ts`                                                                         | Sends the status picked in the status bar instead of the activity-based presence       |
 | `apps/web/webpack.config.ts`                                                                       | Injects `holonet-soundboard.js` into the bundled Element Call page                     |
 | `apps/web/res/css/**`                                                                              | Holonet layout styles (room list, member list, presence)                               |
 | `apps/web/src/i18n/strings/en_EN.json`                                                             | Holonet strings (English only)                                                         |

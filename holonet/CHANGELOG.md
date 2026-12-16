@@ -9,6 +9,10 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Presence
+- Click your name in the status bar to set your status: Online (automatic), Away, Invisible, and Do not disturb when
+  the homeserver supports it. Your pick follows you to your other devices. (PR 31)
+
 ## 2.57.0 (2026-12-16)
 
 ### Look
