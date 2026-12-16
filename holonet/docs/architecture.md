@@ -74,6 +74,7 @@ Please see LICENSE files in the repository root for full details.
 | `packages/shared-components/src/room-list/VirtualizedRoomListView/CallParticipantsView/` | View for call participants (and banner) under a room                                              |
 | `apps/desktop/src/holonet-update-feed.ts`                                                | Turns `update_base_url` into a Squirrel feed URL for GitHub Releases                              |
 | `apps/desktop/src/holonet-zoom.ts`                                                       | Ctrl + scroll zoom; saves the zoom level between restarts                                         |
+| `apps/desktop/src/holonet-app-user-model-id.ts`                                          | Windows taskbar ID that matches the Squirrel shortcuts, so a pinned icon works                    |
 | `.github/workflows/holonet-build.yml`                                                    | Build, test and release workflow                                                                  |
 | `.github/workflows/holonet-release-notes.yml`                                            | Fills in notes on published releases from the changelog                                           |
 | `holonet/scripts/release_notes.py`                                                       | Reads one version's changelog section for a release page                                          |
@@ -114,7 +115,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/res/css/**`                                                                              | Holonet layout styles (room list, member list, presence)                                                 |
 | `apps/web/src/i18n/strings/en_EN.json`                                                             | Holonet strings (English only)                                                                           |
 | `apps/desktop/src/updater.ts`                                                                      | Uses `getWindowsFeedUrl`                                                                                 |
-| `apps/desktop/src/electron-main.ts`, `store.ts`                                                    | Calls `setupHolonetZoom`; adds the `holonetZoomLevel` store key                                          |
+| `apps/desktop/src/electron-main.ts`, `store.ts`                                                    | Calls `setupHolonetZoom` and `getHolonetAppUserModelId`; adds the `holonetZoomLevel` store key           |
 | `apps/desktop/build/icon.*`, `apps/web/res/vector-icons/*`                                         | Holonet icons                                                                                            |
 | `packages/shared-components/.../RoomListItemView`, `RoomListItemWrapper`                           | Renders `CallParticipantsView`; room description bar on hover (`HolonetRoomDescriptionTooltip`)          |
 | `pnpm-workspace.yaml`                                                                              | Registers the Element Call patches                                                                       |

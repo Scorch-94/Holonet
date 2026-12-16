@@ -50,6 +50,8 @@ import { getIconPath } from "./icon.js";
 import { getArgs } from "./args.js";
 // Holonet: Ctrl + scroll zoom
 import { setupHolonetZoom } from "./holonet-zoom.js";
+// Holonet: group the window under the pinned taskbar icon
+import { getHolonetAppUserModelId } from "./holonet-app-user-model-id.js";
 import { configureSpellChecker } from "./spellcheck.js";
 import { type ConfigOptions, loadConfig } from "./config.js";
 
@@ -443,4 +445,5 @@ app.on("second-instance", (ev, commandLine, workingDirectory) => {
 // It must also match the ID found in 'electron-builder'
 // in order to get the title and icon to show up correctly.
 // Ref: https://stackoverflow.com/a/77314604/3525780
-app.setAppUserModelId(buildConfig.appId);
+// Holonet: Squirrel installs use the ID Squirrel puts on its shortcuts, so the window groups with a pinned icon
+app.setAppUserModelId(getHolonetAppUserModelId(buildConfig.appId));
