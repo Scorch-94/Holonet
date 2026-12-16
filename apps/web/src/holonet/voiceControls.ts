@@ -23,7 +23,8 @@ const DEAFEN_RESCAN_MS = 1000;
 /**
  * Holonet: the mute and deafen buttons of the status bar.
  *
- * They can be set before joining a call, and apply to every call you're connected to:
+ * They can be set before joining a call, and apply to every call you're connected to. Leaving your
+ * last call clears them, so every call after that starts with the microphone on:
  * - mute turns your microphone off;
  * - deafen silences everyone else in the call and turns your microphone off too. Undeafening turns the
  *   microphone back on unless you had muted it yourself, and pressing mute while deafened undoes both.
@@ -119,6 +120,12 @@ export class VoiceControls extends TypedEventEmitter<VoiceControlsEvent, EventMa
     }
 
     private readonly onConnectedCalls = (calls: Set<Call>): void => {
+        // Leaving your last call clears mute and deafen, so the next call starts with the microphone on
+        // (Element Call can also report the microphone off as it hangs up, which must not carry over).
+        if (calls.size === 0 && this.watchedCalls.size > 0) {
+            this.mutedState = false;
+            this.deafenedState = false;
+        }
         for (const call of this.watchedCalls) {
             if (!calls.has(call)) {
                 call.off(CallEvent.MicrophoneChanged, this.onMicrophoneChanged);
