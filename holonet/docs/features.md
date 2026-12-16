@@ -249,4 +249,11 @@ One shared soundboard for the whole server. Sounds play **into the call**, so ev
 - When an update has downloaded, a floating **Update ready** box appears bottom-right with **Restart now** / **Later**,
   instead of Element's toast and changelog dialog. Files: `apps/web/src/holonet/UpdatePrompt.tsx`, `updatePrompt.ts`,
   `toasts/UpdateToast.tsx`.
+- **What's new:** the first time the app opens after an update, a centred window lists that version's changes, with
+  an X in the top-right to close it. The text is `holonet/CHANGELOG.md`, bundled into the app at build time (no
+  network call): the version's own section, or else "Unreleased", the same rule the release page uses. It shows once
+  per version and per set of notes on each device (localStorage `holonet_whats_new_seen`), and not on the first launch
+  of a fresh install (no saved session). The web app reports Element's version, so there the title has no version
+  number and the window reappears when the bundled notes change. Files: `apps/web/src/holonet/whatsNew.ts`,
+  `WhatsNewDialog.tsx`, `showWhatsNew.ts`.
 - See [releases.md](releases.md) for versioning.

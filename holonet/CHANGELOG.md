@@ -9,6 +9,10 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Updates
+- After an update, Holonet opens a window showing what's new in that version. Close it with the X in the top
+  right.
+
 ### Profile
 - Rotating profile pictures: in Settings > Account, under your profile picture, add up to 20 pictures (GIFs work too)
   and Holonet switches between them every 15 minutes, 30 minutes or hour. It changes while Holonet is open on any of

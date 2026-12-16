@@ -49,6 +49,7 @@ Please see LICENSE files in the repository root for full details.
 | `holonet/server/**`                                                                      | Server setup. Ignored by the build workflow. See [servers.md](servers.md)                         |
 | `apps/web/src/holonet/HelpSectionSeeder.ts`                                              | Creates the Help section in each member's room list                                               |
 | `apps/web/src/holonet/UpdatePrompt.tsx`, `updatePrompt.ts`                               | Floating "Update ready" box (desktop)                                                             |
+| `apps/web/src/holonet/whatsNew.ts`, `WhatsNewDialog.tsx`, `showWhatsNew.ts`              | "What's new" window after an update, from the bundled `holonet/CHANGELOG.md`                      |
 | `apps/web/src/holonet/callBanner.ts`                                                     | Call banner state event: read, set, clear                                                         |
 | `apps/web/src/holonet/callParticipants.ts`                                               | Lists people in a room's call for the room list                                                   |
 | `apps/web/src/holonet/voiceRooms.ts`                                                     | Voice room marker: `isVoiceRoom`, `setVoiceRoom`                                                  |
@@ -85,7 +86,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/IConfigOptions.ts`                                                                   | Adds the `holonet_*` config keys (typed, documented)                                                     |
 | `apps/web/src/settings/Settings.tsx`                                                               | `enableLegacyCallsVoip` and `showAvatarChanges` default `false`; `useCompactLayout` settable from config |
 | `apps/web/src/slash-commands/SlashCommands.tsx`                                                    | Registers `/callbanner`, `/voiceroom`, `/sound`                                                          |
-| `apps/web/src/components/structures/MatrixChat.tsx`                                                | Starts Help seeder, achievements and avatar rotation after first sync; mounts `UpdatePrompt`             |
+| `apps/web/src/components/structures/MatrixChat.tsx`                                                | Starts Help seeder, achievements, avatar rotation, What's new after first sync; mounts `UpdatePrompt`    |
 | `apps/web/src/components/views/settings/UserProfileSettings.tsx`                                   | Shows `HolonetAvatarRotation` and `HolonetHologramColour` under the profile picture                      |
 | `apps/web/src/toasts/UpdateToast.tsx`                                                              | Desktop "update downloaded" now shows the floating prompt instead of a toast                             |
 | `apps/web/src/components/structures/auth/Login.tsx`, `views/auth/PasswordLogin.tsx`                | One-step sign-in, signup URL                                                                             |

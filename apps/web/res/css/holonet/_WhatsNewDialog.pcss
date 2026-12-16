@@ -1,0 +1,42 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+/* Holonet: the "What's new" window shown after an update */
+.hn_WhatsNewDialog_content {
+    max-height: 60vh;
+    overflow-y: auto;
+    color: var(--cpd-color-text-primary);
+    font: var(--cpd-font-body-md-regular);
+
+    ul {
+        margin: 0;
+        padding-left: var(--cpd-space-6x);
+    }
+
+    li {
+        margin-bottom: var(--cpd-space-2x);
+    }
+
+    li ul {
+        margin-top: var(--cpd-space-2x);
+    }
+
+    code {
+        font-family: var(--cpd-font-family-mono);
+        font-size: 0.9em;
+    }
+}
+
+.hn_WhatsNewDialog_group + .hn_WhatsNewDialog_group {
+    margin-top: var(--cpd-space-4x);
+}
+
+.hn_WhatsNewDialog_groupTitle {
+    margin: 0 0 var(--cpd-space-2x);
+    font: var(--cpd-font-body-lg-semibold);
+    color: var(--cpd-color-text-primary);
+}

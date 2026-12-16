@@ -1417,6 +1417,10 @@
         "restart": "Restart now",
         "title": "Update ready"
     },
+    "holonet_whats_new": {
+        "title": "What's new in %(brand)s",
+        "title_version": "What's new in %(brand)s %(version)s"
+    },
     "identity_server": {
         "change": "Change identity server",
         "change_prompt": "Disconnect from the identity server <current /> and connect to <new /> instead?",
