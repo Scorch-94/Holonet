@@ -142,6 +142,8 @@ export interface RoomListItemViewActions {
     onToggleSection: (tag: string) => void;
     /** Called when removing the room from a section */
     onRemoveFromSection: () => void;
+    /** Holonet: called when the room's call icon is clicked, to join the call going on in the room */
+    onJoinCall: () => void;
 }
 
 /**

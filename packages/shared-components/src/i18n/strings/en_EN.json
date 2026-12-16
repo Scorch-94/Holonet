@@ -232,6 +232,7 @@
             "rooms": "Rooms",
             "unread": "Unread"
         },
+        "join_call": "Join call",
         "list_title": "Room list",
         "more_options": {
             "copy_link": "Copy link",

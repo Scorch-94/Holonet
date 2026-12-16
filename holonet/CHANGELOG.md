@@ -23,6 +23,7 @@ the version and date and start a new empty Unreleased section.
   the homeserver supports it. Your pick follows you to your other devices. (PR 31)
 
 ### Calls
+- Click the phone on a room in the room list to join its call straight away ("Join call" when you hover it).
 - Ongoing calls show a phone instead of a camera everywhere: on rooms in the room list, on call tiles in the
   timeline, and on incoming call notifications.
 - Fixed calls where your mic showed as on but nobody could hear you until you muted and unmuted. This was an Element

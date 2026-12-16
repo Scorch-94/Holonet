@@ -114,6 +114,9 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
 - **One-click join.** Call buttons and the Join button skip Element Call's lobby. **Shift-click** opens the lobby to
   pick devices first. Video rooms still show the lobby.
 - **Join button shows a phone icon** for an ongoing call, whatever kind of session it is.
+- **Join from the room list.** A room with a call going on shows a phone in the room list. Clicking it ("Join call"
+  on hover) joins the call straight away without the lobby, and the phone stays visible while hovering the row.
+  Files: `RoomListItemContent.tsx` (view, `onJoinCall` action), `RoomListItemViewModel.ts`.
 - **Calls are always shown with a phone, never a camera:** the call indicator on rooms in the room list, the call
   tiles in the timeline (ongoing, ended and declined), the incoming call toast and the "call in progress" summary.
   Video rooms are still marked as video rooms where Element shows the room type.

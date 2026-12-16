@@ -477,6 +477,22 @@ export class RoomListItemViewModel
         });
     };
 
+    /**
+     * Holonet: joins the call going on in the room, from the phone shown on the room, skipping the lobby.
+     * The call carries on in the floating window while the room's chat shows.
+     */
+    public onJoinCall = (): void => {
+        const voiceOnly = isVoiceRoom(this.props.room) || this.snapshot.current.notification.callType === "voice";
+        dispatcher.dispatch<ViewRoomPayload>({
+            action: Action.ViewRoom,
+            room_id: this.props.room.roomId,
+            metricsTrigger: "RoomList",
+            view_call: true,
+            voiceOnly,
+            skipLobby: true,
+        });
+    };
+
     public onMarkAsRead = async (): Promise<void> => {
         await clearRoomNotification(this.props.room, this.props.client);
         PosthogTrackers.trackInteraction("WebRoomListRoomTileContextMenuMarkRead");
