@@ -103,6 +103,24 @@ describe("<RoomListItemView />", () => {
         expect(WithVideoCall.args.onOpenRoom).not.toHaveBeenCalled();
     });
 
+    it("Holonet: starts or joins a call when the room is double-clicked", async () => {
+        const user = userEvent.setup();
+        vi.mocked(Default.args.onStartCall!).mockClear();
+        render(<Default />);
+
+        await user.dblClick(screen.getByRole("option"));
+        expect(Default.args.onStartCall).toHaveBeenCalledTimes(1);
+    });
+
+    it("Holonet: double-clicking the join call button doesn't also start a call", async () => {
+        const user = userEvent.setup();
+        vi.mocked(WithVideoCall.args.onStartCall!).mockClear();
+        render(<WithVideoCall />);
+
+        await user.dblClick(screen.getByRole("button", { name: "Join call" }));
+        expect(WithVideoCall.args.onStartCall).not.toHaveBeenCalled();
+    });
+
     it("Holonet: shows no join button when there is no call", () => {
         render(<Default />);
         expect(screen.queryByRole("button", { name: "Join call" })).not.toBeInTheDocument();
