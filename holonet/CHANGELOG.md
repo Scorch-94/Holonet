@@ -14,6 +14,10 @@ the version and date and start a new empty Unreleased section.
   sound for everyone in the call and floats the picture up over the call for everyone using Holonet. Add the picture
   when adding a sound, or with the smiley button next to a sound you added (admins can do it for any sound).
 
+### Room list
+- The phone on a room with a call going on now stays in the same spot when you hover over the room, instead of
+  jumping to the right.
+
 ## 2.81.0 (2026-12-16)
 
 ### Desktop
