@@ -12,6 +12,8 @@ the version and date and start a new empty Unreleased section.
 ### Calls
 - Fixed calls where your mic showed as on but nobody could hear you until you muted and unmuted. This was an Element
   Call bug; Holonet now includes Element's fix from Element Call 0.29.0.
+- When someone's camera is off in a call, their avatar becomes a flickering hologram over a small projector, in the
+  theme's colour (cyan by default, purple with Kyber, red with Empire). The flicker stops if reduced motion is on.
 
 ### Soundboard
 - Sounds have a 3-second cooldown: after playing one, you wait 3 seconds before you can play another, so the
