@@ -23,6 +23,7 @@ behaves like upstream Element; for that, see the upstream docs in [`docs/`](../.
 | [releases.md](releases.md)                   | How builds, versions, releases, auto-updates and the pre-release security review work                               |
 | [servers.md](servers.md)                     | The server side: trevors.cloud Synapse, voice (LiveKit), the sound clipper, the test stack                          |
 | [status.md](status.md)                       | What's released, what's merged but unreleased, open work and branches                                               |
+| [wishlist.md](wishlist.md)                   | Feature ideas not yet built, each with its status (mirrors the owner's wishlist doc)                                |
 | [../CHANGELOG.md](../CHANGELOG.md)           | Holonet's own changelog (the root `CHANGELOG.md` is Element's)                                                      |
 
 ## People
