@@ -10,6 +10,8 @@ Versions are `2.<CI run number>.0`, so gaps between versions are normal (see
 
 ## Unreleased
 
+## 2.89.0 (2026-12-16)
+
 ### Profile
 - Pick the shape of your profile picture in Settings > Account: circle, square, diamond, or a hexagon like the Holonet
   logo. Everyone sees your picture in that shape everywhere it shows: the top-left menu, the status bar, the room and
@@ -25,6 +27,10 @@ Versions are `2.<CI run number>.0`, so gaps between versions are normal (see
 ### Room list
 - The phone on a room with a call going on now stays in the same spot when you hover over the room, instead of
   jumping to the right.
+
+### Desktop
+- Fixed: with Holonet pinned to the taskbar, opening it showed a second Holonet icon beside the pinned one. The
+  window now opens on the pinned icon.
 
 ## 2.81.0 (2026-12-16)
 
