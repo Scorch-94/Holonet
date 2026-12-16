@@ -13,6 +13,12 @@ the version and date and start a new empty Unreleased section.
 - When someone's camera is off in a call, their avatar becomes a flickering hologram over a small projector, in the
   theme's colour (cyan by default, purple with Kyber, red with Empire). The flicker stops if reduced motion is on.
 
+### Soundboard
+- Sounds have a 3-second cooldown: after playing one, you wait 3 seconds before you can play another, so the
+  soundboard can't be spammed.
+- The soundboard panel has a volume slider for how loud your sounds play in the call (default 70%). It's kept on
+  your device and also applies to `/sound`.
+
 ## 2.57.0 (2026-12-16)
 
 ### Look

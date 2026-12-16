@@ -9,7 +9,7 @@ Please see LICENSE files in the repository root for full details.
 
 import { vi, describe, it, expect, beforeEach } from "vitest";
 import React from "react";
-import { render, screen, waitFor, within } from "test-utils-rtl";
+import { fireEvent, render, screen, waitFor, within } from "test-utils-rtl";
 import { createTestClient, mkEvent, withClientContextRenderOptions } from "test-utils";
 import userEvent from "@testing-library/user-event";
 import { EventType, type MatrixClient, MatrixEvent, Room } from "matrix-js-sdk/src/matrix";
@@ -114,6 +114,22 @@ describe("<HolonetSoundboardPanel />", () => {
         renderPanel();
         expect(screen.queryByRole("button", { name: "Remove bonk" })).not.toBeInTheDocument();
         expect(screen.getByRole("button", { name: "Add sound" })).toBeInTheDocument();
+    });
+
+    it("has a volume slider that remembers the volume", () => {
+        localStorage.removeItem("holonet_sound_volume");
+        const { unmount } = renderPanel();
+        const slider = screen.getByRole("slider", { name: /Sound volume/ });
+        expect(slider).toHaveValue("70");
+
+        fireEvent.change(slider, { target: { value: "35" } });
+        expect(screen.getByText("35%")).toBeInTheDocument();
+        expect(localStorage.getItem("holonet_sound_volume")).toBe("0.35");
+        unmount();
+
+        renderPanel();
+        expect(screen.getByRole("slider", { name: /Sound volume/ })).toHaveValue("35");
+        localStorage.removeItem("holonet_sound_volume");
     });
 
     it("says to join the call when playing outside one", async () => {
