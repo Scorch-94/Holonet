@@ -165,6 +165,20 @@ describe("addSoundFromFile", () => {
         );
     });
 
+    it("saves the sound emoji picture with the sound", async () => {
+        const client = mkClient();
+        const file = new File(["OggS"], "bonk.ogg", { type: "audio/ogg" });
+
+        await addSoundFromFile(client, ROOM_ID, "bonk", file, "mxc://trevors.cloud/picture");
+
+        expect(client.sendStateEvent).toHaveBeenCalledWith(
+            ROOM_ID,
+            SOUND_EVENT_TYPE,
+            { url: "mxc://trevors.cloud/sound", emoji: "mxc://trevors.cloud/picture" },
+            "bonk",
+        );
+    });
+
     it("refuses files that aren't audio or are too large", async () => {
         const client = mkClient();
         await expect(

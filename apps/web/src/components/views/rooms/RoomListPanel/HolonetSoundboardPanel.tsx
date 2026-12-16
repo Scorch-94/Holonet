@@ -16,6 +16,8 @@ import {
     FavouriteSolidIcon,
     PlaySolidIcon,
     PlusIcon,
+    ReactionAddIcon,
+    ReactionSolidIcon,
     VolumeOnIcon,
 } from "@vector-im/compound-design-tokens/assets/web/icons";
 
@@ -39,6 +41,15 @@ import {
     setSoundVolume,
     SOUND_EVENT_TYPE,
 } from "../../../../holonet/sounds";
+import {
+    canSetSoundEmoji,
+    EMOJI_IMAGE_TYPES,
+    listSoundEmojis,
+    removeSoundEmoji,
+    setSoundEmoji,
+    uploadSoundEmoji,
+} from "../../../../holonet/callReactions";
+import { mediaFromMxc } from "../../../../customisations/Media";
 import {
     favouritesIn,
     SOUND_FAVOURITES_EVENT_TYPE,
@@ -185,6 +196,10 @@ function SoundboardContents({
     // Only the soundboard room's admins can remove and replace sounds
     const canManage = useRoomState(room, () => canManageSounds(room, client.getSafeUserId()));
     const favourites = favouritesIn(useAccountData<SoundFavourites>(client, SOUND_FAVOURITES_EVENT_TYPE), roomId);
+    // Sounds with a picture are sound emojis in the call's reaction menu
+    const emojis = new Map(useRoomState(room, () => listSoundEmojis(room)).map(({ name, image }) => [name, image]));
+    const emojiInput = useRef<HTMLInputElement>(null);
+    const [emojiFor, setEmojiFor] = useState<string | null>(null);
 
     const [adding, setAdding] = useState(false);
     const [query, setQuery] = useState("");
@@ -228,6 +243,25 @@ function SoundboardContents({
         [client, roomId],
     );
 
+    const pickEmoji = (name: string): void => {
+        setError(null);
+        setEmojiFor(name);
+        emojiInput.current?.click();
+    };
+
+    const onEmojiPicked = (file: File | undefined): void => {
+        const name = emojiFor;
+        setEmojiFor(null);
+        if (emojiInput.current) emojiInput.current.value = "";
+        if (!file || !name) return;
+        setSoundEmoji(client, room, name, file).catch((e) => setError(errorText(e)));
+    };
+
+    const removeEmoji = (name: string): void => {
+        setError(null);
+        removeSoundEmoji(client, room, name).catch((e) => setError(errorText(e)));
+    };
+
     const toggleFavourite = useCallback(
         (name: string, favourite: boolean): void => {
             setSoundFavourite(client, roomId, name, favourite).catch((e) => setError(errorText(e)));
@@ -242,6 +276,9 @@ function SoundboardContents({
 
     const renderRow = (name: string): JSX.Element => {
         const favourite = favourites.includes(name);
+        const emoji = emojis.get(name);
+        const emojiSrc = emoji ? mediaFromMxc(emoji, client).srcHttp : null;
+        const canSetEmoji = canSetSoundEmoji(room, client.getSafeUserId(), name);
         const starLabel = favourite
             ? _t("holonet_soundboard|unfavourite", { name })
             : _t("holonet_soundboard|favourite", { name });
@@ -259,7 +296,35 @@ function SoundboardContents({
                         <PlaySolidIcon />
                     </span>
                     <span className="mx_HolonetSoundboard_name">{name}</span>
+                    {emojiSrc && (
+                        <img
+                            className="mx_HolonetSoundboard_emoji"
+                            src={emojiSrc}
+                            alt=""
+                            title={_t("holonet_soundboard|emoji_in_calls")}
+                        />
+                    )}
                 </button>
+                {canSetEmoji &&
+                    (emoji ? (
+                        <IconButton
+                            size="28px"
+                            className="mx_HolonetSoundboard_emojiButton"
+                            onClick={() => removeEmoji(name)}
+                            aria-label={_t("holonet_soundboard|remove_emoji", { name })}
+                        >
+                            <ReactionSolidIcon />
+                        </IconButton>
+                    ) : (
+                        <IconButton
+                            size="28px"
+                            className="mx_HolonetSoundboard_emojiButton"
+                            onClick={() => pickEmoji(name)}
+                            aria-label={_t("holonet_soundboard|add_emoji", { name })}
+                        >
+                            <ReactionAddIcon />
+                        </IconButton>
+                    ))}
                 <IconButton
                     size="28px"
                     className={classNames("mx_HolonetSoundboard_star", { mx_HolonetSoundboard_starred: favourite })}
@@ -303,6 +368,14 @@ function SoundboardContents({
                 />
             )}
             <VolumeSlider />
+            <input
+                ref={emojiInput}
+                type="file"
+                accept={EMOJI_IMAGE_TYPES.join(",")}
+                hidden
+                data-testid="holonet-sound-emoji-file"
+                onChange={(e) => onEmojiPicked(e.target.files?.[0])}
+            />
             <div className="mx_HolonetSoundboard_list">
                 {sounds.length === 0 && <p className="mx_HolonetSoundboard_empty">{_t("holonet_soundboard|empty")}</p>}
                 {sounds.length > 0 && shown.length === 0 && (
@@ -393,7 +466,9 @@ function AddSoundForm({
 }): JSX.Element {
     const client = useMatrixClientContext();
     const fileInput = useRef<HTMLInputElement>(null);
+    const emojiInput = useRef<HTMLInputElement>(null);
     const [name, setName] = useState("");
+    const [emoji, setEmoji] = useState<File | null>(null);
     const [source, setSource] = useState<Source>("file");
     const [file, setFile] = useState<File | null>(null);
     const [link, setLink] = useState("");
@@ -427,8 +502,19 @@ function AddSoundForm({
         setBusy(true);
         setError(null);
         try {
-            if (source === "file") await addSoundFromFile(client, roomId, name, file!);
-            else await addSound(client, roomId, name, link, start.trim() || undefined, seconds.trim() || undefined);
+            const emojiUrl = emoji ? await uploadSoundEmoji(client, emoji) : undefined;
+            if (source === "file") await addSoundFromFile(client, roomId, name, file!, emojiUrl);
+            else {
+                await addSound(
+                    client,
+                    roomId,
+                    name,
+                    link,
+                    start.trim() || undefined,
+                    seconds.trim() || undefined,
+                    emojiUrl,
+                );
+            }
             onDone();
         } catch (err) {
             setError(errorText(err));
@@ -533,6 +619,36 @@ function AddSoundForm({
                         </span>
                     </>
                 )}
+                <div className="mx_HolonetSoundboard_field">
+                    <span>{_t("holonet_soundboard|emoji_field")}</span>
+                    <div className="mx_HolonetSoundboard_emojiPick">
+                        {emoji && <span className="mx_HolonetSoundboard_fileName">{emoji.name}</span>}
+                        <button
+                            type="button"
+                            className="mx_HolonetSoundboard_link"
+                            onClick={() => emojiInput.current?.click()}
+                        >
+                            {emoji ? _t("holonet_soundboard|choose_other") : _t("holonet_soundboard|emoji_choose")}
+                        </button>
+                        {emoji && (
+                            <button type="button" className="mx_HolonetSoundboard_link" onClick={() => setEmoji(null)}>
+                                {_t("action|remove")}
+                            </button>
+                        )}
+                    </div>
+                    <span className="mx_HolonetSoundboard_hint">{_t("holonet_soundboard|emoji_hint")}</span>
+                    <input
+                        ref={emojiInput}
+                        type="file"
+                        accept={EMOJI_IMAGE_TYPES.join(",")}
+                        hidden
+                        data-testid="holonet-sound-emoji-new"
+                        onChange={(e) => {
+                            setEmoji(e.target.files?.[0] ?? null);
+                            setError(null);
+                        }}
+                    />
+                </div>
                 {error && (
                     <p className="mx_HolonetSoundboard_error" role="alert">
                         {error}

@@ -31,6 +31,7 @@ import { I18nWebpackPlugin } from "./I18nWebpackPlugin.ts";
 import { getMinimumBrowserVersions } from "./supportedBrowsers.ts";
 import { injectHolonetSoundboard } from "./src/holonet/injectSoundboard.ts";
 import { injectHolonetHologram } from "./src/holonet/injectHologram.ts";
+import { injectHolonetCallReactions } from "./src/holonet/injectCallReactions.ts";
 import type { sentryWebpackPlugin as sentryWebpackPluginType } from "@sentry/webpack-plugin/webpack5";
 
 // Environment variables
@@ -721,12 +722,15 @@ export default (env: string, argv: Record<string, any>): webpack.Configuration =
                         context: path.join(getPackageRoot("@element-hq/element-call-embedded"), "dist"),
                         to: path.join(__dirname, "webapp", "widgets", "element-call"),
                         // Holonet: load the soundboard before Element Call, so it can mix sounds into the microphone,
-                        // and the hologram (projector under camera-off avatars) after Element Call's own styles
+                        // and the hologram (projector under camera-off avatars) and sound emojis after Element Call's
+                        // own styles
                         transform: {
                             transformer: (content: Buffer, absoluteFrom: string): Buffer =>
                                 path.basename(absoluteFrom) === "index.html"
                                     ? Buffer.from(
-                                          injectHolonetHologram(injectHolonetSoundboard(content.toString("utf8"))),
+                                          injectHolonetCallReactions(
+                                              injectHolonetHologram(injectHolonetSoundboard(content.toString("utf8"))),
+                                          ),
                                       )
                                     : content,
                         },
@@ -739,6 +743,11 @@ export default (env: string, argv: Record<string, any>): webpack.Configuration =
                     // Holonet hologram, loaded by the Element Call page above
                     {
                         from: "res/holonet/holonet-hologram.{css,js}",
+                        to: path.join(__dirname, "webapp", "widgets", "element-call", "[name][ext]"),
+                    },
+                    // Holonet sound emojis in the call's reaction menu, loaded by the Element Call page above
+                    {
+                        from: "res/holonet/holonet-call-reactions.{css,js}",
                         to: path.join(__dirname, "webapp", "widgets", "element-call", "[name][ext]"),
                     },
                     // Mobile guide assets
