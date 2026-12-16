@@ -249,6 +249,15 @@ One shared soundboard for the whole server. Sounds play **into the call**, so ev
   `res/holonet/holonet-soundboard.js`, `slash-commands/sound.tsx`, `RoomListPanel/HolonetSoundboardPanel.tsx`,
   `HolonetSoundboardIcon.tsx`, `createRoom.ts`.
 
+## Zoom (desktop)
+
+- Hold **Ctrl** (⌘ on macOS) and scroll to make the whole app bigger or smaller, from about 58% to 250%, in the same
+  half steps as View → Zoom in / Zoom out. Ctrl + 0 resets to 100%.
+- Electron doesn't do this by itself (it only reports a `zoom-changed` event), so `apps/desktop/src/holonet-zoom.ts`
+  applies it. The level is saved in the desktop settings file (`electron-config.json`, key `holonetZoomLevel`) when
+  it changes by scrolling and when the window closes, and put back when the app loads.
+- The web app needs nothing: browsers already zoom on Ctrl + scroll.
+
 ## Desktop updates
 
 - Releases are published to this repo's GitHub Releases; the desktop app's `update_base_url` is

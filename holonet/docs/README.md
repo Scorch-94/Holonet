@@ -77,6 +77,7 @@ apps/web/res/holonet/holonet-soundboard.js   Script injected into the Element Ca
 apps/web/res/holonet/holonet-hologram.*      Hologram avatar style + script injected into the Element Call page
 apps/web/res/css/holonet/    Holonet-only CSS
 apps/desktop/src/holonet-update-feed.ts      GitHub Releases update feed for Squirrel
+apps/desktop/src/holonet-zoom.ts             Ctrl + scroll zoom in the desktop app
 .github/workflows/holonet-build.yml          Build + release workflow
 .github/workflows/holonet-release-notes.yml  Fills in notes on published releases
 patches/@element-hq__element-call-*.patch    Mic on / camera off patches
