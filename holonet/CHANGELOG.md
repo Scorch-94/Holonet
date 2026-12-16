@@ -16,6 +16,7 @@ the version and date and start a new empty Unreleased section.
   away with the microphone on and the camera off, and the call docks beside the chat.
 
 ### Calls
+- The room list now stays open when you start or join a call, instead of collapsing to the side.
 - Fixed: hologram avatars didn't show in calls when someone's camera had never been turned on, which is the usual
   case since calls start with the camera off.
 - The hologram color button in the call bar is now centered, and the hologram color options say "color".

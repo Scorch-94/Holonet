@@ -97,6 +97,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/createRoom.ts`                                                                       | New rooms let everyone (PL 0) send `cloud.trevors.holonet.sound`                                         |
 | `apps/web/src/theme.ts`                                                                            | Custom themes can set `holonet_style`; `setTheme` marks the body with it                                 |
 | `apps/web/src/stores/right-panel/RightPanelStore.ts`                                               | Rooms open with the member list showing                                                                  |
+| `apps/web/src/viewmodels/structures/auto-collapse/behaviours/behaviours.ts`                        | Room list no longer collapses when a call starts                                                         |
 | `apps/web/src/stores/room-list-v3/section.ts`, `skip-list/filters/SectionFilter.ts`                | Adds the Voice rooms section (`holonet.voice`)                                                           |
 | `apps/web/src/viewmodels/room-list/RoomListItemViewModel.ts` (+ section header / list VMs)         | Call participants and banner under rooms; room description; voice room click / double-click join a call  |
 | `apps/web/src/components/viewmodels/memberlist/MemberListViewModel.ts`, `views/rooms/MemberList/*` | Presence-grouped member list with headings                                                               |
