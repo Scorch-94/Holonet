@@ -13,6 +13,10 @@ the version and date and start a new empty Unreleased section.
 - Hovering over a room shows a bar beside it with a short description of what the room is for. The description is
   the room's topic, so set it in the room's settings (or with `/topic`). Rooms without a topic show nothing.
 
+### Calls
+- Fixed: hologram avatars didn't show in calls when someone's camera had never been turned on, which is the usual
+  case since calls start with the camera off.
+
 ## 2.73.0 (2026-12-16)
 
 ### Updates
