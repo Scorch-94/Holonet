@@ -46,6 +46,7 @@ const RoomListItemWrapperImpl = ({
     onToggleSection,
     onRemoveFromSection,
     onJoinCall,
+    onStartCall,
     isSelected,
     isFocused,
     onFocus,
@@ -68,6 +69,7 @@ const RoomListItemWrapperImpl = ({
         onToggleSection,
         onRemoveFromSection,
         onJoinCall,
+        onStartCall,
     });
     return (
         <RoomListItemView

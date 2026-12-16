@@ -12,6 +12,8 @@ the version and date and start a new empty Unreleased section.
 ### Room list
 - Hovering over a room shows a bar beside it with a short description of what the room is for. The description is
   the room's topic, so set it in the room's settings (or with `/topic`). Rooms without a topic show nothing.
+- Double-click a room, or a person under People, to start a call there (or join the one going on). It joins straight
+  away with the microphone on and the camera off, and the call docks beside the chat.
 
 ### Calls
 - Fixed: hologram avatars didn't show in calls when someone's camera had never been turned on, which is the usual

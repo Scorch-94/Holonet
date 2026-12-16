@@ -50,6 +50,7 @@ import { getCallParticipants } from "../../holonet/callParticipants";
 import { isVoiceRoom } from "../../holonet/voiceRooms";
 import { CALL_BANNER_EVENT_TYPE, getCallBannerUrl } from "../../holonet/callBanner";
 import { getRoomDescription } from "../../holonet/roomDescription";
+import { startCallFromRoomList } from "../../holonet/roomListCall";
 
 /**
  * View section type without `isSelected` field
@@ -495,6 +496,13 @@ export class RoomListItemViewModel
             voiceOnly,
             skipLobby: true,
         });
+    };
+
+    /**
+     * Holonet: double-clicking the room joins its call or starts one, microphone only and without the lobby.
+     */
+    public onStartCall = (): void => {
+        void startCallFromRoomList(this.props.room);
     };
 
     public onMarkAsRead = async (): Promise<void> => {

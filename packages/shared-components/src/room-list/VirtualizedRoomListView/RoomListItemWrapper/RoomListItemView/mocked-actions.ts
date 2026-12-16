@@ -23,4 +23,5 @@ export const mockedActions: RoomListItemViewActions = {
     onToggleSection: fn(),
     onRemoveFromSection: fn(),
     onJoinCall: fn(),
+    onStartCall: fn(),
 };

@@ -147,6 +147,8 @@ export interface RoomListItemViewActions {
     onRemoveFromSection: () => void;
     /** Holonet: called when the room's call icon is clicked, to join the call going on in the room */
     onJoinCall: () => void;
+    /** Holonet: called when the room is double-clicked, to join the room's call or start one */
+    onStartCall: () => void;
 }
 
 /**
@@ -229,6 +231,14 @@ export const RoomListItemView = memo(function RoomListItemView({
         }
     };
 
+    // Holonet: double-clicking the room joins its call or starts one. Double-clicks on the buttons inside
+    // the row (menus, join call) or in their popovers are left alone.
+    const onItemDoubleClick = (e: React.MouseEvent<HTMLButtonElement>): void => {
+        const target = e.target as Element;
+        if (!e.currentTarget.contains(target) || target.closest("button") !== e.currentTarget) return;
+        vm.onStartCall();
+    };
+
     // Generate a11y label from notification state and room name
     const a11yLabel = getA11yLabel(item.name, item.notification);
 
@@ -253,6 +263,7 @@ export const RoomListItemView = memo(function RoomListItemView({
                     type="button"
                     aria-label={a11yLabel}
                     onClick={vm.onOpenRoom}
+                    onDoubleClick={onItemDoubleClick}
                     onFocus={onItemFocus}
                     onBlur={onItemBlur}
                     tabIndex={isFocused ? 0 : -1}

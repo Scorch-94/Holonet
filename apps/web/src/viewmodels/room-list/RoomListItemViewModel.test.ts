@@ -45,10 +45,14 @@ import { EchoChamber } from "../../stores/local-echo/EchoChamber";
 import { RoomEchoChamber } from "../../stores/local-echo/RoomEchoChamber";
 import { RoomEchoContext } from "../../stores/local-echo/RoomEchoContext";
 import { getCallParticipants } from "../../holonet/callParticipants";
+import { startCallFromRoomList } from "../../holonet/roomListCall";
 
 // Holonet: the call mocks below use plain user IDs as members, so the participant list is
 // tested on its own in holonet/callParticipants.test.ts
 vi.mock("../../holonet/callParticipants", () => ({ getCallParticipants: vi.fn() }));
+
+// Holonet: what a double-click does is tested in holonet/roomListCall.test.ts
+vi.mock("../../holonet/roomListCall", () => ({ startCallFromRoomList: vi.fn() }));
 
 vi.mock("./utils", () => ({
     hasAccessToOptionsMenu: vi.fn().mockReturnValue(true),
@@ -697,6 +701,14 @@ describe("RoomListItemViewModel", () => {
             viewModel.onJoinCall();
 
             expect(dispatchSpy).toHaveBeenCalledWith(expect.objectContaining({ view_call: true, voiceOnly: true }));
+        });
+
+        it("Holonet: double-clicking the room starts or joins its call", () => {
+            viewModel = new RoomListItemViewModel({ room, client: matrixClient });
+
+            viewModel.onStartCall();
+
+            expect(startCallFromRoomList).toHaveBeenCalledWith(room);
         });
 
         it("should return room object", () => {
