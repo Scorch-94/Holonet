@@ -58,10 +58,25 @@ Please see LICENSE files in the repository root for full details.
     height: calc(1.17 * var(--holonet-holo-size));
     transform: translateX(-50%);
     pointer-events: none;
-    clip-path: polygon(44% 100%, 56% 100%, 100% 0, 0 0);
     background:
         radial-gradient(ellipse 9% 4% at 50% 99%, #fff, rgb(var(--holonet-holo-beam) / 90%) 45%, transparent),
-        repeating-linear-gradient(90deg, transparent 0 7%, rgb(var(--holonet-holo-beam) / 8%) 7% 8%),
+        /* faint rays fanning out from the lens, kept inside the cone so none shows along its edges */
+        conic-gradient(
+            from -18deg at 50% 100%,
+            transparent 3deg,
+            rgb(var(--holonet-holo-beam) / 9%) 3deg 3.6deg,
+            transparent 9deg,
+            rgb(var(--holonet-holo-beam) / 9%) 9deg 9.6deg,
+            transparent 15deg,
+            rgb(var(--holonet-holo-beam) / 9%) 15deg 15.6deg,
+            transparent 21deg,
+            rgb(var(--holonet-holo-beam) / 9%) 21deg 21.6deg,
+            transparent 27deg,
+            rgb(var(--holonet-holo-beam) / 9%) 27deg 27.6deg,
+            transparent 33deg,
+            rgb(var(--holonet-holo-beam) / 9%) 33deg 33.6deg,
+            transparent 36.6deg
+        ),
         linear-gradient(
             to top,
             rgb(var(--holonet-holo-beam) / 85%) 0%,
@@ -70,7 +85,11 @@ Please see LICENSE files in the repository root for full details.
             rgb(var(--holonet-holo-beam) / 4%) 92%,
             transparent 100%
         );
-    mask-image: linear-gradient(to top, #000 55%, transparent);
+    /* The cone shape, faded out towards the top. A mask rather than clip-path: the two together leave a stray line. */
+    mask-image:
+        conic-gradient(from -27.5deg at 50% 108%, transparent, #000 0.5deg 54.5deg, transparent 55deg),
+        linear-gradient(to top, #000 55%, transparent);
+    mask-composite: intersect;
     mix-blend-mode: screen;
     filter: blur(1.5px);
     animation: holonet-holo-flicker 3.2s infinite steps(1);
