@@ -20,6 +20,7 @@ import {
     PendingEventOrdering,
     PushRuleActionName,
     type RoomMember,
+    RoomStateEvent,
 } from "matrix-js-sdk/src/matrix";
 import { RoomNotifState } from "@element-hq/web-shared-components";
 import { CallType } from "matrix-js-sdk/src/webrtc/call";
@@ -559,6 +560,41 @@ describe("RoomListItemViewModel", () => {
 
             await flushPromises();
             expect(viewModel.getSnapshot().name).toBe("Updated Room");
+        });
+    });
+
+    describe("Room description (Holonet)", () => {
+        function setTopic(topic: string): MatrixEvent {
+            const event = new MatrixEvent({
+                type: EventType.RoomTopic,
+                state_key: "",
+                room_id: room.roomId,
+                sender: matrixClient.getSafeUserId(),
+                content: { topic },
+            });
+            room.currentState.setStateEvents([event]);
+            return event;
+        }
+
+        it("has no description when the room has no topic", () => {
+            viewModel = new RoomListItemViewModel({ room, client: matrixClient });
+            expect(viewModel.getSnapshot().description).toBeUndefined();
+        });
+
+        it("uses the room's topic as its description", () => {
+            setTopic("Plan game nights here");
+            viewModel = new RoomListItemViewModel({ room, client: matrixClient });
+            expect(viewModel.getSnapshot().description).toBe("Plan game nights here");
+        });
+
+        it("updates the description when the topic changes", () => {
+            setTopic("Old topic");
+            viewModel = new RoomListItemViewModel({ room, client: matrixClient });
+
+            const event = setTopic("New topic");
+            matrixClient.emit(RoomStateEvent.Events, event, room.currentState, null);
+
+            expect(viewModel.getSnapshot().description).toBe("New topic");
         });
     });
 

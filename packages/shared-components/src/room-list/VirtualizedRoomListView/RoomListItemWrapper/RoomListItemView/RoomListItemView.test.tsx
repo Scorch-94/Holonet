@@ -26,6 +26,7 @@ const {
     NoMessagePreview,
     WithHoverMenu,
     WithoutHoverMenu,
+    WithDescription,
 } = composeStories(stories);
 
 describe("<RoomListItemView />", () => {
@@ -105,6 +106,34 @@ describe("<RoomListItemView />", () => {
     it("Holonet: shows no join button when there is no call", () => {
         render(<Default />);
         expect(screen.queryByRole("button", { name: "Join call" })).not.toBeInTheDocument();
+    });
+
+    it("Holonet: shows what the room is for in a bar when the room is hovered", async () => {
+        const user = userEvent.setup();
+        render(<WithDescription />);
+
+        await user.hover(screen.getByRole("option"));
+        const description = "Plan game nights and share clips from last weekend's sessions.";
+        expect(await screen.findByRole("tooltip")).toHaveTextContent(description);
+        // Screen readers hear it too
+        expect(screen.getByRole("option")).toHaveAccessibleDescription(description);
+    });
+
+    it("Holonet: shows no description bar when the room has no description", async () => {
+        const user = userEvent.setup();
+        render(<Default />);
+
+        await user.hover(screen.getByRole("option"));
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    });
+
+    it("Holonet: still opens the right-click menu with a description", async () => {
+        const user = userEvent.setup();
+        render(<WithDescription />);
+
+        await user.pointer({ keys: "[MouseRight]", target: screen.getByRole("option") });
+        expect(await screen.findByRole("menu")).toBeInTheDocument();
     });
 
     it("should have aria-selected true when selected", () => {

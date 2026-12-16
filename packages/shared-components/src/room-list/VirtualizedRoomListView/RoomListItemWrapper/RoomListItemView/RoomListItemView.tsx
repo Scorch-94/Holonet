@@ -19,6 +19,7 @@ import { useViewModel, type ViewModel } from "../../../../core/viewmodel";
 import { type UserStatus } from "../../../../core/userStatus";
 import { _t } from "../../../../core/i18n/i18n";
 import { type CallParticipant } from "../CallParticipantsView";
+import { HolonetRoomDescriptionTooltip } from "./HolonetRoomDescriptionTooltip";
 
 /**
  * Opaque type representing a Room object from the parent application
@@ -111,6 +112,8 @@ export interface RoomListItemViewSnapshot {
     callParticipants?: CallParticipant[];
     /** Holonet: HTTP URL of the GIF or image shown above the people in the room's call */
     callBannerUrl?: string;
+    /** Holonet: what the room is for (its topic), shown in a bar beside the room while it is hovered */
+    description?: string;
 }
 
 /**
@@ -231,31 +234,34 @@ export const RoomListItemView = memo(function RoomListItemView({
 
     return (
         <RoomListItemContextMenu vm={vm}>
-            <Flex
-                as="button"
-                ref={mergedRef}
-                className={classNames(styles.roomListItem, "mx_RoomListItemView", {
-                    [styles.keyboardActive]: keyboardActive,
-                    [styles.selected]: isSelected,
-                    [styles.bold]: item.isBold,
-                    [styles.firstItem]: isFirstItem,
-                    [styles.lastItem]: isLastItem,
-                    [styles.dragSource]: isDragSource,
-                    mx_RoomListItemView_selected: isSelected,
-                })}
-                gap="var(--cpd-space-3x)"
-                align="stretch"
-                type="button"
-                aria-label={a11yLabel}
-                onClick={vm.onOpenRoom}
-                onFocus={onItemFocus}
-                onBlur={onItemBlur}
-                tabIndex={isFocused ? 0 : -1}
-                aria-selected={props.role === "option" ? isSelected : undefined}
-                {...props}
-            >
-                <RoomListItemContent vm={vm} renderAvatar={renderAvatar} />
-            </Flex>
+            {/* Holonet: a bar saying what the room is for appears beside it on hover */}
+            <HolonetRoomDescriptionTooltip description={item.description}>
+                <Flex
+                    as="button"
+                    ref={mergedRef}
+                    className={classNames(styles.roomListItem, "mx_RoomListItemView", {
+                        [styles.keyboardActive]: keyboardActive,
+                        [styles.selected]: isSelected,
+                        [styles.bold]: item.isBold,
+                        [styles.firstItem]: isFirstItem,
+                        [styles.lastItem]: isLastItem,
+                        [styles.dragSource]: isDragSource,
+                        mx_RoomListItemView_selected: isSelected,
+                    })}
+                    gap="var(--cpd-space-3x)"
+                    align="stretch"
+                    type="button"
+                    aria-label={a11yLabel}
+                    onClick={vm.onOpenRoom}
+                    onFocus={onItemFocus}
+                    onBlur={onItemBlur}
+                    tabIndex={isFocused ? 0 : -1}
+                    aria-selected={props.role === "option" ? isSelected : undefined}
+                    {...props}
+                >
+                    <RoomListItemContent vm={vm} renderAvatar={renderAvatar} />
+                </Flex>
+            </HolonetRoomDescriptionTooltip>
         </RoomListItemContextMenu>
     );
 });
