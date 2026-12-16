@@ -19,6 +19,8 @@ the version and date and start a new empty Unreleased section.
   lightsaber marker on the open room, Orbitron headings) and **Holonet Empire** (gunmetal hull plating, Imperial red,
   Audiowide headings). Holonet Dark stays the default.
   The heading fonts ship with the app.
+- New optional **Holonet Broadcast** theme: cyan and sky-blue hologram lines on black, a faint broadcast grid with
+  test-pattern rings, HUD corner brackets around the open room and message box, Oxanium headings.
 
 ### Fixes
 - The CI type check passes again (it broke with the achievements change; the app was not affected). (PR 20)

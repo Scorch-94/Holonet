@@ -18,7 +18,7 @@ Please see LICENSE files in the repository root for full details.
 export const HOLONET_THEME_ATTRIBUTE = "data-holonet-theme";
 
 /** Styles that have CSS in `_HolonetThemes.pcss`. Anything else is ignored so a typo can't leave half a theme. */
-export const HOLONET_THEME_STYLES = ["kyber", "empire"] as const;
+export const HOLONET_THEME_STYLES = ["kyber", "empire", "broadcast"] as const;
 
 /** One of {@link HOLONET_THEME_STYLES}. */
 export type HolonetThemeStyle = (typeof HOLONET_THEME_STYLES)[number];
