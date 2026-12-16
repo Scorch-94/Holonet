@@ -98,6 +98,15 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
 - **Mic on, camera off on join**, always. Element Call has no option for this, so `calculateInitialMuteState` is
   patched in both `@element-hq/element-call-embedded` and `@element-hq/element-call-component` (pinned to **0.28.2** in
   `pnpm-workspace.yaml`, patches in `patches/`). Redo the patches when bumping Element Call.
+- **Hologram avatars.** In a call, a camera-off avatar sits over a small projector that shines a cone of light up over
+  it; the avatar is tinted the hologram colour, with scanlines, a slight flicker and the odd tiny jitter. The colour
+  follows the Holonet theme: cyan by default and with Broadcast, purple with Kyber, red with Empire, and changes live
+  when the theme changes. Animations stop under `prefers-reduced-motion`. Camera-on tiles and the translucent
+  "ringing" avatar are left alone. How: `webpack.config.ts` copies `res/holonet/holonet-hologram.css` and `.js` next
+  to the bundled Element Call page and links them at the end of its `<head>` (`injectHologram.ts`). The CSS keys only
+  on Element Call's stable hooks (`data-testid="videoTile"`, `data-video-enabled`, the avatar's `data-type`), not on
+  its hashed class names; the script adds the SVG tint filter and copies `data-holonet-theme` from the parent page.
+  Check it still lines up when bumping Element Call.
 
 ## Voice rooms
 

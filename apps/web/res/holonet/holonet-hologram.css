@@ -1,0 +1,237 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+/*
+ * Holonet hologram, loaded into the embedded Element Call page (see holonet-hologram.js).
+ *
+ * When someone's camera is off, Element Call shows their avatar in the middle of their tile. This puts a small
+ * projector under it, shines a cone of light up over it, and turns the avatar into a flickering, scanlined
+ * hologram in the theme's colour.
+ *
+ * Element Call's class names are hashed, so this only uses its stable hooks: the tile's data-testid and
+ * data-video-enabled, the background layer (the tile's first child) and the avatar (the round element in it).
+ * The avatar is 50% of the tile's shorter side, or 38% when the speaking rings are shown; --holonet-holo-size
+ * follows that, and the beam and projector are placed from it.
+ */
+
+:root {
+    --holonet-holo: #3fd2ff;
+    --holonet-holo-glow: rgb(63 210 255 / 45%);
+    --holonet-holo-beam: 63 210 255;
+}
+
+:root[data-holonet-theme="kyber"] {
+    --holonet-holo: #b46bff;
+    --holonet-holo-glow: rgb(180 107 255 / 45%);
+    --holonet-holo-beam: 180 107 255;
+}
+
+:root[data-holonet-theme="empire"] {
+    --holonet-holo: #ff4a4a;
+    --holonet-holo-glow: rgb(255 74 74 / 45%);
+    --holonet-holo-beam: 255 74 74;
+}
+
+[data-testid="videoTile"][data-video-enabled="false"]
+    > div:first-child:has(> [data-type]:not([data-style="translucent"])) {
+    --holonet-holo-size: 50cqmin;
+}
+
+[data-testid="videoTile"][data-video-enabled="false"]
+    > div:first-child:has(> div + [data-type]:not([data-style="translucent"])) {
+    --holonet-holo-size: 38cqmin;
+}
+
+/* The cone of light, from the projector's lens up past the top of the avatar */
+[data-testid="videoTile"][data-video-enabled="false"]
+    > div:first-child:has(> [data-type]:not([data-style="translucent"]))::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: calc(50% - 0.55 * var(--holonet-holo-size));
+    width: calc(1.32 * var(--holonet-holo-size));
+    height: calc(1.17 * var(--holonet-holo-size));
+    transform: translateX(-50%);
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 9% 4% at 50% 99%, #fff, rgb(var(--holonet-holo-beam) / 90%) 45%, transparent),
+        /* faint rays fanning out from the lens, kept inside the cone so none shows along its edges */
+        conic-gradient(
+            from -18deg at 50% 100%,
+            transparent 3deg,
+            rgb(var(--holonet-holo-beam) / 9%) 3deg 3.6deg,
+            transparent 9deg,
+            rgb(var(--holonet-holo-beam) / 9%) 9deg 9.6deg,
+            transparent 15deg,
+            rgb(var(--holonet-holo-beam) / 9%) 15deg 15.6deg,
+            transparent 21deg,
+            rgb(var(--holonet-holo-beam) / 9%) 21deg 21.6deg,
+            transparent 27deg,
+            rgb(var(--holonet-holo-beam) / 9%) 27deg 27.6deg,
+            transparent 33deg,
+            rgb(var(--holonet-holo-beam) / 9%) 33deg 33.6deg,
+            transparent 36.6deg
+        ),
+        linear-gradient(
+            to top,
+            rgb(var(--holonet-holo-beam) / 85%) 0%,
+            rgb(var(--holonet-holo-beam) / 38%) 20%,
+            rgb(var(--holonet-holo-beam) / 18%) 60%,
+            rgb(var(--holonet-holo-beam) / 4%) 92%,
+            transparent 100%
+        );
+    /* The cone shape, faded out towards the top. A mask rather than clip-path: the two together leave a stray line. */
+    mask-image:
+        conic-gradient(from -27.5deg at 50% 108%, transparent, #000 0.5deg 54.5deg, transparent 55deg),
+        linear-gradient(to top, #000 55%, transparent);
+    mask-composite: intersect;
+    mix-blend-mode: screen;
+    filter: blur(1.5px);
+    animation: holonet-holo-flicker 3.2s infinite steps(1);
+}
+
+/* The projector: a low two-tier puck with a lens on top and a band of lights on the front */
+[data-testid="videoTile"][data-video-enabled="false"]
+    > div:first-child:has(> [data-type]:not([data-style="translucent"]))::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: calc(50% + 0.54 * var(--holonet-holo-size));
+    width: calc(0.42 * var(--holonet-holo-size));
+    aspect-ratio: 200 / 70;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: center / contain no-repeat
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 70'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' x2='0' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%235b6170'/%3E%3Cstop offset='.5' stop-color='%232a2e37'/%3E%3Cstop offset='1' stop-color='%2314161b'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' x2='0' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%238d94a3'/%3E%3Cstop offset='1' stop-color='%233a3f4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 34 L190 34 L178 58 Q100 72 22 58 Z' fill='url(%23b)'/%3E%3Cellipse cx='100' cy='34' rx='90' ry='14' fill='%233b404b'/%3E%3Cg fill='%23d8f3ff' opacity='.85'%3E%3Crect x='40' y='47' width='14' height='3' rx='1.5'/%3E%3Crect x='64' y='49' width='14' height='3' rx='1.5'/%3E%3Crect x='122' y='49' width='14' height='3' rx='1.5'/%3E%3Crect x='146' y='47' width='14' height='3' rx='1.5'/%3E%3C/g%3E%3Ccircle cx='100' cy='52' r='3.2' fill='%23ffb347'/%3E%3Cpath d='M52 22 L148 22 L156 32 Q100 44 44 32 Z' fill='url(%23c)'/%3E%3Cellipse cx='100' cy='22' rx='48' ry='8' fill='%23232730' stroke='%239aa3b3' stroke-width='1.2'/%3E%3Cellipse cx='100' cy='22' rx='30' ry='5' fill='none' stroke='%23d8f3ff' stroke-width='1.5' opacity='.7'/%3E%3C/svg%3E");
+    filter: drop-shadow(0 0.6cqmin 0.8cqmin rgb(0 0 0 / 60%));
+}
+
+/* The avatar itself: tinted the hologram colour, glowing, with scanlines and a flicker */
+[data-testid="videoTile"][data-video-enabled="false"] > div:first-child > [data-type]:not([data-style="translucent"]) {
+    opacity: 0.86;
+    filter: url("#holonet-hologram-tint") drop-shadow(0 0 1.5cqmin var(--holonet-holo-glow));
+    animation:
+        holonet-holo-avatar-flicker 3.2s infinite steps(1),
+        holonet-holo-jitter 5s infinite steps(1);
+}
+
+/* Letter avatars have dark backgrounds in Element Call's dark theme; brighten them so they still read as light */
+[data-testid="videoTile"][data-video-enabled="false"]
+    > div:first-child
+    > [data-type]:not([data-style="translucent"], :has(img)) {
+    filter: brightness(2.2) url("#holonet-hologram-tint") drop-shadow(0 0 1.5cqmin var(--holonet-holo-glow));
+}
+
+[data-testid="videoTile"][data-video-enabled="false"]
+    > div:first-child
+    > [data-type]:not([data-style="translucent"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(to bottom, rgb(0 0 0 / 28%) 0 2px, transparent 2px 5px),
+        linear-gradient(to top, rgb(var(--holonet-holo-beam) / 35%), transparent 70%);
+}
+
+@keyframes holonet-holo-flicker {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    8% {
+        opacity: 0.82;
+    }
+    9% {
+        opacity: 1;
+    }
+    41% {
+        opacity: 0.9;
+    }
+    42% {
+        opacity: 0.7;
+    }
+    43% {
+        opacity: 1;
+    }
+    67% {
+        opacity: 0.93;
+    }
+    72% {
+        opacity: 1;
+    }
+    88% {
+        opacity: 0.78;
+    }
+    89% {
+        opacity: 1;
+    }
+}
+
+@keyframes holonet-holo-avatar-flicker {
+    0%,
+    100% {
+        opacity: 0.86;
+    }
+    8% {
+        opacity: 0.7;
+    }
+    9% {
+        opacity: 0.86;
+    }
+    41% {
+        opacity: 0.78;
+    }
+    42% {
+        opacity: 0.6;
+    }
+    43% {
+        opacity: 0.86;
+    }
+    67% {
+        opacity: 0.8;
+    }
+    72% {
+        opacity: 0.86;
+    }
+    88% {
+        opacity: 0.67;
+    }
+    89% {
+        opacity: 0.86;
+    }
+}
+
+/* A tiny sideways slip now and then. Uses `translate`, which adds to Element Call's own centring transform. */
+@keyframes holonet-holo-jitter {
+    0%,
+    100% {
+        translate: none;
+    }
+    42% {
+        translate: 2px 0;
+    }
+    43% {
+        translate: none;
+    }
+    88% {
+        translate: -1px 0;
+    }
+    89% {
+        translate: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-testid="videoTile"][data-video-enabled="false"] > div:first-child::before,
+    [data-testid="videoTile"][data-video-enabled="false"] > div:first-child > [data-type] {
+        animation: none;
+    }
+}

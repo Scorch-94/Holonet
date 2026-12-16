@@ -74,6 +74,7 @@ apps/web/src/holonet/        Most Holonet logic (pure functions + tests)
 apps/web/src/components/views/rooms/RoomListPanel/Holonet*.tsx   Status bar + soundboard panel
 apps/web/src/slash-commands/{sound,voiceroom,callbanner}*        Holonet slash commands
 apps/web/res/holonet/holonet-soundboard.js   Script injected into the Element Call page
+apps/web/res/holonet/holonet-hologram.*      Hologram avatar style + script injected into the Element Call page
 apps/web/res/css/holonet/    Holonet-only CSS
 apps/desktop/src/holonet-update-feed.ts      GitHub Releases update feed for Squirrel
 .github/workflows/holonet-build.yml          Build + release workflow
