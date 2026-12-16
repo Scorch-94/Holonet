@@ -1,0 +1,74 @@
+# Puts what's new from holonet/CHANGELOG.md at the top of an existing Holonet release page, above the standard
+# install text. Use it to fill in or correct notes after publishing. Running it again replaces the notes, not
+# the install text. Trigger: manually from the Actions tab ("Run workflow"), on the holonet branch.
+
+name: Holonet release notes
+
+on:
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: 'Release tag, such as v2.49.0, or "all" for every Holonet release'
+                type: string
+                required: true
+
+concurrency:
+    group: holonet-release-notes
+    cancel-in-progress: false
+
+permissions:
+    contents: read
+
+jobs:
+    notes:
+        name: Update release notes
+        # Release pages are what installed copies update from, so only the holonet branch's changelog is used
+        if: github.ref == 'refs/heads/holonet'
+        runs-on: ubuntu-24.04
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+                  sparse-checkout: |
+                      holonet/CHANGELOG.md
+                      holonet/scripts/release_notes.py
+                  sparse-checkout-cone-mode: false
+
+            - name: Update release notes
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  GH_REPO: ${{ github.repository }}
+                  # Passed through the environment, never pasted into the script, so the text can't run as shell
+                  TAG: ${{ inputs.tag }}
+              run: |
+                  set -euo pipefail
+
+                  # Holonet releases only (v2.N.0 and the early v1.12.36-holonet.N), never Holocord's
+                  holonet_tag='^v([0-9]+\.[0-9]+\.[0-9]+(-holonet\.[0-9]+)?)$'
+
+                  if [ "$TAG" = "all" ]; then
+                      tags=$(gh release list --limit 200 --json tagName --jq '.[].tagName' | grep -E "$holonet_tag" || true)
+                  elif [[ "$TAG" =~ $holonet_tag ]]; then
+                      tags=$TAG
+                  else
+                      echo "::error::Not a Holonet release tag: $TAG"
+                      exit 1
+                  fi
+
+                  for tag in $tags; do
+                      notes=$(python3 -I holonet/scripts/release_notes.py holonet/CHANGELOG.md "$tag")
+                      if [ -z "$notes" ]; then
+                          echo "::warning::$tag has no section in holonet/CHANGELOG.md, left as it is"
+                          continue
+                      fi
+
+                      # Keep the install text: everything after the last "---" line when notes were added before
+                      body=$(gh release view "$tag" --json body --jq .body | tr -d '\r')
+                      install_text=$(printf '%s\n' "$body" | awk '/^---$/ { text = ""; next } { text = text $0 "\n" } END { printf "%s", text }')
+
+                      printf '%s\n\n---\n\n%s\n' "$notes" "$(printf '%s' "$install_text" | sed -e '/./,$!d')" > notes.md
+                      gh release edit "$tag" --notes-file notes.md
+                      echo "Updated $tag"
+                  done

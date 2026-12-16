@@ -1,8 +1,8 @@
 # Builds the Holonet fork: the web app on Linux, then the Windows desktop installer.
 # Trigger: every push to the holonet branch, or manually from the Actions tab ("Run workflow").
 # Tick "Publish this build as a GitHub Release" when running it manually to publish the installer
-# on the repo's Releases page, where the download link doesn't expire, and paste what's new into
-# "Release notes" to put it at the top of the release page.
+# on the repo's Releases page, where the download link doesn't expire. What's new goes at the top of the
+# release page: the "Release notes" box if filled in, otherwise the changelog's "Unreleased" section.
 # Output: two downloadable artifacts on the run's summary page:
 #   - holonet-webapp      (static files to serve from Caddy)
 #   - holonet-windows-x64 (the Windows installer, Holonet Setup <version>.exe)
@@ -22,7 +22,7 @@ on:
                 type: boolean
                 default: false
             release_notes:
-                description: "What's new in this release (Markdown), shown at the top of the release page"
+                description: "What's new (Markdown) for the top of the release page. Empty: taken from holonet/CHANGELOG.md"
                 type: string
                 required: false
                 default: ""
@@ -205,6 +205,15 @@ jobs:
         permissions:
             contents: write
         steps:
+            # Only the changelog and the script that reads it, for the release notes
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+                  sparse-checkout: |
+                      holonet/CHANGELOG.md
+                      holonet/scripts/release_notes.py
+                  sparse-checkout-cone-mode: false
+
             - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
               with:
                   path: artifacts
@@ -227,7 +236,12 @@ jobs:
                   cp "$installer" "Holonet-Setup-${HOLONET_VERSION}.exe"
                   tar -czf "holonet-webapp-${HOLONET_VERSION}.tar.gz" -C artifacts/holonet-webapp .
 
-                  # The feature notes from the run go first, then the standard install text
+                  # What's new goes first, then the standard install text. It comes from the run's notes box, or
+                  # else from holonet/CHANGELOG.md (this version's section, or "Unreleased").
+                  if [ -z "${RELEASE_NOTES//[[:space:]]/}" ]; then
+                      RELEASE_NOTES=$(python3 -I holonet/scripts/release_notes.py holonet/CHANGELOG.md \
+                          "$HOLONET_VERSION" --fallback-unreleased)
+                  fi
                   {
                       if [ -n "${RELEASE_NOTES//[[:space:]]/}" ]; then
                           printf '%s\n\n---\n\n' "$RELEASE_NOTES"

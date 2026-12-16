@@ -77,5 +77,6 @@ apps/web/res/holonet/holonet-soundboard.js   Script injected into the Element Ca
 apps/web/res/css/holonet/    Holonet-only CSS
 apps/desktop/src/holonet-update-feed.ts      GitHub Releases update feed for Squirrel
 .github/workflows/holonet-build.yml          Build + release workflow
+.github/workflows/holonet-release-notes.yml  Fills in notes on published releases
 patches/@element-hq__element-call-*.patch    Mic on / camera off patches
 ```
