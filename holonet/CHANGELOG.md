@@ -9,16 +9,21 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+## 2.57.0 (2026-12-16)
+
+### Look
+- The Holonet app icon and sign-in logo now use the Broadcast colours: cyan and sky-blue on black. (PR 26)
+
 ### Calls
 - The room header's start-call button is a phone instead of a camera, and Matrix calls have just the one call button.
-- Calls start with your mic on: muting or deafening in one call no longer carries over to the next.
+  (PR 27)
+- Calls start with your mic on: muting or deafening in one call no longer carries over to the next. (PR 27)
 
 ## 2.53.0 (2026-12-16)
 
 ### Themes
 - New optional **Holonet Broadcast** theme in Quick settings → Theme: cyan and sky-blue hologram lines on black, with
   a broadcast grid, test-pattern rings, HUD corner brackets and Oxanium headings. The font ships with the app. (PR 24)
-- The Holonet app icon and sign-in logo now use the Broadcast colours: cyan and sky-blue on black.
 
 ### Releases
 - Release pages show what's new: the build workflow takes the notes when publishing, and a new "Holonet release
