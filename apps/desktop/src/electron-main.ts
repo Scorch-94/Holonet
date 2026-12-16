@@ -48,6 +48,8 @@ import { getBuildConfig } from "./build-config.js";
 import { getAsarPath } from "./asar.js";
 import { getIconPath } from "./icon.js";
 import { getArgs } from "./args.js";
+// Holonet: Ctrl + scroll zoom
+import { setupHolonetZoom } from "./holonet-zoom.js";
 import { configureSpellChecker } from "./spellcheck.js";
 import { type ConfigOptions, loadConfig } from "./config.js";
 
@@ -365,6 +367,8 @@ app.on("ready", async () => {
     }
 
     webContentsHandler(global.mainWindow.webContents);
+    // Holonet: scale the app with Ctrl + scroll and remember the zoom level
+    setupHolonetZoom(global.mainWindow, store);
 
     // Auto-recover from an upstream renderer/GPU-process crash (white screen, element-web#32222). This
     // is a MITIGATION of an upstream Electron/Chromium defect, not a root-cause fix — without it a dead

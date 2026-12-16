@@ -9,6 +9,10 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Desktop
+- Hold Ctrl and scroll to make the whole app bigger or smaller. Ctrl + 0 goes back to normal size. Holonet remembers
+  the size you picked next time it starts.
+
 ### Room list
 - Hovering over a room shows a bar beside it with a short description of what the room is for. The description is
   the room's topic, so set it in the room's settings (or with `/topic`). Rooms without a topic show nothing.
