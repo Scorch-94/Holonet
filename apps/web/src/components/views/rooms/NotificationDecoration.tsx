@@ -10,7 +10,6 @@ import {
     MentionIcon,
     ErrorIcon,
     NotificationsOffSolidIcon,
-    VideoCallSolidIcon,
     EmailSolidIcon,
     VoiceCallSolidIcon,
 } from "@vector-im/compound-design-tokens/assets/web/icons";
@@ -73,10 +72,8 @@ export function NotificationDecoration({
             data-testid="notification-decoration"
         >
             {isUnsentMessage && <ErrorIcon width="20px" height="20px" fill="var(--cpd-color-icon-critical-primary)" />}
-            {callType === CallType.Video && (
-                <VideoCallSolidIcon width="20px" height="20px" fill="var(--cpd-color-icon-accent-primary)" />
-            )}
-            {callType === CallType.Voice && (
+            {/* Holonet: every call shows a phone, whatever its type */}
+            {(callType === CallType.Video || callType === CallType.Voice) && (
                 <VoiceCallSolidIcon width="20px" height="20px" fill="var(--cpd-color-icon-accent-primary)" />
             )}
             {invited && <EmailSolidIcon width="20px" height="20px" fill="var(--cpd-color-icon-accent-primary)" />}

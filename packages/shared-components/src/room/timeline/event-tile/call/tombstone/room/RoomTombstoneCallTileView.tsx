@@ -6,7 +6,7 @@
  */
 
 import React from "react";
-import { VideoCallDeclinedSolidIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
+import { VoiceCallDeclinedSolidIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
 import classnames from "classnames";
 
 import { useViewModel, type ViewModel } from "../../../../../../core/viewmodel";
@@ -41,7 +41,8 @@ export function RoomTombstoneCallTileView({ vm, className }: CallStartedTileView
     const classNames = classnames(className, styles.container);
     return (
         <Flex className={classNames} align="center" gap="var(--cpd-space-2x)">
-            <VideoCallDeclinedSolidIcon className={styles.icon} width={20} height={20} />
+            {/* Holonet: calls show a phone */}
+            <VoiceCallDeclinedSolidIcon className={styles.icon} width={20} height={20} />
             <div className={styles.title}>{_t("timeline|call_tile|tombstone|room|title")}</div>
             <div className={styles.time}>{timestamp}</div>
         </Flex>
