@@ -15,7 +15,7 @@ Please see LICENSE files in the repository root for full details.
  * picture's own colours: its tint is a no-op filter and letter avatars aren't brightened (--holonet-holo-boost).
  *
  * Element Call's class names are hashed, so this only uses its stable hooks: the tile's data-testid and
- * data-video-enabled, the background layer (the tile's first child) and the avatar (the round element in it).
+ * data-video-enabled (left off entirely when the person has no camera track, so anything but "true" counts as off), the background layer (the tile's first child) and the avatar (the round element in it).
  * The avatar is 50% of the tile's shorter side, or 38% when the speaking rings are shown; --holonet-holo-size
  * follows that, and the beam and projector are placed from it.
  */
@@ -38,18 +38,18 @@ Please see LICENSE files in the repository root for full details.
     --holonet-holo-beam: 255 74 74;
 }
 
-[data-testid="videoTile"][data-video-enabled="false"]
+[data-testid="videoTile"]:not([data-video-enabled="true"])
     > div:first-child:has(> [data-type]:not([data-style="translucent"])) {
     --holonet-holo-size: 50cqmin;
 }
 
-[data-testid="videoTile"][data-video-enabled="false"]
+[data-testid="videoTile"]:not([data-video-enabled="true"])
     > div:first-child:has(> div + [data-type]:not([data-style="translucent"])) {
     --holonet-holo-size: 38cqmin;
 }
 
 /* The cone of light, from the projector's lens up past the top of the avatar */
-[data-testid="videoTile"][data-video-enabled="false"]
+[data-testid="videoTile"]:not([data-video-enabled="true"])
     > div:first-child:has(> [data-type]:not([data-style="translucent"]))::before {
     content: "";
     position: absolute;
@@ -107,7 +107,7 @@ Please see LICENSE files in the repository root for full details.
 }
 
 /* The projector: a low two-tier puck with a lens on top and a band of lights on the front */
-[data-testid="videoTile"][data-video-enabled="false"]
+[data-testid="videoTile"]:not([data-video-enabled="true"])
     > div:first-child:has(> [data-type]:not([data-style="translucent"]))::after {
     content: "";
     position: absolute;
@@ -124,7 +124,9 @@ Please see LICENSE files in the repository root for full details.
 }
 
 /* The avatar itself: tinted the hologram colour, glowing, with scanlines and a flicker */
-[data-testid="videoTile"][data-video-enabled="false"] > div:first-child > [data-type]:not([data-style="translucent"]) {
+[data-testid="videoTile"]:not([data-video-enabled="true"])
+    > div:first-child
+    > [data-type]:not([data-style="translucent"]) {
     opacity: 0.86;
     filter: var(--holonet-holo-tint, url("#holonet-hologram-tint")) drop-shadow(0 0 1.5cqmin var(--holonet-holo-glow));
     animation:
@@ -133,14 +135,14 @@ Please see LICENSE files in the repository root for full details.
 }
 
 /* Letter avatars have dark backgrounds in Element Call's dark theme; brighten them so they still read as light */
-[data-testid="videoTile"][data-video-enabled="false"]
+[data-testid="videoTile"]:not([data-video-enabled="true"])
     > div:first-child
     > [data-type]:not([data-style="translucent"], :has(img)) {
     filter: var(--holonet-holo-boost, brightness(2.2)) var(--holonet-holo-tint, url("#holonet-hologram-tint"))
         drop-shadow(0 0 1.5cqmin var(--holonet-holo-glow));
 }
 
-[data-testid="videoTile"][data-video-enabled="false"]
+[data-testid="videoTile"]:not([data-video-enabled="true"])
     > div:first-child
     > [data-type]:not([data-style="translucent"])::after {
     content: "";
@@ -242,8 +244,8 @@ Please see LICENSE files in the repository root for full details.
 }
 
 @media (prefers-reduced-motion: reduce) {
-    [data-testid="videoTile"][data-video-enabled="false"] > div:first-child::before,
-    [data-testid="videoTile"][data-video-enabled="false"] > div:first-child > [data-type] {
+    [data-testid="videoTile"]:not([data-video-enabled="true"]) > div:first-child::before,
+    [data-testid="videoTile"]:not([data-video-enabled="true"]) > div:first-child > [data-type] {
         animation: none;
     }
 }
