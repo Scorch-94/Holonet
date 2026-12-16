@@ -1424,6 +1424,7 @@
         "busy": "Do not disturb",
         "deafen": "Deafen",
         "disconnect": "Disconnect",
+        "edit_profile": "Edit profile",
         "invisible": "Invisible",
         "label": "Your status and voice controls",
         "mute": "Mute",
@@ -1431,6 +1432,7 @@
         "online": "Online",
         "set_status": "Set status",
         "soundboard": "Soundboard",
+        "status_and_profile": "Set status or edit profile",
         "undeafen": "Undeafen",
         "unmute": "Unmute",
         "voice_connected": "Voice connected"

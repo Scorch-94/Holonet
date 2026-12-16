@@ -488,3 +488,15 @@
     flex-shrink: 0;
     margin-inline-end: var(--cpd-space-2x);
 }
+
+/* Holonet: line "Edit profile" up with the status badges above it (16px icon centred on the 12px badge column) */
+.mx_HolonetPresenceMenu
+    .mx_IconizedContextMenu_optionList
+    .mx_IconizedContextMenu_item
+    svg.mx_HolonetPresenceMenu_icon {
+    margin-inline-start: -2px;
+
+    & + .mx_IconizedContextMenu_label {
+        padding-left: 6px;
+    }
+}

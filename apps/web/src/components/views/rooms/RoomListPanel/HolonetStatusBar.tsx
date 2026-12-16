@@ -70,7 +70,8 @@ function useVoiceControls(controls: VoiceControls): { muted: boolean; deafened: 
 
 /**
  * Holonet: the bar at the bottom of the room list with your avatar, name and presence, plus buttons
- * to mute, deafen and open the soundboard. Clicking your name lets you pick your status. (Settings is the gear at the bottom of the space bar.) While you're in a call it also says which room you're connected
+ * to mute, deafen and open the soundboard. Clicking your name lets you pick your status or edit your profile.
+ * (Settings is the gear at the bottom of the space bar.) While you're in a call it also says which room you're connected
  * to, with a button to pick the colour of your hologram in calls and a button to leave.
  */
 export function HolonetStatusBar(): JSX.Element {
@@ -184,7 +185,7 @@ export function HolonetStatusBar(): JSX.Element {
                 <AccessibleButton
                     className="mx_HolonetStatusBar_profile"
                     onClick={() => setPresenceMenuOpen((open) => !open)}
-                    title={_t("holonet_status_bar|set_status")}
+                    title={_t("holonet_status_bar|status_and_profile")}
                     aria-haspopup="menu"
                     aria-expanded={presenceMenuOpen}
                 >

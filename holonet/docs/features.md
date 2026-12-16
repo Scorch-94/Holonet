@@ -70,6 +70,8 @@ A Discord-style layout, first built as a separate test app called Holocord and m
   account data (`cloud.trevors.holonet.presence`) so all your devices agree, and `Presence.ts` sends it instead of the
   activity-based presence. Do not disturb is MSC3026's busy presence and only appears when Synapse has
   `experimental_features: msc3026_enabled: true`; it is a status only and doesn't silence notifications.
+  The same menu has **Edit profile**, which opens Settings → Account (name, picture, shape, rotating pictures,
+  hologram colour).
   Files: `apps/web/src/holonet/presenceChoice.ts`, `HolonetPresenceMenu.tsx`.
 
 ## Animated (GIF) avatars
