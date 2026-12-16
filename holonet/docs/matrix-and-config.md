@@ -14,6 +14,7 @@ All are namespaced `cloud.trevors.holonet.*` (one legacy `cloud.trevors.holocord
 | `cloud.trevors.holonet.presence`         | account data                   | n/a        | `{ "presence": "online" \| "unavailable" \| "busy" \| "offline" }` | Per user                            | `holonet/presenceChoice.ts`    |
 | `cloud.trevors.holonet.help_section`     | account data                   | n/a        | `{ "section_created": true, "seeded_rooms": ["!id:server", ...] }` | Per user                            | `holonet/HelpSectionSeeder.ts` |
 | `cloud.trevors.holonet.avatar_rotation`  | account data                   | n/a        | `{ "pictures": [...], "interval_minutes": 30, "enabled", ... }`    | Per user                            | `holonet/avatarRotation.ts`    |
+| `cloud.trevors.holonet.hologram_colour`  | custom profile field           | n/a        | `"cyan"`, ..., `"clear"` (one of 12 ids; missing = theme colour)   | Each user's profile (public)        | `holonet/hologramColours.ts`   |
 
 Notes:
 

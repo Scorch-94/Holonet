@@ -41,39 +41,40 @@ Please see LICENSE files in the repository root for full details.
 
 ## Holonet-only files
 
-| Path                                                                                     | Purpose                                                                                       |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `holonet/config.json`                                                                    | The shipped `config.json`: homeserver, theme, Help rooms, branding, update URL, Holonet keys  |
-| `holonet/build.json`                                                                     | electron-builder variant: app id `cloud.trevors.holonet`, product name, `holonet://` protocol |
-| `holonet/icon/holonet-icon.svg`                                                          | Icon source (PNG/ICO renders live in `apps/web/res/vector-icons/` and `apps/desktop/build/`)  |
-| `holonet/server/**`                                                                      | Server setup. Ignored by the build workflow. See [servers.md](servers.md)                     |
-| `apps/web/src/holonet/HelpSectionSeeder.ts`                                              | Creates the Help section in each member's room list                                           |
-| `apps/web/src/holonet/UpdatePrompt.tsx`, `updatePrompt.ts`                               | Floating "Update ready" box (desktop)                                                         |
-| `apps/web/src/holonet/callBanner.ts`                                                     | Call banner state event: read, set, clear                                                     |
-| `apps/web/src/holonet/callParticipants.ts`                                               | Lists people in a room's call for the room list                                               |
-| `apps/web/src/holonet/voiceRooms.ts`                                                     | Voice room marker: `isVoiceRoom`, `setVoiceRoom`                                              |
-| `apps/web/src/holonet/memberGroups.ts`                                                   | Splits the member list into Online / Away / Offline                                           |
-| `apps/web/src/holonet/voiceControls.ts`                                                  | Mute / deafen state shared by the status bar and calls                                        |
-| `apps/web/src/holonet/callDock.ts`, `.../right_panel/HolonetCallDockSlot.tsx`            | Where the call window docks in the right sidebar                                              |
-| `apps/web/src/holonet/sounds.ts`                                                         | Soundboard sounds: list, add (link, file, YouTube), remove, play, permissions                 |
-| `apps/web/src/holonet/soundboardRoom.ts`                                                 | Finds, joins or creates the shared soundboard room                                            |
-| `apps/web/src/holonet/soundFavourites.ts`                                                | Starred sounds in account data                                                                |
-| `apps/web/src/holonet/injectSoundboard.ts`                                               | Build-time helper: adds the soundboard script to Element Call's `index.html`                  |
-| `apps/web/res/holonet/holonet-soundboard.js`                                             | Runs inside the Element Call page; mixes sounds into the mic track                            |
-| `apps/web/src/holonet/injectHologram.ts`                                                 | Build-time helper: links the hologram style and script into Element Call's `index.html`       |
-| `apps/web/res/holonet/holonet-hologram.{css,js}`                                         | Runs inside the Element Call page; projector and hologram look for camera-off avatars         |
-| `apps/web/src/components/views/rooms/RoomListPanel/HolonetStatusBar.tsx`                 | Bottom-left bar: presence, voice connected, mute, deafen, disconnect, soundboard button       |
-| `apps/web/src/components/views/rooms/RoomListPanel/HolonetSoundboardPanel.tsx`           | The soundboard panel                                                                          |
-| `apps/web/src/components/views/rooms/RoomListPanel/HolonetSoundboardIcon.tsx`            | Custom mixing-desk icon                                                                       |
-| `apps/web/src/components/views/avatars/PresenceBadge.tsx`                                | Presence badge drawn on avatar corners                                                        |
-| `apps/web/src/slash-commands/sound.tsx`, `voiceroom.ts`, `callbanner.ts`                 | `/sound`, `/voiceroom`, `/callbanner`                                                         |
-| `apps/web/res/css/holonet/*.pcss`                                                        | Timeline and update-prompt CSS                                                                |
-| `packages/shared-components/src/room-list/VirtualizedRoomListView/CallParticipantsView/` | View for call participants (and banner) under a room                                          |
-| `apps/desktop/src/holonet-update-feed.ts`                                                | Turns `update_base_url` into a Squirrel feed URL for GitHub Releases                          |
-| `.github/workflows/holonet-build.yml`                                                    | Build, test and release workflow                                                              |
-| `.github/workflows/holonet-release-notes.yml`                                            | Fills in notes on published releases from the changelog                                       |
-| `holonet/scripts/release_notes.py`                                                       | Reads one version's changelog section for a release page                                      |
-| `patches/@element-hq__element-call-{component,embedded}.patch`                           | Element Call patches: camera off on join, mic kept on (0.29 backport)                         |
+| Path                                                                                     | Purpose                                                                                           |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `holonet/config.json`                                                                    | The shipped `config.json`: homeserver, theme, Help rooms, branding, update URL, Holonet keys      |
+| `holonet/build.json`                                                                     | electron-builder variant: app id `cloud.trevors.holonet`, product name, `holonet://` protocol     |
+| `holonet/icon/holonet-icon.svg`                                                          | Icon source (PNG/ICO renders live in `apps/web/res/vector-icons/` and `apps/desktop/build/`)      |
+| `holonet/server/**`                                                                      | Server setup. Ignored by the build workflow. See [servers.md](servers.md)                         |
+| `apps/web/src/holonet/HelpSectionSeeder.ts`                                              | Creates the Help section in each member's room list                                               |
+| `apps/web/src/holonet/UpdatePrompt.tsx`, `updatePrompt.ts`                               | Floating "Update ready" box (desktop)                                                             |
+| `apps/web/src/holonet/callBanner.ts`                                                     | Call banner state event: read, set, clear                                                         |
+| `apps/web/src/holonet/callParticipants.ts`                                               | Lists people in a room's call for the room list                                                   |
+| `apps/web/src/holonet/voiceRooms.ts`                                                     | Voice room marker: `isVoiceRoom`, `setVoiceRoom`                                                  |
+| `apps/web/src/holonet/memberGroups.ts`                                                   | Splits the member list into Online / Away / Offline                                               |
+| `apps/web/src/holonet/voiceControls.ts`                                                  | Mute / deafen state shared by the status bar and calls                                            |
+| `apps/web/src/holonet/callDock.ts`, `.../right_panel/HolonetCallDockSlot.tsx`            | Where the call window docks in the right sidebar                                                  |
+| `apps/web/src/holonet/sounds.ts`                                                         | Soundboard sounds: list, add (link, file, YouTube), remove, play, permissions                     |
+| `apps/web/src/holonet/soundboardRoom.ts`                                                 | Finds, joins or creates the shared soundboard room                                                |
+| `apps/web/src/holonet/soundFavourites.ts`                                                | Starred sounds in account data                                                                    |
+| `apps/web/src/holonet/injectSoundboard.ts`                                               | Build-time helper: adds the soundboard script to Element Call's `index.html`                      |
+| `apps/web/res/holonet/holonet-soundboard.js`                                             | Runs inside the Element Call page; mixes sounds into the mic track                                |
+| `apps/web/src/holonet/injectHologram.ts`                                                 | Build-time helper: links the hologram style and script into Element Call's `index.html`           |
+| `apps/web/res/holonet/holonet-hologram.{css,js}`                                         | Runs inside the Element Call page; projector and hologram look for camera-off avatars             |
+| `apps/web/src/holonet/hologramColours.ts`                                                | Hologram colours: the palette, reading/saving the profile field, the bridge for the call page     |
+| `apps/web/src/components/views/rooms/RoomListPanel/HolonetStatusBar.tsx`                 | Bottom-left bar: presence, voice connected, hologram colour, mute, deafen, disconnect, soundboard |
+| `apps/web/src/components/views/rooms/RoomListPanel/HolonetSoundboardPanel.tsx`           | The soundboard panel                                                                              |
+| `apps/web/src/components/views/rooms/RoomListPanel/HolonetSoundboardIcon.tsx`            | Custom mixing-desk icon                                                                           |
+| `apps/web/src/components/views/avatars/PresenceBadge.tsx`                                | Presence badge drawn on avatar corners                                                            |
+| `apps/web/src/slash-commands/sound.tsx`, `voiceroom.ts`, `callbanner.ts`                 | `/sound`, `/voiceroom`, `/callbanner`                                                             |
+| `apps/web/res/css/holonet/*.pcss`                                                        | Timeline and update-prompt CSS                                                                    |
+| `packages/shared-components/src/room-list/VirtualizedRoomListView/CallParticipantsView/` | View for call participants (and banner) under a room                                              |
+| `apps/desktop/src/holonet-update-feed.ts`                                                | Turns `update_base_url` into a Squirrel feed URL for GitHub Releases                              |
+| `.github/workflows/holonet-build.yml`                                                    | Build, test and release workflow                                                                  |
+| `.github/workflows/holonet-release-notes.yml`                                            | Fills in notes on published releases from the changelog                                           |
+| `holonet/scripts/release_notes.py`                                                       | Reads one version's changelog section for a release page                                          |
+| `patches/@element-hq__element-call-{component,embedded}.patch`                           | Element Call patches: camera off on join, mic kept on (0.29 backport)                             |
 
 ## Upstream files Holonet changes
 
@@ -85,7 +86,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/settings/Settings.tsx`                                                               | `enableLegacyCallsVoip` and `showAvatarChanges` default `false`; `useCompactLayout` settable from config |
 | `apps/web/src/slash-commands/SlashCommands.tsx`                                                    | Registers `/callbanner`, `/voiceroom`, `/sound`                                                          |
 | `apps/web/src/components/structures/MatrixChat.tsx`                                                | Starts Help seeder, achievements and avatar rotation after first sync; mounts `UpdatePrompt`             |
-| `apps/web/src/components/views/settings/UserProfileSettings.tsx`                                   | Shows `HolonetAvatarRotation` under the profile picture                                                  |
+| `apps/web/src/components/views/settings/UserProfileSettings.tsx`                                   | Shows `HolonetAvatarRotation` and `HolonetHologramColour` under the profile picture                      |
 | `apps/web/src/toasts/UpdateToast.tsx`                                                              | Desktop "update downloaded" now shows the floating prompt instead of a toast                             |
 | `apps/web/src/components/structures/auth/Login.tsx`, `views/auth/PasswordLogin.tsx`                | One-step sign-in, signup URL                                                                             |
 | `apps/web/src/hooks/room/useRoomCall.ts`                                                           | Call buttons start a call immediately, Matrix calls first; shift-click opens the lobby                   |

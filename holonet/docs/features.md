@@ -137,6 +137,15 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   on Element Call's stable hooks (`data-testid="videoTile"`, `data-video-enabled`, the avatar's `data-type`), not on
   its hashed class names; the script adds the SVG tint filter and copies `data-holonet-theme` from the parent page.
   Check it still lines up when bumping Element Call.
+- **Hologram colours.** Everyone can pick their own hologram colour: twelve colours (one of them "clear": the picture
+  keeps its own colours, with a white beam, scanlines and flicker) or the theme's colour (the default). Pick it from
+  the swatch button in the status bar's voice row during a call, or in Settings → Account under the profile picture.
+  Saved in the user's profile as custom profile field `cloud.trevors.holonet.hologram_colour` (MSC4133 / Matrix
+  1.16 extended profiles; needs a Synapse that supports them, otherwise saving shows an error and everyone stays on
+  the theme colour). The Element Call page asks Holonet for each visible avatar's colour by user ID (the avatar's
+  `aria-label`) through `window.holonetHologramColours`, every 20 s and when someone joins; Holonet re-reads profiles
+  at most every 15 s and only ever answers with one of the fixed palette colours. Files: `holonet/hologramColours.ts`,
+  `RoomListPanel/HolonetHologramColourMenu.tsx`, `settings/HolonetHologramColour.tsx`, `res/holonet/holonet-hologram.js`.
 - **The call window is docked, not floating.** Where Element shows an ongoing call that isn't on screen in a draggable
   picture-in-picture window, Holonet puts it at the top of the right sidebar, above the panel's own content (room
   info, member list, threads, ...), full sidebar width. With the right panel closed, the room shows a call-only
