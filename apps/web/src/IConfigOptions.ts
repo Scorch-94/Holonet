@@ -65,6 +65,12 @@ export interface ConfigOptions extends WebConfigJson {
      * the user's homeserver.
      */
     holonet_soundboard_room?: string;
+
+    /**
+     * Holonet: KLIPY app key (from partner.klipy.com) for the GIF picker in the message composer. The GIF button is
+     * hidden when unset.
+     */
+    holonet_gif_api_key?: string;
 }
 
 /**

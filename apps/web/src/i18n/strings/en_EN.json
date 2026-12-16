@@ -1336,6 +1336,16 @@
         "upload_error": "Some pictures couldn't be uploaded.",
         "uploading": "Uploading…"
     },
+    "holonet_gifs": {
+        "button": "GIF",
+        "error": "Couldn't load GIFs. Check your connection and try again.",
+        "loading": "Loading GIFs…",
+        "no_results": "No GIFs found",
+        "powered_by": "Powered by KLIPY",
+        "search_placeholder": "Search KLIPY",
+        "send_failed_description": "The GIF couldn't be downloaded or sent. Please try again.",
+        "send_failed_title": "Couldn't send GIF"
+    },
     "holonet_hologram": {
         "button": "Hologram color: %(colour)s",
         "colour_blue": "Blue",

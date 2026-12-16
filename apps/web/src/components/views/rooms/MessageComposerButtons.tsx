@@ -12,6 +12,7 @@ import {
     type IEventRelation,
     type Room,
     type MatrixClient,
+    type MatrixEvent,
     THREAD_RELATION_TYPE,
     M_POLL_START,
 } from "matrix-js-sdk/src/matrix";
@@ -44,6 +45,8 @@ import { useSettingValue } from "../../../hooks/useSettings";
 import AccessibleButton, { type ButtonEvent } from "../elements/AccessibleButton";
 import { useScopedRoomContext } from "../../../contexts/ScopedRoomContext.tsx";
 import { useRoomUploadViewModel } from "../../../viewmodels/room/RoomUploadViewModel.tsx";
+// Holonet: GIF picker
+import { HolonetGifButton } from "./HolonetGifButton";
 
 interface IProps {
     addEmoji: (emoji: string) => boolean;
@@ -53,6 +56,8 @@ interface IProps {
     menuPosition?: MenuProps;
     onRecordStartEndClick: () => void;
     relation?: IEventRelation;
+    /** Holonet: message being replied to, so a GIF can be sent as a reply. */
+    replyToEvent?: MatrixEvent;
     setStickerPickerOpen: (isStickerPickerOpen: boolean) => void;
     showLocationButton: boolean;
     showPollsButton: boolean;
@@ -87,6 +92,7 @@ const MessageComposerButtons: React.FC<IProps> = (props: IProps) => {
             ) : (
                 emojiButton(props)
             ),
+            gifButton(props, room), // Holonet
         ];
         moreButtons = [
             // This a textual list of buttons, so we can't use the UploadButton here.
@@ -114,6 +120,7 @@ const MessageComposerButtons: React.FC<IProps> = (props: IProps) => {
             ) : (
                 emojiButton(props)
             ),
+            gifButton(props, room), // Holonet
             <UploadButton key="upload" vm={roomUploadVM} />,
         ];
         moreButtons = [
@@ -168,6 +175,19 @@ function emojiButton(props: IProps): ReactElement {
             addEmoji={props.addEmoji}
             menuPosition={props.menuPosition}
             className="mx_MessageComposer_button"
+        />
+    );
+}
+
+// Holonet: GIF picker button, hidden when no GIF API key is configured.
+function gifButton(props: IProps, room: Room): ReactElement {
+    return (
+        <HolonetGifButton
+            key="holonet_gif_button"
+            room={room}
+            relation={props.relation}
+            replyToEvent={props.replyToEvent}
+            menuPosition={props.menuPosition}
         />
     );
 }
