@@ -9,6 +9,11 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Profile
+- Rotating profile pictures: in Settings > Account, under your profile picture, add up to 20 pictures (GIFs work too)
+  and Holonet switches between them every 15 minutes, 30 minutes or hour. It changes while Holonet is open on any of
+  your devices.
+
 ### Timeline
 - Messages saying someone changed their profile picture are now hidden. Name changes, joins and leaves still show.
   Anyone who wants them back can turn on "Show avatar changes" in Settings > Preferences.

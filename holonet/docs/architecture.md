@@ -83,7 +83,8 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/IConfigOptions.ts`                                                                   | Adds the `holonet_*` config keys (typed, documented)                                                     |
 | `apps/web/src/settings/Settings.tsx`                                                               | `enableLegacyCallsVoip` and `showAvatarChanges` default `false`; `useCompactLayout` settable from config |
 | `apps/web/src/slash-commands/SlashCommands.tsx`                                                    | Registers `/callbanner`, `/voiceroom`, `/sound`                                                          |
-| `apps/web/src/components/structures/MatrixChat.tsx`                                                | Starts the Help section seeder after first sync; mounts `UpdatePrompt`                                   |
+| `apps/web/src/components/structures/MatrixChat.tsx`                                                | Starts Help seeder, achievements and avatar rotation after first sync; mounts `UpdatePrompt`             |
+| `apps/web/src/components/views/settings/UserProfileSettings.tsx`                                   | Shows `HolonetAvatarRotation` under the profile picture                                                  |
 | `apps/web/src/toasts/UpdateToast.tsx`                                                              | Desktop "update downloaded" now shows the floating prompt instead of a toast                             |
 | `apps/web/src/components/structures/auth/Login.tsx`, `views/auth/PasswordLogin.tsx`                | One-step sign-in, signup URL                                                                             |
 | `apps/web/src/hooks/room/useRoomCall.ts`                                                           | Call buttons start a call immediately, Matrix calls first; shift-click opens the lobby                   |

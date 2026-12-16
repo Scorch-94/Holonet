@@ -13,6 +13,7 @@ All are namespaced `cloud.trevors.holonet.*` (one legacy `cloud.trevors.holocord
 | `cloud.trevors.holonet.sound_favourites` | account data                   | n/a        | `{ "rooms": { "<roomId>": ["name", ...] } }`                       | Per user                            | `holonet/soundFavourites.ts`   |
 | `cloud.trevors.holonet.presence`         | account data                   | n/a        | `{ "presence": "online" \| "unavailable" \| "busy" \| "offline" }` | Per user                            | `holonet/presenceChoice.ts`    |
 | `cloud.trevors.holonet.help_section`     | account data                   | n/a        | `{ "section_created": true, "seeded_rooms": ["!id:server", ...] }` | Per user                            | `holonet/HelpSectionSeeder.ts` |
+| `cloud.trevors.holonet.avatar_rotation`  | account data                   | n/a        | `{ "pictures": [...], "interval_minutes": 30, "enabled", ... }`    | Per user                            | `holonet/avatarRotation.ts`    |
 
 Notes:
 
