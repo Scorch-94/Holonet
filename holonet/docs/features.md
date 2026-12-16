@@ -180,6 +180,15 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
 - Files: `apps/web/src/holonet/callParticipants.ts`, `callBanner.ts`, `slash-commands/callbanner.ts`,
   `RoomListItemViewModel.ts`, and the view `packages/shared-components/src/room-list/VirtualizedRoomListView/CallParticipantsView/`.
 
+## Room descriptions on hover
+
+- Hovering over a room in the room list (or focusing it with the keyboard) shows a bar to the right of it with what
+  the room is for. The text is the room's topic (`m.room.topic`, plain text, line breaks squashed), cut off after three
+  lines. Rooms with no topic show no bar. Screen readers hear it as the row's description while it is shown.
+- No new event types or settings: the description is edited wherever the topic is (room settings, `/topic`).
+- Files: `apps/web/src/holonet/roomDescription.ts`, `RoomListItemViewModel.ts` (`description` in the snapshot, updated
+  on topic changes) and `packages/shared-components/.../RoomListItemView/HolonetRoomDescriptionTooltip.tsx`.
+
 ## Status bar (mute, deafen)
 
 - Bottom-left of the room list: your avatar and presence, "Voice connected" + Disconnect when in a call, and buttons
