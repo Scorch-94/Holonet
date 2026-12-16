@@ -10,10 +10,20 @@ Versions are `2.<CI run number>.0`, so gaps between versions are normal (see
 
 ## Unreleased
 
+## 2.95.0 (2026-12-16)
+
 ### Profile
 - Fixed: saving how a picture is framed in its shape always failed with "Couldn't save that".
 - Fixed: a profile picture shape or framing someone changed could keep showing the old one until Holonet was
   reinstalled or its cache cleared.
+
+### Calls
+- The hologram color button in the voice bar is now a little projector casting a hologram, shown in your color.
+- Fixed: your hologram color could flip back to an older one, for example after your profile picture changed.
+
+### Status bar
+- Clicking your name in the status bar now also has **Edit profile**, which opens your profile settings (name,
+  picture, shape, rotating pictures, hologram color). Picking your online status there works as before.
 
 ## 2.89.0 (2026-12-16)
 
