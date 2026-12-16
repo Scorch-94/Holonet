@@ -60,6 +60,7 @@ import { startHelpSectionSeeder } from "../../holonet/HelpSectionSeeder";
 import { startAchievementWatcher } from "../../holonet/achievementWatcher";
 import { startAvatarRotation } from "../../holonet/avatarRotation";
 import { UpdatePrompt } from "../../holonet/UpdatePrompt";
+import { showWhatsNewIfUpdated } from "../../holonet/showWhatsNew";
 import { startAnyRegistrationFlow } from "../../Registration";
 import AutoDiscoveryUtils from "../../utils/AutoDiscoveryUtils";
 import { calculateRoomVia, makeRoomPermalink } from "../../utils/permalinks/Permalinks";
@@ -1837,6 +1838,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
 
         // Holonet: set up the Help section once the room list knows about the member's rooms
         void this.firstSyncPromise.promise.then(() => startHelpSectionSeeder(cli));
+        // Holonet: after an update, show what's new in this version
+        void this.firstSyncPromise.promise.then(() => showWhatsNewIfUpdated());
         // Holonet: show a toast when the achievements bot unlocks something for this person
         void this.firstSyncPromise.promise.then(() => {
             this.stopAchievementWatcher?.();
