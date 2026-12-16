@@ -9,6 +9,13 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Profile
+- Pick the shape of your profile picture in Settings > Account: circle, square, diamond, or a hexagon like the Holonet
+  logo. Everyone sees your picture in that shape everywhere it shows: the top-left menu, the status bar, the room and
+  member lists, messages, and calls.
+- Frame your profile picture inside its shape: drag it to move it and zoom in. Each of your rotating profile pictures
+  keeps its own framing; click one of them to frame it.
+
 ### Calls
 - Sound emojis: give a soundboard sound a picture and it shows up in the reaction menu in calls. Picking it plays the
   sound for everyone in the call and floats the picture up over the call for everyone using Holonet. Add the picture

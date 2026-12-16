@@ -39,6 +39,10 @@ import {
     setRotationEnabled,
     setRotationInterval,
 } from "../../../holonet/avatarRotation";
+// Holonet: each rotating picture can be framed on its own
+import { framingFor, framingStyle, isFramed, useAvatarStyle } from "../../../holonet/avatarStyle";
+import { openAvatarFramingDialog } from "../dialogs/HolonetAvatarFramingDialog";
+import { OwnProfileStore } from "../../../stores/OwnProfileStore";
 
 const intervalLabel = (minutes: RotationInterval): string =>
     minutes === 60
@@ -52,6 +56,7 @@ const intervalLabel = (minutes: RotationInterval): string =>
 export function HolonetAvatarRotation(): JSX.Element {
     const client = useMatrixClientContext();
     const rotation = readRotation(useAccountData<AvatarRotationContent>(client, AVATAR_ROTATION_EVENT_TYPE));
+    const style = useAvatarStyle(client, client.getSafeUserId());
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [uploading, setUploading] = useState(false);
     const [error, setError] = useState(false);
@@ -103,10 +108,24 @@ export function HolonetAvatarRotation(): JSX.Element {
                         className="mx_HolonetAvatarRotation_picture"
                         data-current={rotation.enabled && i === rotation.index}
                     >
-                        <img
-                            src={mediaFromMxc(mxc).getSquareThumbnailHttp(64) ?? undefined}
-                            alt={_t("holonet_avatar_rotation|picture_n", { n: i + 1 })}
-                        />
+                        <AccessibleButton
+                            className="mx_HolonetAvatarRotation_frame"
+                            title={_t("holonet_avatar_rotation|frame_n", { n: i + 1 })}
+                            data-holonet-shape={style.shape}
+                            data-holonet-framed={isFramed(framingFor(style, mxc)) || undefined}
+                            style={framingStyle(framingFor(style, mxc))}
+                            onClick={() =>
+                                void openAvatarFramingDialog(client, mxc, [
+                                    OwnProfileStore.instance.avatarMxc,
+                                    ...rotation.pictures,
+                                ])
+                            }
+                        >
+                            <img
+                                src={mediaFromMxc(mxc).getSquareThumbnailHttp(64) ?? undefined}
+                                alt={_t("holonet_avatar_rotation|picture_n", { n: i + 1 })}
+                            />
+                        </AccessibleButton>
                         <AccessibleButton
                             className="mx_HolonetAvatarRotation_remove"
                             title={_t("holonet_avatar_rotation|remove_n", { n: i + 1 })}

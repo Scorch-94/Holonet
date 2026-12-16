@@ -133,6 +133,8 @@ const BaseAvatar = (props: IProps): JSX.Element => {
             onClick={onClick}
             {...extraProps}
             {...otherProps}
+            // Holonet: marks a person's avatar so holonet/avatarStyle.ts can draw it in their shape and framing
+            data-holonet-user={idName?.startsWith("@") ? idName : undefined}
             data-testid="avatar-img"
         />
     );

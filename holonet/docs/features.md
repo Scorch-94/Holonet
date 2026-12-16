@@ -80,6 +80,25 @@ A Discord-style layout, first built as a separate test app called Holocord and m
   are a still first frame), falling back to the thumbnail if that fails.
 - Files: `MemberAvatar.tsx`, `UserInfoHeaderView.tsx`, `EventTileAvatarAdapter.tsx`.
 
+## Profile picture shape and framing
+
+- Settings > Account has a "Profile picture shape" block under the profile picture: circle (the default), square,
+  diamond or hexagon (pointy top and bottom, like the logo). "Adjust how your picture sits in the shape" opens a
+  dialog where you drag the picture and zoom it (1x to 3x). Each rotating picture has its own framing: click it in
+  the rotating pictures list.
+- Both are saved in one custom profile field, `cloud.trevors.holonet.avatar_style`, so everyone sees them. Framing is
+  keyed by the picture's `server/media id`; framing of pictures you no longer use is dropped when you save.
+- How it reaches every avatar: `startAvatarStyles` (started from `MatrixChat.tsx`) watches the page for avatars of
+  people (BaseAvatar marks them with `data-holonet-user`; Compound avatars in the shared components are labelled with
+  the user ID), looks up each person's style once (cached 10 minutes) and writes one `<style>` with a rule per person
+  and per framed picture (matched on the image URL). Values from profiles are checked: only the four shape ids and
+  clamped numbers end up in CSS.
+- Calls: the Element Call page asks `window.parent.holonetAvatarStyles.cssFor(userId)` from `holonet-hologram.js`, at
+  the same times it asks for hologram colours. There the framing is that of the person's current profile picture.
+- Needs custom profile fields on the server, like hologram colours; without them everyone stays a circle.
+- Files: `apps/web/src/holonet/avatarStyle.ts`, `components/views/settings/HolonetAvatarShape.tsx`,
+  `components/views/dialogs/HolonetAvatarFramingDialog.tsx`, `res/css/holonet/_HolonetAvatarShape.pcss`.
+
 ## Rotating profile pictures
 
 - Settings > Account has a "Rotating profile pictures" block under the profile picture: add up to 20 pictures, pick

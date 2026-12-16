@@ -1327,6 +1327,7 @@
         "enable": "Rotate profile pictures",
         "every_hour": "Every hour",
         "every_minutes": "Every %(minutes)s minutes",
+        "frame_n": "Frame picture %(n)s",
         "interval_label": "Change picture",
         "need_two": "Add at least 2 pictures to turn this on.",
         "picture_n": "Picture %(n)s",
@@ -1335,6 +1336,20 @@
         "title": "Rotating profile pictures",
         "upload_error": "Some pictures couldn't be uploaded.",
         "uploading": "Uploading…"
+    },
+    "holonet_avatar_shape": {
+        "adjust_framing": "Adjust how your picture sits in the shape",
+        "circle": "Circle",
+        "description": "Everyone sees your profile picture in this shape.",
+        "diamond": "Diamond",
+        "error": "Couldn't save that. Check your connection and try again.",
+        "framing_hint": "Drag the picture to move it and use the slider to zoom. Everyone sees it framed this way.",
+        "framing_title": "Frame your picture",
+        "hexagon": "Hexagon",
+        "reset": "Reset",
+        "square": "Square",
+        "title": "Profile picture shape",
+        "zoom": "Zoom"
     },
     "holonet_hologram": {
         "button": "Hologram color: %(colour)s",
