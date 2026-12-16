@@ -9,6 +9,10 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Calls
+- The room header's start-call button is a phone instead of a camera, and Matrix calls have just the one call button.
+- Calls start with your mic on: muting or deafening in one call no longer carries over to the next.
+
 ## 2.53.0 (2026-12-16)
 
 ### Themes
