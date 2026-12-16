@@ -18,6 +18,8 @@ export const SOUND_EVENT_TYPE = "cloud.trevors.holonet.sound";
 export interface SoundContent {
     /** mxc:// URL of the audio file */
     url?: string;
+    /** mxc:// URL of a picture: puts the sound in the call reaction menu as a sound emoji (see callReactions.ts) */
+    emoji?: string;
 }
 
 declare module "matrix-js-sdk/src/types" {
@@ -228,6 +230,7 @@ function checkNameFree(client: MatrixClient, roomId: string, key: string): void 
  *     homeserver.
  * @param startText - For YouTube links: where the clip starts, such as "1:23". Defaults to the link's own time.
  * @param secondsText - For YouTube links: how long the clip is, up to 15 seconds. Defaults to 10.
+ * @param emoji - mxc:// URL of a picture that makes the sound a sound emoji in calls (see callReactions.ts).
  * @throws UserFriendlyError when the name or file isn't usable.
  */
 export async function addSound(
@@ -237,6 +240,7 @@ export async function addSound(
     link: string,
     startText?: string,
     secondsText?: string,
+    emoji?: string,
 ): Promise<void> {
     // A link where the name should be means the name was left out: say so rather than "bad name"
     if (/^(https?|mxc):\/\//i.test(name.trim()))
@@ -245,7 +249,7 @@ export async function addSound(
     checkNameFree(client, roomId, key);
     const value = link.trim();
     if (value.startsWith("mxc://")) {
-        await client.sendStateEvent(roomId, SOUND_EVENT_TYPE, { url: value }, key);
+        await client.sendStateEvent(roomId, SOUND_EVENT_TYPE, { url: value, ...(emoji && { emoji }) }, key);
         return;
     }
     if (!value.startsWith("https://")) throw new UserFriendlyError("slash_command|holonet_sound|usage");
@@ -262,7 +266,7 @@ export async function addSound(
             throw new UserFriendlyError("slash_command|holonet_sound|download_failed", { cause });
         }
     }
-    await uploadSound(client, roomId, key, blob);
+    await uploadSound(client, roomId, key, blob, emoji);
 }
 
 /**
@@ -271,21 +275,34 @@ export async function addSound(
  * @param roomId - The room.
  * @param name - The sound's name.
  * @param file - The audio file.
+ * @param emoji - mxc:// URL of a picture that makes the sound a sound emoji in calls (see callReactions.ts).
  * @throws UserFriendlyError when the name or file isn't usable.
  */
-export async function addSoundFromFile(client: MatrixClient, roomId: string, name: string, file: Blob): Promise<void> {
+export async function addSoundFromFile(
+    client: MatrixClient,
+    roomId: string,
+    name: string,
+    file: Blob,
+    emoji?: string,
+): Promise<void> {
     const key = parseSoundName(name);
     checkNameFree(client, roomId, key);
-    await uploadSound(client, roomId, key, file);
+    await uploadSound(client, roomId, key, file, emoji);
 }
 
 /** Checks an audio file, uploads it to the homeserver and saves it as the room's sound called `key`. */
-async function uploadSound(client: MatrixClient, roomId: string, key: string, blob: Blob): Promise<void> {
+async function uploadSound(
+    client: MatrixClient,
+    roomId: string,
+    key: string,
+    blob: Blob,
+    emoji?: string,
+): Promise<void> {
     if (!blob.type.startsWith("audio/")) throw new UserFriendlyError("slash_command|holonet_sound|not_audio");
     if (blob.size > MAX_SOUND_BYTES) throw new UserFriendlyError("slash_command|holonet_sound|too_large");
 
     const { content_uri: url } = await client.uploadContent(blob, { type: blob.type });
-    await client.sendStateEvent(roomId, SOUND_EVENT_TYPE, { url }, key);
+    await client.sendStateEvent(roomId, SOUND_EVENT_TYPE, { url, ...(emoji && { emoji }) }, key);
 }
 
 /**
