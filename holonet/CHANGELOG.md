@@ -9,6 +9,8 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+## 2.73.0 (2026-12-16)
+
 ### Updates
 - After an update, Holonet opens a window showing what's new in that version. Close it with the X in the top
   right.
