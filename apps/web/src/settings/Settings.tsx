@@ -816,7 +816,8 @@ export const SETTINGS: Settings = {
     "showAvatarChanges": {
         supportedLevels: LEVELS_ROOM_SETTINGS_WITH_ROOM,
         displayName: _td("settings|show_avatar_changes"),
-        default: true,
+        // Holonet: profile picture changes are hidden by default (name changes still show)
+        default: false,
         invertedSettingName: "hideAvatarChanges",
     },
     "showDisplaynameChanges": {
