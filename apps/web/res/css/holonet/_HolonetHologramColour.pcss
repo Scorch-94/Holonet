@@ -6,10 +6,9 @@ Please see LICENSE files in the repository root for full details.
 */
 
 /*
- * Hologram colour swatches: in the status bar's voice row, its colour menu, and Settings > Account.
+ * Hologram colour swatches: in the status bar's colour menu and Settings > Account.
  * A ring with no fill stands for "the theme's colour".
  */
-.mx_HolonetStatusBar_hologram,
 .mx_HolonetHologramColourMenu_swatch,
 .mx_HolonetHologramColour_swatch {
     display: block;
@@ -32,20 +31,9 @@ Please see LICENSE files in the repository root for full details.
     }
 }
 
-.mx_HolonetStatusBar_hologram,
 .mx_HolonetHologramColourMenu_swatch {
     width: 16px;
     height: 16px;
-}
-
-/* The icon button's icon box is a positioned square; centre the swatch in it like an icon */
-.mx_HolonetStatusBar_hologram {
-    position: absolute;
-    inset: 0;
-    margin: auto;
-}
-
-.mx_HolonetHologramColourMenu_swatch {
     margin-inline-end: var(--cpd-space-2x);
 }
 

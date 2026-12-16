@@ -45,7 +45,8 @@ import {
     setHologramColour,
 } from "../../../../holonet/hologramColours";
 import { installCallReactionsBridge } from "../../../../holonet/callReactions";
-import { HologramSwatch, HolonetHologramColourMenu, hologramColourLabel } from "./HolonetHologramColourMenu";
+import { HolonetHologramColourMenu, hologramColourLabel } from "./HolonetHologramColourMenu";
+import { HolonetHologramIcon } from "./HolonetHologramIcon";
 import Modal from "../../../../Modal";
 import ErrorDialog from "../../dialogs/ErrorDialog";
 
@@ -164,7 +165,7 @@ export function HolonetStatusBar(): JSX.Element {
                                 aria-haspopup="menu"
                                 aria-expanded={hologramMenuOpen}
                             >
-                                <HologramSwatch id={ownHologram} className="mx_HolonetStatusBar_hologram" />
+                                <HolonetHologramIcon colour={ownHologram} />
                             </IconButton>
                         </Tooltip>
                     </div>
