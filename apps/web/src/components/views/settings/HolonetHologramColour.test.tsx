@@ -21,7 +21,7 @@ describe("<HolonetHologramColour />", () => {
 
     beforeEach(() => {
         clearHologramColourCache();
-        client.getExtendedProfileProperty = vi.fn().mockResolvedValue("purple");
+        client.getExtendedProfile = vi.fn().mockResolvedValue({ [HOLOGRAM_COLOUR_PROFILE_KEY]: "purple" });
         client.setExtendedProfileProperty = vi.fn().mockResolvedValue(undefined);
         client.deleteExtendedProfileProperty = vi.fn().mockResolvedValue(undefined);
     });

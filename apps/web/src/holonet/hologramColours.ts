@@ -91,7 +91,10 @@ export async function getHologramColour(client: MatrixClient, userId: string): P
     if (cached && Date.now() - cached.at < CACHE_MS) return cached.id;
     let id: HologramColourId | null = null;
     try {
-        id = hologramColour(await client.getExtendedProfileProperty(userId, HOLOGRAM_COLOUR_PROFILE_KEY))?.id ?? null;
+        // Not getExtendedProfileProperty: the SDK keeps the first value it reads in its store for good and doesn't
+        // update it when the profile changes, so a colour picked later would flip back to the old one.
+        const profile = await client.getExtendedProfile(userId);
+        id = hologramColour(profile[HOLOGRAM_COLOUR_PROFILE_KEY])?.id ?? null;
     } catch (e) {
         logger.debug("Couldn't read hologram colour", userId, e);
     }
