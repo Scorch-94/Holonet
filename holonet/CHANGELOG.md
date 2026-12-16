@@ -9,6 +9,13 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+## 2.53.0 (2026-12-16)
+
+### Themes
+- New optional **Holonet Broadcast** theme in Quick settings → Theme: cyan and sky-blue hologram lines on black, with
+  a broadcast grid, test-pattern rings, HUD corner brackets and Oxanium headings. The font ships with the app. (PR 24)
+
+### Releases
 - Release pages show what's new: the build workflow takes the notes when publishing, and a new "Holonet release
   notes" workflow fills in an existing release from this changelog. (PRs 22, 23)
 
