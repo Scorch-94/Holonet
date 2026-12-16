@@ -29,6 +29,7 @@ the version and date and start a new empty Unreleased section.
   Call bug; Holonet now includes Element's fix from Element Call 0.29.0.
 - When someone's camera is off in a call, their avatar becomes a flickering hologram over a small projector, in the
   theme's colour (cyan by default, purple with Kyber, red with Empire). The flicker stops if reduced motion is on.
+- The hologram's light beam now starts right at the projector's lens and spreads to the edges of the avatar.
 - The call window no longer floats over the app. When you're in a call and looking at another room (or the room's
   chat), the call sits at the top of the right sidebar with the room info, members and so on underneath it. If the
   sidebar is closed, a sidebar opens with just the call in it.

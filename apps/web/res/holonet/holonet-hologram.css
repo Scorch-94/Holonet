@@ -53,29 +53,38 @@ Please see LICENSE files in the repository root for full details.
     position: absolute;
     z-index: 2;
     left: 50%;
+    /*
+     * The beam starts at the lens (0.586 of the avatar size below its centre, matching the projector below) as wide
+     * as the lens ring, and spreads so its edges touch the sides of the avatar at its middle. Its sides point back
+     * to a spot just under the lens, 107.4% down the box, at 36.7deg either side of vertical.
+     */
     top: calc(50% - 0.55 * var(--holonet-holo-size));
-    width: calc(1.32 * var(--holonet-holo-size));
-    height: calc(1.17 * var(--holonet-holo-size));
+    width: calc(1.82 * var(--holonet-holo-size));
+    height: calc(1.136 * var(--holonet-holo-size));
     transform: translateX(-50%);
     pointer-events: none;
     background:
-        radial-gradient(ellipse 9% 4% at 50% 99%, #fff, rgb(var(--holonet-holo-beam) / 90%) 45%, transparent),
-        /* faint rays fanning out from the lens, kept inside the cone so none shows along its edges */
+        radial-gradient(ellipse 4.5% 3.5% at 50% 100%, #fff, rgb(var(--holonet-holo-beam) / 90%) 45%, transparent),
+        /* faint rays fanning out from under the lens, kept inside the cone so none shows along its edges */
         conic-gradient(
-            from -18deg at 50% 100%,
-            transparent 3deg,
-            rgb(var(--holonet-holo-beam) / 9%) 3deg 3.6deg,
-            transparent 9deg,
-            rgb(var(--holonet-holo-beam) / 9%) 9deg 9.6deg,
-            transparent 15deg,
-            rgb(var(--holonet-holo-beam) / 9%) 15deg 15.6deg,
-            transparent 21deg,
-            rgb(var(--holonet-holo-beam) / 9%) 21deg 21.6deg,
-            transparent 27deg,
-            rgb(var(--holonet-holo-beam) / 9%) 27deg 27.6deg,
-            transparent 33deg,
-            rgb(var(--holonet-holo-beam) / 9%) 33deg 33.6deg,
-            transparent 36.6deg
+            from -31deg at 50% 107.4%,
+            transparent 4deg,
+            rgb(var(--holonet-holo-beam) / 9%) 4deg 4.6deg,
+            transparent 11.5deg,
+            rgb(var(--holonet-holo-beam) / 9%) 11.5deg 12.1deg,
+            transparent 19deg,
+            rgb(var(--holonet-holo-beam) / 9%) 19deg 19.6deg,
+            transparent 26.5deg,
+            rgb(var(--holonet-holo-beam) / 9%) 26.5deg 27.1deg,
+            transparent 34deg,
+            rgb(var(--holonet-holo-beam) / 9%) 34deg 34.6deg,
+            transparent 41.5deg,
+            rgb(var(--holonet-holo-beam) / 9%) 41.5deg 42.1deg,
+            transparent 49deg,
+            rgb(var(--holonet-holo-beam) / 9%) 49deg 49.6deg,
+            transparent 56.5deg,
+            rgb(var(--holonet-holo-beam) / 9%) 56.5deg 57.1deg,
+            transparent 57.1deg
         ),
         linear-gradient(
             to top,
@@ -87,7 +96,7 @@ Please see LICENSE files in the repository root for full details.
         );
     /* The cone shape, faded out towards the top. A mask rather than clip-path: the two together leave a stray line. */
     mask-image:
-        conic-gradient(from -27.5deg at 50% 108%, transparent, #000 0.5deg 54.5deg, transparent 55deg),
+        conic-gradient(from -36.7deg at 50% 107.4%, transparent, #000 0.5deg 72.9deg, transparent 73.4deg),
         linear-gradient(to top, #000 55%, transparent);
     mask-composite: intersect;
     mix-blend-mode: screen;
