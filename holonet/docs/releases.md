@@ -1,7 +1,8 @@
 # Builds and releases
 
-Everything is done by one workflow: [`.github/workflows/holonet-build.yml`](../../.github/workflows/holonet-build.yml)
-("Holonet build").
+Builds and releases are done by [`.github/workflows/holonet-build.yml`](../../.github/workflows/holonet-build.yml)
+("Holonet build"). [`holonet-release-notes.yml`](../../.github/workflows/holonet-release-notes.yml) only updates the notes
+on releases that are already out.
 
 ## What the workflow does
 
@@ -48,14 +49,18 @@ Installed copies check `https://github.com/Scorch-94/Holonet/releases/latest/dow
 
 ## Release notes
 
-Put the feature notes (Markdown) in the run's **Release notes** box, or pass them as `release_notes` when
-dispatching from the API. The workflow puts them at the top of the release page, above the standard install text
-("Based on Element X… download Holonet-Setup…"). Left empty, the page has only the install text. Take the notes from
-[`holonet/CHANGELOG.md`](../CHANGELOG.md), then move that section's "Unreleased" heading to the new version.
+The release page starts with what's new, then the standard install text ("Based on Element X… download
+Holonet-Setup…"). What's new comes from the run's **Release notes** box (`release_notes` input) if filled in,
+otherwise from [`holonet/CHANGELOG.md`](../CHANGELOG.md): the new version's section, or else "Unreleased". So keep
+"Unreleased" up to date, and after releasing rename it to the version and date.
+
+To fill in or fix the notes of a release that's already out, update its changelog section, merge, then run the
+**Holonet release notes** workflow on `holonet` with the tag (or `all` for every Holonet release). It replaces only
+the notes part of the page. Both workflows use `holonet/scripts/release_notes.py` to read the changelog.
 
 ```sh
-gh api -X POST repos/Scorch-94/Holonet/actions/workflows/holonet-build.yml/dispatches \
-    -f ref=holonet -F 'inputs[publish_release]=true' -f "inputs[release_notes]=$(cat notes.md)"
+gh api -X POST repos/Scorch-94/Holonet/actions/workflows/holonet-release-notes.yml/dispatches \
+    -f ref=holonet -f 'inputs[tag]=all'
 ```
 
 ## Security review

@@ -68,6 +68,8 @@ Please see LICENSE files in the repository root for full details.
 | `packages/shared-components/src/room-list/VirtualizedRoomListView/CallParticipantsView/` | View for call participants (and banner) under a room                                          |
 | `apps/desktop/src/holonet-update-feed.ts`                                                | Turns `update_base_url` into a Squirrel feed URL for GitHub Releases                          |
 | `.github/workflows/holonet-build.yml`                                                    | Build, test and release workflow                                                              |
+| `.github/workflows/holonet-release-notes.yml`                                            | Fills in notes on published releases from the changelog                                       |
+| `holonet/scripts/release_notes.py`                                                       | Reads one version's changelog section for a release page                                      |
 | `patches/@element-hq__element-call-{component,embedded}.patch`                           | Element Call patches: camera off on join                                                      |
 
 ## Upstream files Holonet changes

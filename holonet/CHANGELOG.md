@@ -9,13 +9,26 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
-Merged into `holonet` after v2.38.0 (PRs 13–17).
+- Release pages show what's new: the build workflow takes the notes when publishing, and a new "Holonet release
+  notes" workflow fills in an existing release from this changelog. (PRs 22, 23)
+
+## 2.49.0 (2026-12-15)
 
 ### Themes
 - Two optional Star Wars themes in Quick settings → Theme: **Holonet Kyber** (deep space, purple kyber glow,
   lightsaber marker on the open room, Orbitron headings) and **Holonet Empire** (gunmetal hull plating, Imperial red,
-  Audiowide headings). Holonet Dark stays
-  the default.
+  Audiowide headings). Holonet Dark stays the default.
+  The heading fonts ship with the app.
+
+### Fixes
+- The CI type check passes again (it broke with the achievements change; the app was not affected). (PR 20)
+
+## 2.46.0 (2026-12-15)
+
+### Achievements
+- Earn badges for sending GIFs: GIF Rookie (5), GIF Enthusiast (20), GIF Slinger (100) and GIF Legend (500). See
+  them in **Settings → Achievements** and on anyone's profile; a toast appears when you unlock one. Needs the
+  achievements bot (`holonet/server/achievements-bot`) and `holonet_achievements_room`; hidden until then. (PR 19)
 
 ### Soundboard
 - One shared soundboard for the whole server, in the room `#soundboard:trevors.cloud` (or `holonet_soundboard_room`).
