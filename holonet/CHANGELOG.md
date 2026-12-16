@@ -9,6 +9,10 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Presence
+- Click your name in the status bar to set your status: Online (automatic), Away, Invisible, and Do not disturb when
+  the homeserver supports it. Your pick follows you to your other devices. (PR 31)
+
 ### Calls
 - When someone's camera is off in a call, their avatar becomes a flickering hologram over a small projector, in the
   theme's colour (cyan by default, purple with Kyber, red with Empire). The flicker stops if reduced motion is on.

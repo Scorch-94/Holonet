@@ -12,7 +12,7 @@ import React from "react";
 import { render, screen } from "test-utils-rtl";
 import { clientAndSDKContextRenderOptions, createTestClient, TestSDKContext } from "test-utils";
 import userEvent from "@testing-library/user-event";
-import { Room } from "matrix-js-sdk/src/matrix";
+import { MatrixEvent, Room } from "matrix-js-sdk/src/matrix";
 
 import { HolonetStatusBar } from "./HolonetStatusBar";
 import { findSoundboardRoom } from "../../../../holonet/soundboardRoom";
@@ -23,6 +23,13 @@ vi.mock("../../../../holonet/soundboardRoom", () => ({
     createSoundboardRoom: vi.fn(),
 }));
 import { VoiceControls } from "../../../../holonet/voiceControls";
+import { setPresenceChoice, supportsBusyPresence } from "../../../../holonet/presenceChoice";
+
+vi.mock("../../../../holonet/presenceChoice", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("../../../../holonet/presenceChoice")>()),
+    setPresenceChoice: vi.fn().mockResolvedValue(undefined),
+    supportsBusyPresence: vi.fn().mockResolvedValue(false),
+}));
 
 describe("<HolonetStatusBar />", () => {
     const client = createTestClient();
@@ -64,5 +71,33 @@ describe("<HolonetStatusBar />", () => {
     it("doesn't show the voice strip outside a call", () => {
         renderBar();
         expect(screen.queryByText("Voice connected")).not.toBeInTheDocument();
+    });
+
+    it("lets you pick your status from your name", async () => {
+        renderBar();
+        await userEvent.click(screen.getByRole("button", { name: "Set status" }));
+        expect(screen.getByRole("menuitemradio", { name: "Online" })).toHaveAttribute("aria-checked", "true");
+        expect(screen.queryByRole("menuitemradio", { name: "Do not disturb" })).not.toBeInTheDocument();
+
+        await userEvent.click(screen.getByRole("menuitemradio", { name: "Invisible" }));
+        expect(setPresenceChoice).toHaveBeenCalledWith(client, "offline");
+        expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    });
+
+    it("offers Do not disturb when the homeserver supports it", async () => {
+        vi.mocked(supportsBusyPresence).mockResolvedValue(true);
+        renderBar();
+        await userEvent.click(screen.getByRole("button", { name: "Set status" }));
+        expect(await screen.findByRole("menuitemradio", { name: "Do not disturb" })).toBeInTheDocument();
+    });
+
+    it("shows the status you picked", () => {
+        vi.mocked(client.getAccountData).mockImplementation((type) =>
+            type === "cloud.trevors.holonet.presence"
+                ? new MatrixEvent({ type, content: { presence: "unavailable" } })
+                : undefined,
+        );
+        renderBar();
+        expect(screen.getByText("Away")).toBeInTheDocument();
     });
 });

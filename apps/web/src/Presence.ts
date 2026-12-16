@@ -16,6 +16,7 @@ import dis from "./dispatcher/dispatcher";
 import Timer from "./utils/Timer";
 import { type ActionPayload } from "./dispatcher/payloads";
 import { Action } from "./dispatcher/actions.ts";
+import { presenceOverride } from "./holonet/presenceChoice";
 
 // Time in ms after that a user is considered as unavailable/away
 const UNAVAILABLE_TIME_MS = 3 * 60 * 1000; // 3 mins
@@ -74,6 +75,8 @@ class Presence {
      * @param {string} newState the new presence state (see PRESENCE enum)
      */
     private async setState(newState: SetPresence): Promise<void> {
+        // Holonet: a status picked in the status bar (Away, Do not disturb, Invisible) replaces the activity-based one
+        newState = presenceOverride(MatrixClientPeg.get()) ?? newState;
         if (newState === this.state) {
             return;
         }

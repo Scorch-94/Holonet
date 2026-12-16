@@ -29,6 +29,14 @@ import { CallStore } from "../../../../stores/CallStore";
 import ContextMenu, { alwaysAboveRightOf, ChevronFace } from "../../../structures/ContextMenu";
 import { HolonetSoundboardPanel } from "./HolonetSoundboardPanel";
 import { HolonetSoundboardIcon } from "./HolonetSoundboardIcon";
+import { HolonetPresenceMenu, presenceChoiceLabel } from "./HolonetPresenceMenu";
+import { useAccountData } from "../../../../hooks/useAccountData";
+import {
+    getPresenceChoice,
+    PRESENCE_CHOICE_EVENT_TYPE,
+    type PresenceChoiceContent,
+} from "../../../../holonet/presenceChoice";
+import AccessibleButton from "../../elements/AccessibleButton";
 
 /** Re-renders when the mute, deafen or call state changes. */
 function useVoiceControls(controls: VoiceControls): { muted: boolean; deafened: boolean; inCall: boolean } {
@@ -51,7 +59,7 @@ function useVoiceControls(controls: VoiceControls): { muted: boolean; deafened: 
 
 /**
  * Holonet: the bar at the bottom of the room list with your avatar, name and presence, plus buttons
- * to mute, deafen and open the soundboard. (Settings is the gear at the bottom of the space bar.) While you're in a call it also says which room you're connected
+ * to mute, deafen and open the soundboard. Clicking your name lets you pick your status. (Settings is the gear at the bottom of the space bar.) While you're in a call it also says which room you're connected
  * to, with a button to leave.
  */
 export function HolonetStatusBar(): JSX.Element {
@@ -71,7 +79,11 @@ export function HolonetStatusBar(): JSX.Element {
         () => OwnProfileStore.instance.getHttpAvatarUrl(64) ?? undefined,
     );
     const user = client.getUser(userId) ?? undefined;
-    const presence = toPresenceBadgeState(useEventEmitterState(user, UserEvent.Presence, () => user?.presence));
+    const livePresence = toPresenceBadgeState(useEventEmitterState(user, UserEvent.Presence, () => user?.presence));
+    // A status you picked shows straight away; automatic shows what the homeserver says
+    useAccountData<PresenceChoiceContent>(client, PRESENCE_CHOICE_EVENT_TYPE);
+    const choice = getPresenceChoice(client);
+    const presence = choice === "online" ? livePresence : choice;
 
     const callRoomId = inCall ? [...CallStore.instance.connectedCalls][0]?.roomId : undefined;
     const connectedRoom = callRoomId ? client.getRoom(callRoomId)?.name : undefined;
@@ -82,7 +94,12 @@ export function HolonetStatusBar(): JSX.Element {
     const toggleSoundboard = (): void => setSoundboardOpen((open) => !open);
     const soundboardLabel = _t("holonet_status_bar|soundboard");
 
-    const presenceLabel = presence ? _t(`holonet_status_bar|${presence === "unavailable" ? "away" : presence}`) : "";
+    const userRef = useRef<HTMLDivElement>(null);
+    const [presenceMenuOpen, setPresenceMenuOpen] = useState(false);
+
+    let presenceLabel = "";
+    if (choice !== "online") presenceLabel = presenceChoiceLabel(choice);
+    else if (presence) presenceLabel = _t(`holonet_status_bar|${presence === "unavailable" ? "away" : presence}`);
     const muteLabel = muted ? _t("holonet_status_bar|unmute") : _t("holonet_status_bar|mute");
     const deafenLabel = deafened ? _t("holonet_status_bar|undeafen") : _t("holonet_status_bar|deafen");
 
@@ -108,17 +125,25 @@ export function HolonetStatusBar(): JSX.Element {
                     </Tooltip>
                 </div>
             )}
-            <div className="mx_HolonetStatusBar_user">
-                <div className="mx_HolonetStatusBar_avatar">
-                    <BaseAvatar name={displayName} idName={userId} url={avatarUrl} size="32px" />
-                    {presence && <PresenceBadge state={presence} size={12} className="mx_HolonetStatusBar_presence" />}
-                </div>
-                <div className="mx_HolonetStatusBar_names">
-                    <span className="mx_HolonetStatusBar_name" title={userId}>
-                        {displayName}
-                    </span>
-                    <span className="mx_HolonetStatusBar_presenceText">{presenceLabel}</span>
-                </div>
+            <div className="mx_HolonetStatusBar_user" ref={userRef}>
+                <AccessibleButton
+                    className="mx_HolonetStatusBar_profile"
+                    onClick={() => setPresenceMenuOpen((open) => !open)}
+                    title={_t("holonet_status_bar|set_status")}
+                    aria-haspopup="menu"
+                    aria-expanded={presenceMenuOpen}
+                >
+                    <div className="mx_HolonetStatusBar_avatar">
+                        <BaseAvatar name={displayName} idName={userId} url={avatarUrl} size="32px" />
+                        {presence && (
+                            <PresenceBadge state={presence} size={12} className="mx_HolonetStatusBar_presence" />
+                        )}
+                    </div>
+                    <div className="mx_HolonetStatusBar_names">
+                        <span className="mx_HolonetStatusBar_name">{displayName}</span>
+                        <span className="mx_HolonetStatusBar_presenceText">{presenceLabel}</span>
+                    </div>
+                </AccessibleButton>
                 <div className="mx_HolonetStatusBar_buttons">
                     <Tooltip label={muteLabel}>
                         <IconButton
@@ -155,6 +180,14 @@ export function HolonetStatusBar(): JSX.Element {
                     </Tooltip>
                 </div>
             </div>
+            {presenceMenuOpen && userRef.current && (
+                <HolonetPresenceMenu
+                    client={client}
+                    current={choice}
+                    anchor={userRef.current}
+                    onFinished={() => setPresenceMenuOpen(false)}
+                />
+            )}
             {soundboardOpen && barRef.current && (
                 <ContextMenu
                     {...alwaysAboveRightOf(barRef.current.getBoundingClientRect(), ChevronFace.None, 8)}

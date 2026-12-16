@@ -62,6 +62,12 @@ A Discord-style layout, first built as a separate test app called Holocord and m
 - Only meaningful if Synapse has `presence: enabled: true`.
 - Files: `apps/web/src/components/views/avatars/PresenceBadge.tsx` (+ `.pcss`), used by `DecoratedRoomAvatarView.tsx`
   and `PresenceIconView.tsx`.
+- **Set status:** clicking your avatar and name in the status bar opens a picker: Online (automatic: online while
+  active, away after 3 idle minutes), Away, Do not disturb and Invisible (shows you as offline). The pick is saved in
+  account data (`cloud.trevors.holonet.presence`) so all your devices agree, and `Presence.ts` sends it instead of the
+  activity-based presence. Do not disturb is MSC3026's busy presence and only appears when Synapse has
+  `experimental_features: msc3026_enabled: true`; it is a status only and doesn't silence notifications.
+  Files: `apps/web/src/holonet/presenceChoice.ts`, `HolonetPresenceMenu.tsx`.
 
 ## Animated (GIF) avatars
 
