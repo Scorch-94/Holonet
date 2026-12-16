@@ -11,7 +11,6 @@ import { logger } from "matrix-js-sdk/src/logger";
 import { Text } from "@vector-im/compound-web";
 
 import { _t } from "../../../languageHandler";
-import { useMatrixClientContext } from "../../../contexts/MatrixClientContext";
 import { mediaFromMxc } from "../../../customisations/Media";
 import BaseDialog from "./BaseDialog";
 import DialogButtons from "../elements/DialogButtons";
@@ -33,6 +32,10 @@ import {
 const PREVIEW_SIZE = 240;
 
 interface Props {
+    /**
+     * The Matrix client. Passed in because dialogs open outside the app's React tree, where there's no client context.
+     */
+    client: MatrixClient;
     /** The picture to frame, as an `mxc://` URI. */
     mxc: string;
     /** The shape it's shown in. */
@@ -52,8 +55,14 @@ const round = (n: number): number => Math.round(n * 10) / 10;
  * Holonet: frame one of your profile pictures in its shape: drag to move it, use the slider to zoom.
  * Opened from Settings > Account, for your profile picture or any of your rotating pictures.
  */
-export function HolonetAvatarFramingDialog({ mxc, shape, framing: initial, keep, onFinished }: Props): JSX.Element {
-    const client = useMatrixClientContext();
+export function HolonetAvatarFramingDialog({
+    client,
+    mxc,
+    shape,
+    framing: initial,
+    keep,
+    onFinished,
+}: Props): JSX.Element {
     const [framing, setFraming] = useState<AvatarFraming>(initial);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState(false);
@@ -163,6 +172,7 @@ export async function openAvatarFramingDialog(
 ): Promise<void> {
     const style = await getAvatarStyle(client, client.getSafeUserId());
     Modal.createDialog(HolonetAvatarFramingDialog, {
+        client,
         mxc,
         shape: style.shape,
         framing: framingFor(style, mxc),

@@ -22,7 +22,7 @@ describe("<HolonetAvatarShape />", () => {
 
     beforeEach(() => {
         clearAvatarStyleCache();
-        client.getExtendedProfileProperty = vi.fn().mockResolvedValue({ shape: "diamond" });
+        client.getExtendedProfile = vi.fn().mockResolvedValue({ [AVATAR_STYLE_PROFILE_KEY]: { shape: "diamond" } });
         client.setExtendedProfileProperty = vi.fn().mockResolvedValue(undefined);
         client.deleteExtendedProfileProperty = vi.fn().mockResolvedValue(undefined);
     });

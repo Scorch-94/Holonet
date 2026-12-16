@@ -10,7 +10,7 @@ Please see LICENSE files in the repository root for full details.
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import React from "react";
 import { fireEvent, render, screen, waitFor } from "test-utils-rtl";
-import { createTestClient, withClientContextRenderOptions } from "test-utils";
+import { createTestClient } from "test-utils";
 import userEvent from "@testing-library/user-event";
 
 import { HolonetAvatarFramingDialog } from "./HolonetAvatarFramingDialog";
@@ -23,20 +23,21 @@ describe("<HolonetAvatarFramingDialog />", () => {
     beforeEach(() => {
         clearAvatarStyleCache();
         onFinished.mockReset();
-        client.getExtendedProfileProperty = vi.fn().mockResolvedValue({ shape: "hexagon" });
+        client.getExtendedProfile = vi.fn().mockResolvedValue({ [AVATAR_STYLE_PROFILE_KEY]: { shape: "hexagon" } });
         client.setExtendedProfileProperty = vi.fn().mockResolvedValue(undefined);
     });
 
     const renderDialog = () =>
         render(
+            // No client context, as in a real dialog: the client comes in as a prop.
             <HolonetAvatarFramingDialog
+                client={client}
                 mxc="mxc://example.org/pic"
                 shape="hexagon"
                 framing={DEFAULT_FRAMING}
                 keep={[]}
                 onFinished={onFinished}
             />,
-            withClientContextRenderOptions(client),
         );
 
     it("shows the picture in your shape and saves zoom and position", async () => {
