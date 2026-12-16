@@ -1,0 +1,79 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+/*
+ * Hologram colour swatches: in the status bar's voice row, its colour menu, and Settings > Account.
+ * A ring with no fill stands for "the theme's colour".
+ */
+.mx_HolonetStatusBar_hologram,
+.mx_HolonetHologramColourMenu_swatch,
+.mx_HolonetHologramColour_swatch {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 50%;
+    box-sizing: border-box;
+
+    /* Clear: the picture keeps its colours, so the swatch is a see-through glass disc */
+    &[data-clear] {
+        background: radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 13%), rgb(232 244 255 / 25%) !important;
+        border: var(--cpd-border-width-1) solid #e8f4ff;
+    }
+
+    &[data-theme-colour] {
+        background:
+            conic-gradient(#3fd2ff 0 25%, #b46bff 0 50%, #ff4a4a 0 75%, #3fd2ff 0) padding-box,
+            var(--cpd-color-bg-canvas-default) border-box;
+        border: var(--cpd-border-width-2) solid var(--cpd-color-bg-canvas-default);
+        outline: var(--cpd-border-width-1) solid var(--cpd-color-icon-secondary);
+    }
+}
+
+.mx_HolonetStatusBar_hologram,
+.mx_HolonetHologramColourMenu_swatch {
+    width: 16px;
+    height: 16px;
+}
+
+.mx_HolonetHologramColourMenu_swatch {
+    margin-inline-end: var(--cpd-space-2x);
+}
+
+/* Settings > Account, under the rotating profile pictures */
+.mx_HolonetHologramColour {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cpd-space-2x);
+
+    .mx_HolonetHologramColour_description {
+        color: var(--cpd-color-text-secondary);
+    }
+
+    .mx_HolonetHologramColour_error {
+        color: var(--cpd-color-text-critical-primary);
+    }
+
+    .mx_HolonetHologramColour_swatches {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--cpd-space-2x);
+    }
+
+    .mx_HolonetHologramColour_option {
+        padding: 3px;
+        border-radius: 50%;
+        border: var(--cpd-border-width-2) solid transparent;
+
+        &[aria-checked="true"] {
+            border-color: var(--cpd-color-border-interactive-primary);
+        }
+    }
+
+    .mx_HolonetHologramColour_swatch {
+        width: 28px;
+        height: 28px;
+    }
+}

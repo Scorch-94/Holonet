@@ -1336,6 +1336,26 @@
         "upload_error": "Some pictures couldn't be uploaded.",
         "uploading": "Uploading…"
     },
+    "holonet_hologram": {
+        "button": "Hologram colour: %(colour)s",
+        "colour_blue": "Blue",
+        "colour_clear": "Clear (full colour)",
+        "colour_cyan": "Cyan",
+        "colour_gold": "Gold",
+        "colour_green": "Green",
+        "colour_indigo": "Indigo",
+        "colour_lime": "Lime",
+        "colour_orange": "Orange",
+        "colour_pink": "Pink",
+        "colour_purple": "Purple",
+        "colour_red": "Red",
+        "colour_teal": "Teal",
+        "colour_theme": "Theme colour",
+        "error_description": "Your hologram colour couldn't be saved to your profile. Your server may not support it yet.",
+        "error_title": "Couldn't save hologram colour",
+        "pick_colour": "Hologram colour",
+        "settings_description": "The colour of your hologram when your camera is off in a call. Everyone in the call sees it."
+    },
     "holonet_soundboard": {
         "add": "Add sound",
         "add_title": "Add a sound",
