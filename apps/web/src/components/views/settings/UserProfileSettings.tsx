@@ -36,6 +36,7 @@ import SettingsStore from "../../../settings/SettingsStore.ts";
 // Holonet: rotating profile pictures
 import { HolonetAvatarRotation } from "./HolonetAvatarRotation";
 import { HolonetHologramColour } from "./HolonetHologramColour";
+import { HolonetAvatarShape } from "./HolonetAvatarShape";
 
 const SpinnerToast: React.FC<{ children?: ReactNode }> = ({ children }) => (
     <>
@@ -250,6 +251,8 @@ const UserProfileSettings: React.FC<UserProfileSettingsProps> = ({
                             : _t("settings|general|avatar_upload_error_text", { size: formatBytes(maxUploadSize) })}
                     </Alert>
                 )}
+                {/* Holonet: the shape and framing of your profile picture, saved in your profile */}
+                <HolonetAvatarShape avatarMxc={avatarURL} />
                 {/* Holonet: rotating profile pictures */}
                 {canSetAvatar && <HolonetAvatarRotation />}
                 {/* Holonet: your hologram colour in calls, saved in your profile */}
