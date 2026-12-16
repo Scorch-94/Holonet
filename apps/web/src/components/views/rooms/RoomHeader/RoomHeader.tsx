@@ -31,7 +31,7 @@ import { useRoomName } from "../../../../hooks/useRoomName.ts";
 import { RightPanelPhases } from "../../../../stores/right-panel/RightPanelStorePhases.ts";
 import { useRoomMemberCount, useRoomMembers } from "../../../../hooks/useRoomMembers.ts";
 import { _t } from "../../../../languageHandler";
-import { useRoomCall } from "../../../../hooks/room/useRoomCall";
+import { PlatformCallType, useRoomCall } from "../../../../hooks/room/useRoomCall";
 import { useDocumentPip } from "../../../../hooks/room/useDocumentPip";
 import { useRoomThreadNotifications } from "../../../../hooks/room/useRoomThreadNotifications.ts";
 import { useGlobalNotificationState } from "../../../../hooks/useGlobalNotificationState.ts";
@@ -143,9 +143,13 @@ function RoomHeaderButtons({ room, extraButtons }: { room: Room; extraButtons?: 
         </Tooltip>
     );
 
+    // Holonet: Matrix calls start with the camera off, so their call button shows a phone and there is
+    // only one of it (the voice call button would do the same). Legacy calls keep both buttons.
+    const startsMatrixCall = callOptions[0] === PlatformCallType.ElementCall;
+
     const videoCallIconWithTooltip = (
         <Tooltip label={videoCallDisabledReason ?? _t("voip|video_call")}>
-            <VideoCallIcon />
+            {startsMatrixCall ? <VoiceCallIcon /> : <VideoCallIcon />}
         </Tooltip>
     );
 
@@ -202,7 +206,7 @@ function RoomHeaderButtons({ room, extraButtons }: { room: Room; extraButtons?: 
         pipButton = undefined;
     }
 
-    if (!showVoiceCallButton) {
+    if (!showVoiceCallButton || (startsMatrixCall && videoCallButton === startVideoCallButton)) {
         voiceCallButton = undefined;
     }
 

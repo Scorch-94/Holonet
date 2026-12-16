@@ -108,6 +108,29 @@ describe("VoiceControls", () => {
         expect(onChange).toHaveBeenCalled();
     });
 
+    it("starts the next call unmuted after leaving a call muted", () => {
+        const first = makeCall(true);
+        store.connect(first);
+        // Element Call reporting the microphone off as it hangs up
+        first.emit(CallEvent.MicrophoneChanged, false);
+        expect(controls.muted).toBe(true);
+        store.connect();
+        expect(controls.muted).toBe(false);
+
+        const next = makeCall(true);
+        store.connect(next);
+        expect(next.setMicrophoneEnabled).not.toHaveBeenCalled();
+        expect(controls.microphoneOff).toBe(false);
+    });
+
+    it("starts the next call unmuted after leaving a call deafened", () => {
+        store.connect(makeCall(true));
+        controls.toggleDeafen();
+        store.connect();
+        expect(controls.deafened).toBe(false);
+        expect(controls.microphoneOff).toBe(false);
+    });
+
     it("reports whether you're in a call", () => {
         expect(controls.inCall).toBe(false);
         store.connect(makeCall());

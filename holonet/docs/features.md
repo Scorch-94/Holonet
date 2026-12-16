@@ -91,6 +91,9 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
 - **One-click join.** Call buttons and the Join button skip Element Call's lobby. **Shift-click** opens the lobby to
   pick devices first. Video rooms still show the lobby.
 - **Join button shows a phone icon** for an ongoing call, whatever kind of session it is.
+- **Start-call button shows a phone icon** too, and with Matrix calls there is only one call button (the voice call
+  button would do the same thing, since calls start with the camera off). With legacy calls turned on, the separate
+  voice and video buttons come back with their usual icons.
 - Maximise/minimise call uses expand/collapse arrows instead of a camera icon.
 - **Mic on, camera off on join**, always. Element Call has no option for this, so `calculateInitialMuteState` is
   patched in both `@element-hq/element-call-embedded` and `@element-hq/element-call-component` (pinned to **0.28.2** in
@@ -125,7 +128,8 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   for **Mute**, **Deafen** and the **Soundboard**. (The old settings gear here was replaced by the soundboard button.)
 - Mute turns your mic off. Deafen silences everyone else and also mutes your mic; undeafening turns the mic back on
   unless you had muted it yourself; pressing mute while deafened undoes both. Both can be set before joining, and a
-  call joined while muted/deafened starts that way.
+  call joined while muted/deafened starts that way. Leaving your last call clears both, so the next call starts with
+  the mic on (a mute from an earlier call, or Element Call reporting the mic off as it hangs up, doesn't carry over).
 - How: `models/Call.ts` now tracks Element Call's mic state and exposes `setMicrophoneEnabled` (via the widget API or
   the React embedding). Deafen silences the `audio`/`video` elements inside the same-origin Element Call iframe,
   re-checked periodically for people who join later.

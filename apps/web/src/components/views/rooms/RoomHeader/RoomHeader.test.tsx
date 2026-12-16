@@ -12,6 +12,7 @@ Please see LICENSE files in the repository root for full details.
 import { vi, describe, it, expect, beforeEach, afterEach, type Mocked } from "vitest";
 
 import React from "react";
+import VoiceCallIcon from "@vector-im/compound-design-tokens/assets/web/icons/voice-call-solid";
 import { CallType, type MatrixCall } from "matrix-js-sdk/src/webrtc/call";
 import {
     EventType,
@@ -235,14 +236,19 @@ describe("RoomHeader", () => {
         expect(setCardSpy).toHaveBeenCalledWith({ phase: RightPanelPhases.NotificationPanel });
     });
 
-    it("should show both call buttons in rooms smaller than 3 members", async () => {
+    // Holonet: Matrix calls start with the camera off, so there is one call button and it shows a phone
+    it("should show one phone call button for Matrix calls in rooms smaller than 3 members", async () => {
         mockRoomMembers(room, 2);
         render(<RoomHeader room={room} />, getWrapper());
 
-        const voiceButton = screen.getByRole("button", { name: "Voice call" });
-        const videoButton = screen.getByRole("button", { name: "Video call" });
-        expect(videoButton).toBeInTheDocument();
-        expect(voiceButton).toBeInTheDocument();
+        const callButton = screen.getByRole("button", { name: "Video call" });
+        expect(callButton).toBeInTheDocument();
+        expect(screen.queryByRole("button", { name: "Voice call" })).not.toBeInTheDocument();
+        expect(callButton.querySelector("path")?.getAttribute("d")).toBe(
+            render(<VoiceCallIcon />)
+                .container.querySelector("path")
+                ?.getAttribute("d"),
+        );
     });
 
     it("should not show voice call button in managed hybrid environments", async () => {
@@ -813,7 +819,8 @@ describe("RoomHeader", () => {
 
             const dispatcherSpy = vi.spyOn(dispatcher, "dispatch").mockImplementation(() => {});
             const placeCallSpy = vi.spyOn(SDKContextClass.instance.legacyCallHandler, "placeCall");
-            for (const name of ["Video call", "Voice call"]) {
+            // Holonet: Matrix calls have a single call button
+            for (const name of ["Video call"]) {
                 const button = screen.getByRole("button", { name });
                 expect(button).not.toHaveAttribute("aria-disabled", "true");
                 await user.click(button);
