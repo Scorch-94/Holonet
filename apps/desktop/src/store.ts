@@ -98,6 +98,8 @@ interface StoreData {
     safeStorageBackendMigrate?: boolean;
     /** whether to open the app at login minimised, only valid when app.openAtLogin is true */
     openAtLoginMinimised: boolean;
+    /** Holonet: the app's zoom level, set with Ctrl + scroll or the View menu */
+    holonetZoomLevel?: number;
 }
 
 /**
@@ -300,6 +302,10 @@ class Store extends ElectronStore<StoreData> {
                 enableContentProtection: {
                     type: "boolean",
                     default: false,
+                },
+                // Holonet: zoom level kept between restarts, see holonet-zoom.ts
+                holonetZoomLevel: {
+                    type: "number",
                 },
                 safeStorage: {
                     type: "object",
