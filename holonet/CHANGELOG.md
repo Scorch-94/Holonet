@@ -9,6 +9,10 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Soundboard
+- Sounds have a 3-second cooldown: after playing one, you wait 3 seconds before you can play another, so the
+  soundboard can't be spammed.
+
 ## 2.57.0 (2026-12-16)
 
 ### Look

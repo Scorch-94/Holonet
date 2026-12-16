@@ -7,13 +7,14 @@ Please see LICENSE files in the repository root for full details.
 
 // @vitest-environment happy-dom
 
-import { describe, it, expect, afterEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { type MatrixClient, type MatrixEvent, type Room } from "matrix-js-sdk/src/matrix";
 
 import { UserFriendlyError } from "../languageHandler";
 import SdkConfig from "../SdkConfig";
 import {
     MAX_SOUND_BYTES,
+    SOUND_COOLDOWN_MS,
     SOUND_EVENT_TYPE,
     addSound,
     addSoundFromFile,
@@ -328,6 +329,27 @@ describe("findCallSoundboard", () => {
 });
 
 describe("playSound", () => {
+    // The cooldown remembers the last play across tests, so each test starts well after the one before
+    let now = 1_000_000_000_000;
+    beforeEach(() => {
+        now += 60_000;
+        vi.useFakeTimers({ toFake: ["Date"], now });
+    });
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    /** Puts a ready soundboard in the call and a "horn" sound in the soundboard room. */
+    function setUpCall(): { soundboard: { play: ReturnType<typeof vi.fn> }; soundRoom: Room } {
+        vi.stubGlobal(
+            "fetch",
+            vi.fn().mockResolvedValue({ ok: true, arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)) }),
+        );
+        const soundboard = { isReady: () => true, play: vi.fn().mockResolvedValue(undefined) };
+        addCallIframe(ROOM_ID, soundboard);
+        return { soundboard, soundRoom: mkRoom({ horn: { url: "mxc://trevors.cloud/h" } }) };
+    }
+
     it("downloads the sound and plays it into the call", async () => {
         const data = new ArrayBuffer(8);
         vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, arrayBuffer: () => Promise.resolve(data) }));
@@ -350,5 +372,37 @@ describe("playSound", () => {
         await expect(
             playSound(mkClient(), mkRoom({ horn: { url: "mxc://trevors.cloud/h" } }), "horn", ROOM_ID),
         ).rejects.toBeInstanceOf(UserFriendlyError);
+    });
+
+    it("makes the user wait 3 seconds between sounds", async () => {
+        const { soundboard, soundRoom } = setUpCall();
+        await playSound(mkClient(), soundRoom, "horn", ROOM_ID);
+
+        vi.setSystemTime(now + 1200);
+        const error = await playSound(mkClient(), soundRoom, "horn", ROOM_ID).catch((e) => e);
+        expect(error).toBeInstanceOf(UserFriendlyError);
+        expect(error.message).toBe("Wait 2 seconds before playing another sound.");
+        expect(soundboard.play).toHaveBeenCalledTimes(1);
+
+        vi.setSystemTime(now + SOUND_COOLDOWN_MS);
+        await playSound(mkClient(), soundRoom, "horn", ROOM_ID);
+        expect(soundboard.play).toHaveBeenCalledTimes(2);
+    });
+
+    it("blocks a second sound while the first is still downloading", async () => {
+        const { soundboard, soundRoom } = setUpCall();
+        const first = playSound(mkClient(), soundRoom, "horn", ROOM_ID);
+        await expect(playSound(mkClient(), soundRoom, "horn", ROOM_ID)).rejects.toBeInstanceOf(UserFriendlyError);
+        await first;
+        expect(soundboard.play).toHaveBeenCalledTimes(1);
+    });
+
+    it("doesn't start the cooldown when the sound couldn't play", async () => {
+        const { soundboard, soundRoom } = setUpCall();
+        soundboard.play.mockRejectedValueOnce(new Error("no audio"));
+        await expect(playSound(mkClient(), soundRoom, "horn", ROOM_ID)).rejects.toBeInstanceOf(UserFriendlyError);
+
+        await playSound(mkClient(), soundRoom, "horn", ROOM_ID);
+        expect(soundboard.play).toHaveBeenCalledTimes(2);
     });
 });

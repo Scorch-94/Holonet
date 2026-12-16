@@ -162,6 +162,9 @@ One shared soundboard for the whole server. Sounds play **into the call**, so ev
     /sound remove <name>                              admins only
     ```
     Names: lowercase letters, digits, `-`, `_`, up to 32 characters. Sounds: max 2 MB, played for max 15 s.
+- **Cooldown:** after playing a sound, a user waits 3 s (`SOUND_COOLDOWN_MS` in `sounds.ts`) before they can play
+  another, from `/sound` or the panel; trying sooner says how long to wait. A sound that fails to play doesn't count.
+  It's enforced in the player's own client (sounds ride in their mic, so nobody else can check it).
 - **How playback works:** at build time `webpack.config.ts` copies `apps/web/res/holonet/holonet-soundboard.js` into
   the bundled Element Call page and adds a `<script>` at the top of its `<head>` (`injectSoundboard.ts`). That script
   wraps `getUserMedia` so the microphone track Element Call sends is a mix of the real mic and a soundboard channel.

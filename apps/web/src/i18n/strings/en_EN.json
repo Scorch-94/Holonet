@@ -3195,6 +3195,10 @@
             "bad_length": "A YouTube clip can be up to %(max)s seconds long.",
             "bad_name": "Sound names can only use lowercase letters, numbers, dashes and underscores (up to 32 characters).",
             "bad_time": "Give the start time like 1:23 or 83.",
+            "cooldown": {
+                "one": "Wait %(count)s second before playing another sound.",
+                "other": "Wait %(count)s seconds before playing another sound."
+            },
             "description": "Plays a sound from the soundboard into this room's call. Also: list, add <name> <link>, remove <name>.",
             "download_failed": "Couldn't download that sound. Try a direct link to the audio file.",
             "list_empty": "The soundboard has no sounds yet. Add one with /sound add <name> <link>.",

@@ -32,6 +32,12 @@ export const MAX_SOUND_BYTES = 2 * 1024 * 1024;
 /** Longest sound the call soundboard plays (see res/holonet/holonet-soundboard.js). */
 export const MAX_SOUND_SECONDS = 15;
 
+/** How long each user waits after playing a sound before they can play another, so the soundboard can't be spammed. */
+export const SOUND_COOLDOWN_MS = 3000;
+
+/** When this user last started playing a sound (Date.now()), for the cooldown. */
+let lastPlayedAt = -Infinity;
+
 /** Length of a YouTube clip when none is given. */
 export const DEFAULT_CLIP_SECONDS = 10;
 
@@ -349,7 +355,8 @@ export function findCallSoundboard(roomId: string, doc: Document = document): So
  * @param soundRoom - The room holding the sounds (the shared soundboard room).
  * @param name - The sound's name.
  * @param callRoomId - The room whose call to play into.
- * @throws UserFriendlyError when the sound doesn't exist, the user isn't in the call, or it can't play.
+ * @throws UserFriendlyError when the sound doesn't exist, the user isn't in the call, the user played a sound in the
+ *   last {@link SOUND_COOLDOWN_MS}, or it can't play.
  */
 export async function playSound(
     client: MatrixClient,
@@ -364,6 +371,19 @@ export async function playSound(
     const soundboard = findCallSoundboard(callRoomId);
     if (!soundboard) throw new UserFriendlyError("slash_command|holonet_sound|not_in_call");
 
+    // The cooldown is per user: it covers both /sound and the panel, and starts when a sound starts. It's counted
+    // before the download so quick repeated clicks can't slip through, and given back if the sound doesn't play.
+    const now = Date.now();
+    const waitMs = lastPlayedAt + SOUND_COOLDOWN_MS - now;
+    if (waitMs > 0) {
+        throw new UserFriendlyError("slash_command|holonet_sound|cooldown", {
+            count: Math.ceil(waitMs / 1000),
+            cause: undefined,
+        });
+    }
+    const previous = lastPlayedAt;
+    lastPlayedAt = now;
+
     try {
         const url = mediaFromMxc(mxc, client).srcHttp;
         if (!url) throw new Error("No download URL");
@@ -371,6 +391,7 @@ export async function playSound(
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         await soundboard.play(await response.arrayBuffer());
     } catch (cause) {
+        lastPlayedAt = previous;
         throw new UserFriendlyError("slash_command|holonet_sound|play_failed", { cause });
     }
 }
