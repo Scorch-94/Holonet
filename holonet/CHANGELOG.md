@@ -10,6 +10,11 @@ Versions are `2.<CI run number>.0`, so gaps between versions are normal (see
 
 ## Unreleased
 
+### Profile
+- Fixed: saving how a picture is framed in its shape always failed with "Couldn't save that".
+- Fixed: a profile picture shape or framing someone changed could keep showing the old one until Holonet was
+  reinstalled or its cache cleared.
+
 ## 2.89.0 (2026-12-16)
 
 ### Profile
