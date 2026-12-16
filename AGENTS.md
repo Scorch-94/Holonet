@@ -23,8 +23,11 @@ Element's guidance and still applies, except where this section says otherwise.
 - New Holonet files use the `Copyright <year> Holonet contributors` / `AGPL-3.0-only OR GPL-3.0-only` header, not
   Element's.
 - Holonet CI runs only the tests listed in [`holonet/docs/development.md`](./holonet/docs/development.md); run those.
-- Add a line to [`holonet/CHANGELOG.md`](./holonet/CHANGELOG.md) under "Unreleased" for every user-visible change, and
-  update `holonet/docs/` when behaviour, config or event types change. Leave the root `CHANGELOG.md` alone.
+- For every user-visible change, add a **new file** in [`holonet/changelog.d/`](./holonet/changelog.d/README.md)
+  (such as `avatar-shapes.md`, with a `###` group heading and bullets). Don't edit `holonet/CHANGELOG.md` in feature
+  PRs: parallel PRs adding lines under "Unreleased" always conflict. The entry files count as "Unreleased" for the
+  release page and the in-app "What's new" window, and are folded into the changelog when a release is recorded.
+  Update `holonet/docs/` when behaviour, config or event types change. Leave the root `CHANGELOG.md` alone.
 - Releases need a security review and the owner's go-ahead first: see
   [`holonet/docs/releases.md`](./holonet/docs/releases.md).
 - Never commit secrets (passwords, access tokens, `.env` files) — this repository is public.

@@ -50,6 +50,7 @@ Please see LICENSE files in the repository root for full details.
 | `apps/web/src/holonet/HelpSectionSeeder.ts`                                              | Creates the Help section in each member's room list                                               |
 | `apps/web/src/holonet/UpdatePrompt.tsx`, `updatePrompt.ts`                               | Floating "Update ready" box (desktop)                                                             |
 | `apps/web/src/holonet/whatsNew.ts`, `WhatsNewDialog.tsx`, `showWhatsNew.ts`              | "What's new" window after an update, from the bundled `holonet/CHANGELOG.md`                      |
+| `apps/web/src/holonet/changelogEntries.ts`, `readChangelog.ts`                           | Folds `holonet/changelog.d/` entry files into the changelog at build time                         |
 | `apps/web/src/holonet/callBanner.ts`                                                     | Call banner state event: read, set, clear                                                         |
 | `apps/web/src/holonet/roomDescription.ts`                                                | Room description (plain topic) shown in the bar beside a hovered room                             |
 | `apps/web/src/holonet/callParticipants.ts`                                               | Lists people in a room's call for the room list                                                   |
@@ -80,7 +81,7 @@ Please see LICENSE files in the repository root for full details.
 | `apps/desktop/src/holonet-app-user-model-id.ts`                                          | Windows taskbar ID that matches the Squirrel shortcuts, so a pinned icon works                    |
 | `.github/workflows/holonet-build.yml`                                                    | Build, test and release workflow                                                                  |
 | `.github/workflows/holonet-release-notes.yml`                                            | Fills in notes on published releases from the changelog                                           |
-| `holonet/scripts/release_notes.py`                                                       | Reads one version's changelog section for a release page                                          |
+| `holonet/scripts/release_notes.py`                                                       | Reads a version's changelog section (with `changelog.d/`); `--collect` records a release          |
 | `patches/@element-hq__element-call-{component,embedded}.patch`                           | Element Call patches: camera off on join, mic kept on (0.29 backport)                             |
 
 ## Upstream files Holonet changes
@@ -115,6 +116,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/components/structures/RightPanel.tsx`                                                | Renders `HolonetCallDockSlot` above the panel's card                                                     |
 | `apps/web/src/components/structures/RoomView.tsx`                                                  | Shows a call-only sidebar when the right panel is closed and a call needs docking                        |
 | `apps/web/webpack.config.ts`                                                                       | Injects the soundboard, hologram and sound emoji files into the bundled Element Call page                |
+| `apps/web/webpack.config.ts`, `vitest.config.ts`                                                   | Define `__HOLONET_CHANGELOG__` (changelog with `changelog.d/`) for "What's new"                          |
 | `apps/web/res/css/**`                                                                              | Holonet layout styles (room list, member list, presence)                                                 |
 | `apps/web/src/i18n/strings/en_EN.json`                                                             | Holonet strings (English only)                                                                           |
 | `apps/desktop/src/updater.ts`                                                                      | Uses `getWindowsFeedUrl`                                                                                 |
