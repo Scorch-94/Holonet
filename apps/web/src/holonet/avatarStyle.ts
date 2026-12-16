@@ -270,7 +270,9 @@ export async function getAvatarStyle(client: MatrixClient, userId: string, fresh
     const lookup = (async (): Promise<AvatarStyle> => {
         let style = DEFAULT_STYLE;
         try {
-            style = readAvatarStyle(await client.getExtendedProfileProperty(userId, AVATAR_STYLE_PROFILE_KEY));
+            // The whole profile, not getExtendedProfileProperty: that answers from the SDK's profile cache, which keeps
+            // the first value it saw and isn't updated when a field changes, so changes would never show.
+            style = readAvatarStyle((await client.getExtendedProfile(userId))[AVATAR_STYLE_PROFILE_KEY]);
         } catch (e) {
             // Most often a 404: they never set a style.
             logger.debug("Couldn't read avatar style", userId, e);

@@ -35,9 +35,11 @@ const ME = "@me:example.org";
 function makeClient(profile: Record<string, unknown> = {}, avatars: Record<string, string> = {}): MatrixClient {
     return {
         getSafeUserId: () => ME,
-        getExtendedProfileProperty: vi.fn(async (userId: string, key: string) => {
-            if (key !== AVATAR_STYLE_PROFILE_KEY || !(userId in profile)) throw new Error("M_NOT_FOUND");
-            return profile[userId];
+        getExtendedProfile: vi.fn(async (userId: string) =>
+            userId in profile ? { displayname: "Someone", [AVATAR_STYLE_PROFILE_KEY]: profile[userId] } : {},
+        ),
+        getExtendedProfileProperty: vi.fn(async () => {
+            throw new Error("Answers from a stale cache; shouldn't be used");
         }),
         setExtendedProfileProperty: vi.fn(async (key: string, value: unknown) => {
             profile[ME] = value;
@@ -99,11 +101,19 @@ describe("avatarStyle", () => {
             expect(one.shape).toBe("diamond");
             expect(two.shape).toBe("diamond");
             expect(await getAvatarStyle(client, "@a:example.org")).toBe(one);
-            expect(client.getExtendedProfileProperty).toHaveBeenCalledTimes(1);
+            expect(client.getExtendedProfile).toHaveBeenCalledTimes(1);
         });
 
         it("treats a missing field as a plain circle", async () => {
             expect(await getAvatarStyle(makeClient(), "@a:example.org")).toEqual({ shape: "circle", framing: {} });
+        });
+
+        it("sees a change made elsewhere once the cached answer is old", async () => {
+            const profile: Record<string, unknown> = { "@a:example.org": { shape: "square" } };
+            const client = makeClient(profile);
+            expect((await getAvatarStyle(client, "@a:example.org")).shape).toBe("square");
+            profile["@a:example.org"] = { shape: "hexagon" };
+            expect((await getAvatarStyle(client, "@a:example.org", true)).shape).toBe("hexagon");
         });
 
         it("saves your shape without losing your framing", async () => {

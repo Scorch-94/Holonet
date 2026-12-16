@@ -17,7 +17,7 @@ import userEvent from "@testing-library/user-event";
 import { HolonetAvatarRotation } from "./HolonetAvatarRotation";
 import MatrixClientContext from "../../../contexts/MatrixClientContext";
 import { AVATAR_ROTATION_EVENT_TYPE, type AvatarRotationContent } from "../../../holonet/avatarRotation";
-import { clearAvatarStyleCache } from "../../../holonet/avatarStyle";
+import { AVATAR_STYLE_PROFILE_KEY, clearAvatarStyleCache } from "../../../holonet/avatarStyle";
 import Modal from "../../../Modal";
 
 describe("HolonetAvatarRotation", () => {
@@ -102,9 +102,11 @@ describe("HolonetAvatarRotation", () => {
 
     it("shows each picture in your shape and framing, and opens the framing dialog for it", async () => {
         clearAvatarStyleCache();
-        client.getExtendedProfileProperty = vi.fn().mockResolvedValue({
-            shape: "hexagon",
-            framing: { "example.org/b": { x: 20, y: 30, zoom: 2 } },
+        client.getExtendedProfile = vi.fn().mockResolvedValue({
+            [AVATAR_STYLE_PROFILE_KEY]: {
+                shape: "hexagon",
+                framing: { "example.org/b": { x: 20, y: 30, zoom: 2 } },
+            },
         });
         const spy = vi.spyOn(Modal, "createDialog").mockReturnValue({} as ReturnType<typeof Modal.createDialog>);
         setStored({ pictures: ["mxc://example.org/a", "mxc://example.org/b"], interval_minutes: 30, enabled: false });
