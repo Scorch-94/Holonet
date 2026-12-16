@@ -15,6 +15,7 @@ describe("isHolonetThemeStyle", () => {
     it("accepts styles that have CSS", () => {
         expect(isHolonetThemeStyle("kyber")).toBe(true);
         expect(isHolonetThemeStyle("empire")).toBe(true);
+        expect(isHolonetThemeStyle("broadcast")).toBe(true);
     });
 
     it("rejects anything else", () => {
