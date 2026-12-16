@@ -6,7 +6,7 @@
  */
 
 import React, { type ComponentType, type SVGAttributes } from "react";
-import { VideoCallSolidIcon, VoiceCallSolidIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
+import { VoiceCallSolidIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
 
 import { CallType } from "../../../common";
 
@@ -34,8 +34,8 @@ interface Props extends SVGAttributes<SVGGElement> {
  */
 export const Icon: ComponentType<Props> = ({ callType, classNames, height, width, ...rest }: Props) => {
     switch (callType) {
+        // Holonet: every call shows a phone, whatever its type
         case CallType.Video:
-            return <VideoCallSolidIcon className={classNames} width={width} height={height} {...rest} />;
         case CallType.Voice:
             return <VoiceCallSolidIcon className={classNames} width={width} height={height} {...rest} />;
     }

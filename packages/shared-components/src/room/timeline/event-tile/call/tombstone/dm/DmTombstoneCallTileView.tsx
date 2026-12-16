@@ -6,12 +6,7 @@
  */
 
 import React from "react";
-import {
-    VideoCallSolidIcon,
-    VideoCallDeclinedSolidIcon,
-    VoiceCallDeclinedSolidIcon,
-    VoiceCallSolidIcon,
-} from "@vector-im/compound-design-tokens/assets/web/icons";
+import { VoiceCallDeclinedSolidIcon, VoiceCallSolidIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
 import classnames from "classnames";
 
 import { useViewModel, type ViewModel } from "../../../../../../core/viewmodel";
@@ -50,11 +45,10 @@ export interface DmTombstoneCallTileViewProps {
 }
 
 function getIcon(type: CallType, isCallDeclined: boolean): React.ReactNode {
-    const VideoIcon = isCallDeclined ? VideoCallDeclinedSolidIcon : VideoCallSolidIcon;
+    // Holonet: every call shows a phone, whatever its type
     const VoiceIcon = isCallDeclined ? VoiceCallDeclinedSolidIcon : VoiceCallSolidIcon;
     switch (type) {
         case CallType.Video:
-            return <VideoIcon className={styles.icon} width={20} height={20} />;
         case CallType.Voice:
             return <VoiceIcon className={styles.icon} width={20} height={20} />;
     }

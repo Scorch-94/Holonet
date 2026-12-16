@@ -10,7 +10,6 @@ import {
     MentionIcon,
     ErrorSolidIcon,
     NotificationsOffSolidIcon,
-    VideoCallSolidIcon,
     EmailSolidIcon,
     VoiceCallSolidIcon,
 } from "@vector-im/compound-design-tokens/assets/web/icons";
@@ -74,12 +73,8 @@ export const NotificationDecoration: React.FC<NotificationDecorationProps> = ({
             {isUnsentMessage && (
                 <ErrorSolidIcon width="20px" height="20px" fill="var(--cpd-color-icon-critical-primary)" />
             )}
-            {callType === "video" && (
-                <VideoCallSolidIcon width="20px" height="20px" fill="var(--cpd-color-icon-accent-primary)" />
-            )}
-            {callType === "voice" && (
-                <VoiceCallSolidIcon width="20px" height="20px" fill="var(--cpd-color-icon-accent-primary)" />
-            )}
+            {/* Holonet: every call shows a phone, whatever its type */}
+            {callType && <VoiceCallSolidIcon width="20px" height="20px" fill="var(--cpd-color-icon-accent-primary)" />}
             {invited && <EmailSolidIcon width="20px" height="20px" fill="var(--cpd-color-icon-accent-primary)" />}
             {isMention && <MentionIcon width="20px" height="20px" fill="var(--cpd-color-icon-accent-primary)" />}
             {(isMention || isNotification) && <UnreadCounter count={count || null} />}

@@ -8,7 +8,7 @@ Please see LICENSE files in the repository root for full details.
 
 import React, { type FC } from "react";
 import classNames from "classnames";
-import { GroupIcon, VideoCallSolidIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
+import { GroupIcon, VoiceCallSolidIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
 
 import { _t } from "../../../languageHandler";
 
@@ -28,7 +28,8 @@ export const LiveContentSummary: FC<Props> = ({ text, active, participantCount }
                 mx_LiveContentSummary_text_active: active,
             })}
         >
-            <VideoCallSolidIcon />
+            {/* Holonet: calls show a phone */}
+            <VoiceCallSolidIcon />
             {text}
         </span>
         {participantCount > 0 && (

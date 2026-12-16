@@ -33,7 +33,6 @@ import {
     CheckIcon,
     CloseIcon,
     ExpandIcon,
-    VideoCallSolidIcon,
     VoiceCallSolidIcon,
 } from "@vector-im/compound-design-tokens/assets/web/icons";
 import { AvatarWithDetails } from "@element-hq/web-shared-components";
@@ -325,7 +324,7 @@ export function IncomingCallToast({ notificationEvent, toastKey }: Props): JSX.E
         iconLabel = _t("voip|voice_call");
     } else {
         title ??= _t("voip|video_call_incoming");
-        Icon = VideoCallSolidIcon;
+        Icon = VoiceCallSolidIcon; // Holonet: every call shows a phone
         iconLabel = _t("voip|video_call");
     }
 
