@@ -9,6 +9,11 @@ the version and date and start a new empty Unreleased section.
 
 ## Unreleased
 
+### Calls
+- Sound emojis: give a soundboard sound a picture and it shows up in the reaction menu in calls. Picking it plays the
+  sound for everyone in the call and floats the picture up over the call for everyone using Holonet. Add the picture
+  when adding a sound, or with the smiley button next to a sound you added (admins can do it for any sound).
+
 ## 2.81.0 (2026-12-16)
 
 ### Desktop
