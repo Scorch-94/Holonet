@@ -47,6 +47,7 @@ Other Holonet tests outside `apps/web/src/holonet/` that are worth running when 
 
 - `apps/web/src/components/views/rooms/RoomListPanel/HolonetStatusBar.test.tsx`, `HolonetSoundboardPanel.test.tsx`
 - `apps/web/src/slash-commands/sound.test.ts`
+- `apps/web/src/components/views/settings/HolonetAvatarRotation.test.tsx`, `UserProfileSettings.test.tsx`
 - `apps/web/src/components/structures/auth/Login.test.tsx`
 - `apps/web/src/components/views/rooms/RoomHeader/RoomHeader.test.tsx`, `apps/web/src/hooks/useRoomCall.test.ts`
 - `apps/web/src/components/views/avatars/PresenceBadge.test.tsx`, `MemberAvatar.test.tsx`

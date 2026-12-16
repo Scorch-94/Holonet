@@ -80,6 +80,20 @@ A Discord-style layout, first built as a separate test app called Holocord and m
   are a still first frame), falling back to the thumbnail if that fails.
 - Files: `MemberAvatar.tsx`, `UserInfoHeaderView.tsx`, `EventTileAvatarAdapter.tsx`.
 
+## Rotating profile pictures
+
+- Settings > Account has a "Rotating profile pictures" block under the profile picture: add up to 20 pictures, pick
+  every 15 minutes, 30 minutes or hour, and turn it on (needs at least 2). Turning it on shows the first picture
+  straight away; after that the next one comes up each interval, in order, looping round.
+- The pictures and schedule are kept in account data `cloud.trevors.holonet.avatar_rotation`, so they follow you
+  between devices. Any running copy of Holonet checks once a minute and, when the next picture is due, saves the new
+  position first and then sets the avatar, so two open devices don't both change it. Nothing changes while all your
+  copies of Holonet are closed: it picks up again when you next open one.
+- Avatar-change messages in the timeline are hidden by default (see Timeline), so rotation doesn't spam rooms.
+- Files: `apps/web/src/holonet/avatarRotation.ts` (started from `MatrixChat.tsx` after the first sync),
+  `components/views/settings/HolonetAvatarRotation.tsx` (shown by `UserProfileSettings.tsx`),
+  `res/css/holonet/_HolonetAvatarRotation.pcss`.
+
 ## Help section
 
 - On first start every member gets a **Help** section at the top of their room list containing the configured Help

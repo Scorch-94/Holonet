@@ -1319,6 +1319,23 @@
         "unlocked_title": "Achievement unlocked",
         "view": "View"
     },
+    "holonet_avatar_rotation": {
+        "add": "Add pictures",
+        "app_open_note": "Changes while Holonet is open on any of your devices.",
+        "count": "%(count)s of %(max)s pictures",
+        "description": "Pick up to %(max)s pictures and Holonet will switch between them on a timer.",
+        "enable": "Rotate profile pictures",
+        "every_hour": "Every hour",
+        "every_minutes": "Every %(minutes)s minutes",
+        "interval_label": "Change picture",
+        "need_two": "Add at least 2 pictures to turn this on.",
+        "picture_n": "Picture %(n)s",
+        "pictures_label": "Rotating pictures",
+        "remove_n": "Remove picture %(n)s",
+        "title": "Rotating profile pictures",
+        "upload_error": "Some pictures couldn't be uploaded.",
+        "uploading": "Uploading…"
+    },
     "holonet_soundboard": {
         "add": "Add sound",
         "add_title": "Add a sound",

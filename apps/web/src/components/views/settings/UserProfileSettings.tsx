@@ -33,6 +33,8 @@ import defaultDispatcher from "../../../dispatcher/dispatcher";
 import { SettingsSection } from "./shared/SettingsSection.tsx";
 import { SetStatusViewModel } from "../../../viewmodels/status/SetStatusViewModel.ts";
 import SettingsStore from "../../../settings/SettingsStore.ts";
+// Holonet: rotating profile pictures
+import { HolonetAvatarRotation } from "./HolonetAvatarRotation";
 
 const SpinnerToast: React.FC<{ children?: ReactNode }> = ({ children }) => (
     <>
@@ -247,6 +249,8 @@ const UserProfileSettings: React.FC<UserProfileSettingsProps> = ({
                             : _t("settings|general|avatar_upload_error_text", { size: formatBytes(maxUploadSize) })}
                     </Alert>
                 )}
+                {/* Holonet: rotating profile pictures */}
+                {canSetAvatar && <HolonetAvatarRotation />}
                 <UsernameBox username={client.getSafeUserId()} />
                 <Flex gap="var(--cpd-space-4x)" className="mx_UserProfileSettings_profile_buttons">
                     {externalAccountManagementUrl && (
