@@ -14,6 +14,8 @@ the version and date and start a new empty Unreleased section.
   the homeserver supports it. Your pick follows you to your other devices. (PR 31)
 
 ### Calls
+- Ongoing calls show a phone instead of a camera everywhere: on rooms in the room list, on call tiles in the
+  timeline, and on incoming call notifications.
 - Fixed calls where your mic showed as on but nobody could hear you until you muted and unmuted. This was an Element
   Call bug; Holonet now includes Element's fix from Element Call 0.29.0.
 - When someone's camera is off in a call, their avatar becomes a flickering hologram over a small projector, in the

@@ -97,6 +97,9 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
 - **One-click join.** Call buttons and the Join button skip Element Call's lobby. **Shift-click** opens the lobby to
   pick devices first. Video rooms still show the lobby.
 - **Join button shows a phone icon** for an ongoing call, whatever kind of session it is.
+- **Calls are always shown with a phone, never a camera:** the call indicator on rooms in the room list, the call
+  tiles in the timeline (ongoing, ended and declined), the incoming call toast and the "call in progress" summary.
+  Video rooms are still marked as video rooms where Element shows the room type.
 - **Start-call button shows a phone icon** too, and with Matrix calls there is only one call button (the voice call
   button would do the same thing, since calls start with the camera off). With legacy calls turned on, the separate
   voice and video buttons come back with their usual icons.
