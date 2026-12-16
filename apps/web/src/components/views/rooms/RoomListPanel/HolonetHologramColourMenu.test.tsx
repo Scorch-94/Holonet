@@ -27,7 +27,7 @@ describe("<HolonetHologramColourMenu />", () => {
             />,
         );
         expect(screen.getAllByRole("menuitemradio")).toHaveLength(13);
-        expect(screen.getByRole("menuitemradio", { name: "Clear (full colour)" })).toHaveAttribute(
+        expect(screen.getByRole("menuitemradio", { name: "Clear (full color)" })).toHaveAttribute(
             "aria-checked",
             "true",
         );

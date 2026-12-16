@@ -1337,9 +1337,9 @@
         "uploading": "Uploading…"
     },
     "holonet_hologram": {
-        "button": "Hologram colour: %(colour)s",
+        "button": "Hologram color: %(colour)s",
         "colour_blue": "Blue",
-        "colour_clear": "Clear (full colour)",
+        "colour_clear": "Clear (full color)",
         "colour_cyan": "Cyan",
         "colour_gold": "Gold",
         "colour_green": "Green",
@@ -1350,11 +1350,11 @@
         "colour_purple": "Purple",
         "colour_red": "Red",
         "colour_teal": "Teal",
-        "colour_theme": "Theme colour",
-        "error_description": "Your hologram colour couldn't be saved to your profile. Your server may not support it yet.",
-        "error_title": "Couldn't save hologram colour",
-        "pick_colour": "Hologram colour",
-        "settings_description": "The colour of your hologram when your camera is off in a call. Everyone in the call sees it."
+        "colour_theme": "Theme color",
+        "error_description": "Your hologram color couldn't be saved to your profile. Your server may not support it yet.",
+        "error_title": "Couldn't save hologram color",
+        "pick_colour": "Hologram color",
+        "settings_description": "The color of your hologram when your camera is off in a call. Everyone in the call sees it."
     },
     "holonet_soundboard": {
         "add": "Add sound",

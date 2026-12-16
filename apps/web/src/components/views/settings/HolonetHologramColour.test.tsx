@@ -34,7 +34,7 @@ describe("<HolonetHologramColour />", () => {
         await waitFor(() =>
             expect(screen.getByRole("radio", { name: "Purple" })).toHaveAttribute("aria-checked", "true"),
         );
-        expect(screen.getByRole("radio", { name: "Theme colour" })).toHaveAttribute("aria-checked", "false");
+        expect(screen.getByRole("radio", { name: "Theme color" })).toHaveAttribute("aria-checked", "false");
     });
 
     it("saves the colour you pick to your profile", async () => {
@@ -43,7 +43,7 @@ describe("<HolonetHologramColour />", () => {
         expect(client.setExtendedProfileProperty).toHaveBeenCalledWith(HOLOGRAM_COLOUR_PROFILE_KEY, "gold");
         expect(screen.getByRole("radio", { name: "Gold" })).toHaveAttribute("aria-checked", "true");
 
-        await userEvent.click(screen.getByRole("radio", { name: "Theme colour" }));
+        await userEvent.click(screen.getByRole("radio", { name: "Theme color" }));
         expect(client.deleteExtendedProfileProperty).toHaveBeenCalledWith(HOLOGRAM_COLOUR_PROFILE_KEY);
     });
 

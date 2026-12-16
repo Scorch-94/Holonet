@@ -16,6 +16,7 @@ the version and date and start a new empty Unreleased section.
 ### Calls
 - Fixed: hologram avatars didn't show in calls when someone's camera had never been turned on, which is the usual
   case since calls start with the camera off.
+- The hologram color button in the call bar is now centered, and the hologram color options say "color".
 
 ## 2.73.0 (2026-12-16)
 
