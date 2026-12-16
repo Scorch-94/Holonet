@@ -30,6 +30,7 @@ the version and date and start a new empty Unreleased section.
 ### Themes
 - New optional **Holonet Broadcast** theme in Quick settings → Theme: cyan and sky-blue hologram lines on black, with
   a broadcast grid, test-pattern rings, HUD corner brackets and Oxanium headings. The font ships with the app. (PR 24)
+- Holonet Empire now uses black panels instead of gunmetal grey, with brighter secondary text, for better contrast.
 
 ### Releases
 - Release pages show what's new: the build workflow takes the notes when publishing, and a new "Holonet release
