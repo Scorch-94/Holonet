@@ -154,3 +154,12 @@
 .joinCallButton {
     flex-shrink: 0;
 }
+
+/*
+ * Holonet: let the room name take the free space, so the menus, notification decoration and join call phone sit
+ * together at the right. With only space-between, an empty decoration after the phone pulled the phone into the
+ * middle of the row until hover hid the decoration.
+ */
+.content > .ellipsis {
+    flex: 1;
+}

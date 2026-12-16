@@ -64,6 +64,9 @@ Please see LICENSE files in the repository root for full details.
 | `apps/web/res/holonet/holonet-soundboard.js`                                             | Runs inside the Element Call page; mixes sounds into the mic track                                |
 | `apps/web/src/holonet/injectHologram.ts`                                                 | Build-time helper: links the hologram style and script into Element Call's `index.html`           |
 | `apps/web/res/holonet/holonet-hologram.{css,js}`                                         | Runs inside the Element Call page; projector and hologram look for camera-off avatars             |
+| `apps/web/src/holonet/callReactions.ts`                                                  | Sound emojis: pictures on sounds, the bridge for the call page, showing other people's            |
+| `apps/web/src/holonet/injectCallReactions.ts`                                            | Build-time helper: links the sound emoji style and script into Element Call's `index.html`        |
+| `apps/web/res/holonet/holonet-call-reactions.{css,js}`                                   | Runs inside the Element Call page; sound emojis in the reaction menu and floating over the call   |
 | `apps/web/src/holonet/hologramColours.ts`                                                | Hologram colours: the palette, reading/saving the profile field, the bridge for the call page     |
 | `apps/web/src/holonet/avatarStyle.ts`                                                    | Profile picture shape and framing: profile field, page stylesheet, bridge for the call page       |
 | `apps/web/src/components/views/rooms/RoomListPanel/HolonetStatusBar.tsx`                 | Bottom-left bar: presence, voice connected, hologram colour, mute, deafen, disconnect, soundboard |
@@ -113,7 +116,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/components/structures/PipContainer.tsx`                                              | Renders the call into the sidebar's dock slot instead of the floating window when there is one                       |
 | `apps/web/src/components/structures/RightPanel.tsx`                                                | Renders `HolonetCallDockSlot` above the panel's card                                                                 |
 | `apps/web/src/components/structures/RoomView.tsx`                                                  | Shows a call-only sidebar when the right panel is closed and a call needs docking                                    |
-| `apps/web/webpack.config.ts`                                                                       | Injects the soundboard and hologram files into the bundled Element Call page                                         |
+| `apps/web/webpack.config.ts`                                                                       | Injects the soundboard, hologram and sound emoji files into the bundled Element Call page                            |
 | `apps/web/res/css/**`                                                                              | Holonet layout styles (room list, member list, presence)                                                             |
 | `apps/web/src/i18n/strings/en_EN.json`                                                             | Holonet strings (English only)                                                                                       |
 | `apps/desktop/src/updater.ts`                                                                      | Uses `getWindowsFeedUrl`                                                                                             |

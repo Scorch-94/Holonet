@@ -103,6 +103,13 @@ describe("<RoomListItemView />", () => {
         expect(WithVideoCall.args.onOpenRoom).not.toHaveBeenCalled();
     });
 
+    it("Holonet: keeps the call icon last in the row, so it doesn't move when the hover menu shows", () => {
+        render(<WithVideoCall />);
+
+        const joinCall = screen.getByTestId("room-list-item-join-call");
+        expect(joinCall.nextElementSibling).toBeNull();
+    });
+
     it("Holonet: starts or joins a call when the room is double-clicked", async () => {
         const user = userEvent.setup();
         vi.mocked(Default.args.onStartCall!).mockClear();

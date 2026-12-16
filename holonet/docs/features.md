@@ -270,8 +270,24 @@ One shared soundboard for the whole server. Sounds play **into the call**, so ev
   link, start, length and a short-lived Matrix **OpenID token** (never the access token) to
   `holonet_sound_clipper_url`, gets back an Ogg Opus clip and uploads it like any other sound. Without that config
   key, YouTube links are refused with an explanation.
+- **Sound emojis in calls:** a sound can have a picture (PNG, GIF, WebP or JPEG up to 512 KB, stored as `emoji` in
+  its state event). Sounds with a picture show up in Element Call's reaction menu, after its own reactions. Picking
+  one plays the sound into the call exactly like the soundboard (same cooldown, volume and "silent while muted"),
+  then sends a `cloud.trevors.holonet.call_reaction` event (`{ "name", "image": "mxc://..." }`) to the call's room;
+  every Holonet client in that call floats the picture up over the call with the sender's name. Other clients
+  (Element X) hear the sound but don't see the picture. The picture is set when adding a sound ("Sound emoji",
+  optional) or later with the smiley button on its row, which only the person who added the sound and soundboard
+  admins see (app-enforced, like replace/remove); the filled smiley takes it out of the menu again. How: the build
+  copies `res/holonet/holonet-call-reactions.{css,js}` next to the bundled Element Call page and links them at the
+  end of its `<head>` (`injectCallReactions.ts`). The script finds Element Call's menu by the readable part of its
+  hashed class names (`_reactionPopupMenu_`, `_reactionsMenu_`), asks Holonet for the sound emojis through
+  `window.parent.holonetSoundEmojis` (pictures are downloaded by Holonet with authenticated media and passed as
+  `blob:` URLs) and copies Element Call's button classes so they look the same. If an Element Call upgrade renames
+  those classes, the sound emojis just don't show in the menu: check this when bumping Element Call. Code:
+  `holonet/callReactions.ts`; the bridge is installed by `HolonetStatusBar.tsx`.
 - Files: `apps/web/src/holonet/sounds.ts`, `soundboardRoom.ts`, `soundFavourites.ts`, `injectSoundboard.ts`,
-  `res/holonet/holonet-soundboard.js`, `slash-commands/sound.tsx`, `RoomListPanel/HolonetSoundboardPanel.tsx`,
+  `callReactions.ts`, `injectCallReactions.ts`, `res/holonet/holonet-soundboard.js`,
+  `res/holonet/holonet-call-reactions.{css,js}`, `slash-commands/sound.tsx`, `RoomListPanel/HolonetSoundboardPanel.tsx`,
   `HolonetSoundboardIcon.tsx`, `createRoom.ts`.
 
 ## Zoom (desktop)

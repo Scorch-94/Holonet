@@ -87,6 +87,15 @@ export const RoomListItemContent = memo(function RoomListItemContent({
                     />
                 )}
 
+                {/* aria-hidden because we summarise the unread count/notification status in a11yLabel */}
+                <div className={styles.notificationDecoration} aria-hidden={true}>
+                    <NotificationDecoration
+                        {...item.notification}
+                        callType={hasCall ? undefined : item.notification.callType}
+                    />
+                </div>
+
+                {/* Holonet: the phone comes last so it stays in the same spot whether or not the row is hovered */}
                 {hasCall && !isDragging && (
                     <Tooltip label={_t("room_list|join_call")}>
                         <IconButton
@@ -100,14 +109,6 @@ export const RoomListItemContent = memo(function RoomListItemContent({
                         </IconButton>
                     </Tooltip>
                 )}
-
-                {/* aria-hidden because we summarise the unread count/notification status in a11yLabel */}
-                <div className={styles.notificationDecoration} aria-hidden={true}>
-                    <NotificationDecoration
-                        {...item.notification}
-                        callType={hasCall ? undefined : item.notification.callType}
-                    />
-                </div>
             </Flex>
         </Flex>
     );

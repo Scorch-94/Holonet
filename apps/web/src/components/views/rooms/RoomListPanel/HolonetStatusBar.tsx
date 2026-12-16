@@ -44,6 +44,7 @@ import {
     installHologramBridge,
     setHologramColour,
 } from "../../../../holonet/hologramColours";
+import { installCallReactionsBridge } from "../../../../holonet/callReactions";
 import { HologramSwatch, HolonetHologramColourMenu, hologramColourLabel } from "./HolonetHologramColourMenu";
 import Modal from "../../../../Modal";
 import ErrorDialog from "../../dialogs/ErrorDialog";
@@ -106,6 +107,8 @@ export function HolonetStatusBar(): JSX.Element {
 
     // Holograms in calls: let the call look up everyone's colour, and pick your own from the voice row
     useEffect(() => installHologramBridge(client), [client]);
+    // Sound emojis in the call's reaction menu, and other people's floating up over the call
+    useEffect(() => installCallReactionsBridge(client), [client]);
     const hologramRef = useRef<HTMLDivElement>(null);
     const [hologramMenuOpen, setHologramMenuOpen] = useState(false);
     const [ownHologram, setOwnHologram] = useState<HologramColourId | null>(null);

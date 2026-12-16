@@ -1354,6 +1354,16 @@ exports[`<RoomListItemView /> > renders WithVideoCall story 1`] = `
               </div>
             </button>
           </div>
+          <div
+            aria-hidden="true"
+            class="RoomListItemView-module_notificationDecoration"
+          >
+            <div
+              class="Flex-module_flex"
+              data-testid="notification-decoration"
+              style="--mx-flex-display: flex; --mx-flex-direction: row; --mx-flex-align: center; --mx-flex-justify: center; --mx-flex-gap: var(--cpd-space-1x); --mx-flex-wrap: nowrap;"
+            />
+          </div>
           <button
             aria-label="Join call"
             aria-labelledby="react-use-id-5"
@@ -1382,16 +1392,6 @@ exports[`<RoomListItemView /> > renders WithVideoCall story 1`] = `
               </svg>
             </div>
           </button>
-          <div
-            aria-hidden="true"
-            class="RoomListItemView-module_notificationDecoration"
-          >
-            <div
-              class="Flex-module_flex"
-              data-testid="notification-decoration"
-              style="--mx-flex-display: flex; --mx-flex-direction: row; --mx-flex-align: center; --mx-flex-justify: center; --mx-flex-gap: var(--cpd-space-1x); --mx-flex-wrap: nowrap;"
-            />
-          </div>
         </div>
       </div>
     </button>
@@ -1518,6 +1518,16 @@ exports[`<RoomListItemView /> > renders WithVoiceCall story 1`] = `
               </div>
             </button>
           </div>
+          <div
+            aria-hidden="true"
+            class="RoomListItemView-module_notificationDecoration"
+          >
+            <div
+              class="Flex-module_flex"
+              data-testid="notification-decoration"
+              style="--mx-flex-display: flex; --mx-flex-direction: row; --mx-flex-align: center; --mx-flex-justify: center; --mx-flex-gap: var(--cpd-space-1x); --mx-flex-wrap: nowrap;"
+            />
+          </div>
           <button
             aria-label="Join call"
             aria-labelledby="react-use-id-5"
@@ -1546,16 +1556,6 @@ exports[`<RoomListItemView /> > renders WithVoiceCall story 1`] = `
               </svg>
             </div>
           </button>
-          <div
-            aria-hidden="true"
-            class="RoomListItemView-module_notificationDecoration"
-          >
-            <div
-              class="Flex-module_flex"
-              data-testid="notification-decoration"
-              style="--mx-flex-display: flex; --mx-flex-direction: row; --mx-flex-align: center; --mx-flex-justify: center; --mx-flex-gap: var(--cpd-space-1x); --mx-flex-wrap: nowrap;"
-            />
-          </div>
         </div>
       </div>
     </button>

@@ -1,0 +1,105 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+/*
+ * Holonet sound emojis, loaded into the embedded Element Call page (see holonet-call-reactions.js): their buttons in
+ * Element Call's reaction menu, and the pictures that float up over the call.
+ */
+
+/* Pictures fill the round reaction button, at the size of Element Call's emojis */
+.holonet-sound-emojis-button img {
+    display: block;
+    width: calc(var(--reaction-button-fontsize, 20px) * 1.2);
+    height: calc(var(--reaction-button-fontsize, 20px) * 1.2);
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.holonet-sound-emojis-status {
+    margin: var(--cpd-space-1x, 4px) 0 0;
+    max-width: 16em;
+    font: var(--cpd-font-body-sm-regular, 14px sans-serif);
+    color: var(--cpd-color-text-critical-primary, #d51928);
+}
+
+.holonet-sound-emojis-status:empty {
+    display: none;
+}
+
+#holonet-sound-emoji-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.holonet-sound-emoji {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    animation: holonet-sound-emoji-up 4s ease-out forwards;
+}
+
+.holonet-sound-emoji img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgb(0 0 0 / 50%));
+}
+
+.holonet-sound-emoji span {
+    max-width: 10em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 600 12px / 1.4 var(--cpd-font-family-sans, sans-serif);
+    color: #fff;
+    background: rgb(0 0 0 / 55%);
+}
+
+@keyframes holonet-sound-emoji-up {
+    0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0;
+    }
+    10% {
+        transform: translateY(-10vh) scale(1);
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-80vh) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Without motion: appear in the middle and fade */
+@media (prefers-reduced-motion: reduce) {
+    .holonet-sound-emoji {
+        bottom: 40%;
+        animation-name: holonet-sound-emoji-fade;
+    }
+
+    @keyframes holonet-sound-emoji-fade {
+        0%,
+        100% {
+            opacity: 0;
+        }
+        10%,
+        80% {
+            opacity: 1;
+        }
+    }
+}

@@ -192,6 +192,89 @@ describe("<HolonetSoundboardPanel />", () => {
         expect(await screen.findByRole("heading", { name: "Soundboard" })).toBeInTheDocument();
     });
 
+    it("adds a sound with a sound emoji picture", async () => {
+        vi.mocked(client.uploadContent)
+            .mockResolvedValueOnce({ content_uri: "mxc://example.org/pic" })
+            .mockResolvedValueOnce({ content_uri: "mxc://example.org/new" });
+        renderPanel();
+        await userEvent.click(screen.getByRole("button", { name: "Add sound" }));
+
+        await userEvent.upload(
+            screen.getByTestId("holonet-sound-file"),
+            new File(["OggS"], "zap.ogg", { type: "audio/ogg" }),
+        );
+        await userEvent.upload(
+            screen.getByTestId("holonet-sound-emoji-new"),
+            new File(["png"], "zap.png", { type: "image/png" }),
+        );
+        expect(screen.getByText("zap.png")).toBeInTheDocument();
+
+        await userEvent.click(screen.getByRole("button", { name: "Add sound" }));
+        await waitFor(() =>
+            expect(client.sendStateEvent).toHaveBeenCalledWith(
+                ROOM_ID,
+                SOUND_EVENT_TYPE,
+                { url: "mxc://example.org/new", emoji: "mxc://example.org/pic" },
+                "zap",
+            ),
+        );
+    });
+
+    it("lets whoever added a sound make it a sound emoji, and take it out again", async () => {
+        vi.mocked(client.uploadContent).mockResolvedValue({ content_uri: "mxc://example.org/pic" });
+        const { unmount } = renderPanel();
+        await userEvent.click(screen.getByRole("button", { name: "Make bonk a sound emoji in calls" }));
+        await userEvent.upload(
+            screen.getByTestId("holonet-sound-emoji-file"),
+            new File(["png"], "bonk.png", { type: "image/png" }),
+        );
+        await waitFor(() =>
+            expect(client.sendStateEvent).toHaveBeenCalledWith(
+                ROOM_ID,
+                SOUND_EVENT_TYPE,
+                { url: "mxc://example.org/bonk", emoji: "mxc://example.org/pic" },
+                "bonk",
+            ),
+        );
+        unmount();
+
+        room.currentState.setStateEvents([
+            mkEvent({
+                event: true,
+                type: SOUND_EVENT_TYPE,
+                room: ROOM_ID,
+                user: client.getSafeUserId(),
+                skey: "bonk",
+                content: { url: "mxc://example.org/bonk", emoji: "mxc://example.org/pic" },
+            }),
+        ]);
+        renderPanel();
+        await userEvent.click(screen.getByRole("button", { name: "Take bonk out of the reaction menu in calls" }));
+        expect(client.sendStateEvent).toHaveBeenLastCalledWith(
+            ROOM_ID,
+            SOUND_EVENT_TYPE,
+            { url: "mxc://example.org/bonk" },
+            "bonk",
+        );
+    });
+
+    it("doesn't let other people change a sound's emoji", () => {
+        vi.mocked(room.currentState.maySendStateEvent).mockImplementation((type) => type === SOUND_EVENT_TYPE);
+        room.currentState.setStateEvents([
+            mkEvent({
+                event: true,
+                type: SOUND_EVENT_TYPE,
+                room: ROOM_ID,
+                user: "@someone:example.org",
+                skey: "bonk",
+                content: { url: "mxc://example.org/bonk" },
+            }),
+        ]);
+        renderPanel();
+        expect(screen.queryByRole("button", { name: "Make bonk a sound emoji in calls" })).not.toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Make quack a sound emoji in calls" })).toBeInTheDocument();
+    });
+
     it("adds a sound from a link, passing the YouTube start and length", async () => {
         renderPanel();
         await userEvent.click(screen.getByRole("button", { name: "Add sound" }));
