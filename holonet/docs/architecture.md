@@ -70,7 +70,7 @@ Please see LICENSE files in the repository root for full details.
 | `.github/workflows/holonet-build.yml`                                                    | Build, test and release workflow                                                              |
 | `.github/workflows/holonet-release-notes.yml`                                            | Fills in notes on published releases from the changelog                                       |
 | `holonet/scripts/release_notes.py`                                                       | Reads one version's changelog section for a release page                                      |
-| `patches/@element-hq__element-call-{component,embedded}.patch`                           | Element Call patches: camera off on join                                                      |
+| `patches/@element-hq__element-call-{component,embedded}.patch`                           | Element Call patches: camera off on join, mic kept on (0.29 backport)                         |
 
 ## Upstream files Holonet changes
 
