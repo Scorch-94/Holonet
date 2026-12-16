@@ -16,6 +16,7 @@ import {
     FavouriteSolidIcon,
     PlaySolidIcon,
     PlusIcon,
+    VolumeOnIcon,
 } from "@vector-im/compound-design-tokens/assets/web/icons";
 
 import { _t, UserFriendlyError } from "../../../../languageHandler";
@@ -29,11 +30,13 @@ import {
     addSoundFromFile,
     canLetEveryoneAddSounds,
     canManageSounds,
+    getSoundVolume,
     letEveryoneAddSounds,
     listSounds,
     MAX_SOUND_SECONDS,
     playSound,
     removeSound,
+    setSoundVolume,
     SOUND_EVENT_TYPE,
 } from "../../../../holonet/sounds";
 import {
@@ -127,6 +130,38 @@ export function HolonetSoundboardPanel({ callRoomId, onFinished }: Props): JSX.E
                 )}
             </div>
         </div>
+    );
+}
+
+/**
+ * How loud the sounds you play are, for everyone in the call (they go out through your microphone). Kept on this
+ * device and used by /sound too.
+ */
+function VolumeSlider(): JSX.Element {
+    const [percent, setPercent] = useState(() => Math.round(getSoundVolume() * 100));
+    const label = _t("holonet_soundboard|volume");
+    return (
+        <label className="mx_HolonetSoundboard_volume">
+            <VolumeOnIcon width="20px" height="20px" aria-hidden />
+            <input
+                type="range"
+                min={0}
+                max={100}
+                step={5}
+                value={percent}
+                onChange={(e) => {
+                    const value = Number(e.target.value);
+                    setPercent(value);
+                    setSoundVolume(value / 100);
+                }}
+                aria-label={label}
+                aria-valuetext={`${percent}%`}
+                title={label}
+            />
+            <span className="mx_HolonetSoundboard_volumeValue" aria-hidden>
+                {percent}%
+            </span>
+        </label>
     );
 }
 
@@ -267,6 +302,7 @@ function SoundboardContents({
                     aria-label={_t("holonet_soundboard|search")}
                 />
             )}
+            <VolumeSlider />
             <div className="mx_HolonetSoundboard_list">
                 {sounds.length === 0 && <p className="mx_HolonetSoundboard_empty">{_t("holonet_soundboard|empty")}</p>}
                 {sounds.length > 0 && shown.length === 0 && (
