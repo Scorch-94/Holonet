@@ -59,6 +59,7 @@ import SettingsStore from "../../settings/SettingsStore";
 import { startHelpSectionSeeder } from "../../holonet/HelpSectionSeeder";
 import { startAchievementWatcher } from "../../holonet/achievementWatcher";
 import { startAvatarRotation } from "../../holonet/avatarRotation";
+import { startAvatarStyles } from "../../holonet/avatarStyle";
 import { UpdatePrompt } from "../../holonet/UpdatePrompt";
 import { showWhatsNewIfUpdated } from "../../holonet/showWhatsNew";
 import { startAnyRegistrationFlow } from "../../Registration";
@@ -229,6 +230,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
     // Holonet: stops the background check for new achievements
     private stopAchievementWatcher?: () => void;
     private stopAvatarRotation?: () => void;
+    // Holonet: draws avatars in their owners' shape and framing
+    private stopAvatarStyles?: () => void;
 
     private screenAfterLogin?: IScreen;
 
@@ -1576,6 +1579,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
         this.stopAchievementWatcher = undefined;
         this.stopAvatarRotation?.();
         this.stopAvatarRotation = undefined;
+        this.stopAvatarStyles?.();
+        this.stopAvatarStyles = undefined;
         this.viewWelcome({
             ready: false,
             currentRoomId: null,
@@ -1847,6 +1852,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
             // Holonet: rotating profile pictures change while the app is open.
             this.stopAvatarRotation?.();
             this.stopAvatarRotation = startAvatarRotation(cli);
+            this.stopAvatarStyles?.();
+            this.stopAvatarStyles = startAvatarStyles(cli);
         });
 
         const shouldForceVerification = await this.shouldForceVerification();

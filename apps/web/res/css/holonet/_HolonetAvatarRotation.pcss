@@ -30,17 +30,28 @@ Please see LICENSE files in the repository root for full details.
         width: 56px;
         height: 56px;
 
+        /* The picture, in your shape and with its own framing (see _HolonetAvatarShape.pcss); click it to frame it */
+        .mx_HolonetAvatarRotation_frame {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: var(--cpd-avatar-radius, 50%);
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
         img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 50%;
-            box-sizing: border-box;
-            border: 2px solid transparent;
         }
 
-        &[data-current="true"] img {
-            border-color: var(--cpd-color-border-accent);
+        /* The picture showing now: a glow around the shape (a border would be cut off by the diamond and hexagon) */
+        &[data-current="true"] {
+            filter: drop-shadow(0 0 1px var(--cpd-color-border-accent))
+                drop-shadow(0 0 2px var(--cpd-color-border-accent));
         }
     }
 

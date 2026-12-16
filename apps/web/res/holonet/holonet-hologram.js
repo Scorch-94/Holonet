@@ -17,6 +17,9 @@ Please see LICENSE files in the repository root for full details.
  *    see src/holonet/hologramColours.ts) for the colour of everyone whose avatar is showing, again every 20 seconds
  *    and whenever Holonet calls window.holonetHologram.refresh(). Holonet answers with { hex: "#rrggbb", tint }, where
  *    tint is false for the "clear" colour: the picture keeps its own colours and only the beam and glow use hex.
+ *  - draws each person's avatar in the shape and framing they picked for their profile picture (circle, square,
+ *    diamond, hexagon). It asks Holonet (window.parent.holonetAvatarStyles, see src/holonet/avatarStyle.ts) at the
+ *    same times as for colours, and Holonet answers with the CSS for the avatar and for its picture.
  */
 (function () {
     "use strict";
@@ -182,18 +185,89 @@ Please see LICENSE files in the repository root for full details.
         });
     }
 
+    var shapeStyle = null;
+    var shaping = false;
+    var shapeAgain = false;
+
+    /** The quoted CSS string for a user ID. */
+    function cssString(value) {
+        return '"' + value.replace(/["\\]/g, "\\$&").replace(/[\u0000-\u001f\u007f]/g, "") + '"';
+    }
+
+    /** Only CSS declarations, so an answer can't close the rule and start another. */
+    function declarations(css) {
+        return typeof css === "string" && !/[{}<]/.test(css) ? css : "";
+    }
+
+    /** Look up the shape and framing of everyone whose avatar is showing and draw their avatars that way. */
+    function refreshShapes() {
+        if (shaping) {
+            shapeAgain = true;
+            return;
+        }
+        var bridge;
+        try {
+            bridge = window.parent !== window ? window.parent.holonetAvatarStyles : null;
+        } catch (e) {
+            bridge = null;
+        }
+        if (!bridge) return;
+        var userIds = [];
+        document.querySelectorAll('[data-type][aria-label^="@"]').forEach(function (avatar) {
+            var userId = avatar.getAttribute("aria-label");
+            if (userIds.indexOf(userId) === -1) userIds.push(userId);
+        });
+        shaping = true;
+        Promise.all(
+            userIds.map(function (userId) {
+                return Promise.resolve(bridge.cssFor(userId)).then(
+                    function (css) {
+                        var selector = "[data-type][aria-label=" + cssString(userId) + "][aria-label]";
+                        var avatar = declarations(css && css.avatar);
+                        var image = declarations(css && css.image);
+                        return (
+                            (avatar ? selector + " {" + avatar + "}\n" : "") +
+                            (image ? selector + " img {" + image + "}\n" : "")
+                        );
+                    },
+                    function () {
+                        return "";
+                    },
+                );
+            }),
+        ).then(function (rules) {
+            if (!shapeStyle) {
+                shapeStyle = document.createElement("style");
+                document.head.appendChild(shapeStyle);
+            }
+            var css = rules.join("");
+            if (shapeStyle.textContent !== css) shapeStyle.textContent = css;
+            shaping = false;
+            if (shapeAgain) {
+                shapeAgain = false;
+                refreshShapes();
+            }
+        });
+    }
+
+    /** Refresh colours and shapes. */
+    function refreshAll() {
+        refreshColours();
+        refreshShapes();
+    }
+
     /** Refresh when someone joins (a new avatar appears), now and then, and when Holonet asks. */
     function watchColours() {
         var known = "";
         new MutationObserver(function () {
             var now = [];
-            document.querySelectorAll(AVATAR_SELECTOR).forEach(function (avatar) {
+            document.querySelectorAll('[data-type][aria-label^="@"]').forEach(function (avatar) {
                 now.push(avatar.getAttribute("aria-label"));
             });
             var key = now.sort().join("|");
             if (key !== known) {
                 known = key;
-                refreshColours();
+                refreshAll();
             }
         }).observe(document.body, {
             childList: true,
@@ -201,9 +275,9 @@ Please see LICENSE files in the repository root for full details.
             attributes: true,
             attributeFilter: ["aria-label"],
         });
-        setInterval(refreshColours, REFRESH_MS);
-        window.holonetHologram = { refresh: refreshColours };
-        refreshColours();
+        setInterval(refreshAll, REFRESH_MS);
+        window.holonetHologram = { refresh: refreshAll };
+        refreshAll();
     }
 
     function start() {

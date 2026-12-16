@@ -69,6 +69,7 @@ Please see LICENSE files in the repository root for full details.
 | `apps/web/src/holonet/injectCallReactions.ts`                                            | Build-time helper: links the sound emoji style and script into Element Call's `index.html`        |
 | `apps/web/res/holonet/holonet-call-reactions.{css,js}`                                   | Runs inside the Element Call page; sound emojis in the reaction menu and floating over the call   |
 | `apps/web/src/holonet/hologramColours.ts`                                                | Hologram colours: the palette, reading/saving the profile field, the bridge for the call page     |
+| `apps/web/src/holonet/avatarStyle.ts`                                                    | Profile picture shape and framing: profile field, page stylesheet, bridge for the call page       |
 | `apps/web/src/components/views/rooms/RoomListPanel/HolonetStatusBar.tsx`                 | Bottom-left bar: presence, voice connected, hologram colour, mute, deafen, disconnect, soundboard |
 | `apps/web/src/components/views/rooms/RoomListPanel/HolonetSoundboardPanel.tsx`           | The soundboard panel                                                                              |
 | `apps/web/src/components/views/rooms/RoomListPanel/HolonetSoundboardIcon.tsx`            | Custom mixing-desk icon                                                                           |
@@ -88,42 +89,43 @@ Please see LICENSE files in the repository root for full details.
 
 Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of December 2026:
 
-| File                                                                                               | Change                                                                                                   |
-| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `apps/web/src/IConfigOptions.ts`                                                                   | Adds the `holonet_*` config keys (typed, documented)                                                     |
-| `apps/web/src/settings/Settings.tsx`                                                               | `enableLegacyCallsVoip` and `showAvatarChanges` default `false`; `useCompactLayout` settable from config |
-| `apps/web/src/slash-commands/SlashCommands.tsx`                                                    | Registers `/callbanner`, `/voiceroom`, `/sound`                                                          |
-| `apps/web/src/components/structures/MatrixChat.tsx`                                                | Starts Help seeder, achievements, avatar rotation, What's new after first sync; mounts `UpdatePrompt`    |
-| `apps/web/src/components/views/settings/UserProfileSettings.tsx`                                   | Shows `HolonetAvatarRotation` and `HolonetHologramColour` under the profile picture                      |
-| `apps/web/src/toasts/UpdateToast.tsx`                                                              | Desktop "update downloaded" now shows the floating prompt instead of a toast                             |
-| `apps/web/src/components/structures/auth/Login.tsx`, `views/auth/PasswordLogin.tsx`                | One-step sign-in, signup URL                                                                             |
-| `apps/web/src/hooks/room/useRoomCall.ts`                                                           | Call buttons start a call immediately, Matrix calls first; shift-click opens the lobby                   |
-| `apps/web/src/components/views/rooms/RoomHeader/RoomHeader.tsx`                                    | No call-type picker; expand/collapse icons; phone icon on Join                                           |
-| `apps/web/src/models/Call.ts`                                                                      | Tracks Element Call's mic state; `setMicrophoneEnabled` for the status bar                               |
-| `apps/web/src/createRoom.ts`                                                                       | New rooms let everyone (PL 0) send `cloud.trevors.holonet.sound`                                         |
-| `apps/web/src/theme.ts`                                                                            | Custom themes can set `holonet_style`; `setTheme` marks the body with it                                 |
-| `apps/web/src/stores/right-panel/RightPanelStore.ts`                                               | Rooms open with the member list showing                                                                  |
-| `apps/web/src/viewmodels/structures/auto-collapse/behaviours/behaviours.ts`                        | Room list no longer collapses when a call starts                                                         |
-| `apps/web/src/stores/room-list-v3/section.ts`, `skip-list/filters/SectionFilter.ts`                | Adds the Voice rooms section (`holonet.voice`)                                                           |
-| `apps/web/src/viewmodels/room-list/RoomListItemViewModel.ts` (+ section header / list VMs)         | Call participants and banner under rooms; room description; voice room click / double-click join a call  |
-| `apps/web/src/components/viewmodels/memberlist/MemberListViewModel.ts`, `views/rooms/MemberList/*` | Presence-grouped member list with headings                                                               |
-| `apps/web/src/components/views/avatars/MemberAvatar.tsx`                                           | `animated` prop: loads the original image so GIF avatars play                                            |
-| `.../right_panel/user_info/UserInfoHeaderView.tsx`, `.../EventTile/EventTileAvatarAdapter.tsx`     | Use `animated` avatars                                                                                   |
-| `.../avatars/DecoratedRoomAvatarView.tsx`, `.../MemberList/tiles/common/PresenceIconView.tsx`      | Use `PresenceBadge`                                                                                      |
-| `apps/web/src/components/views/rooms/RoomListPanel/RoomListPanel.tsx`                              | Mounts `HolonetStatusBar`                                                                                |
-| `apps/web/src/Presence.ts`                                                                         | Sends the status picked in the status bar instead of the activity-based presence                         |
-| `apps/web/src/components/structures/PipContainer.tsx`                                              | Renders the call into the sidebar's dock slot instead of the floating window when there is one           |
-| `apps/web/src/components/structures/RightPanel.tsx`                                                | Renders `HolonetCallDockSlot` above the panel's card                                                     |
-| `apps/web/src/components/structures/RoomView.tsx`                                                  | Shows a call-only sidebar when the right panel is closed and a call needs docking                        |
-| `apps/web/webpack.config.ts`                                                                       | Injects the soundboard, hologram and sound emoji files into the bundled Element Call page                |
-| `apps/web/webpack.config.ts`, `vitest.config.ts`                                                   | Define `__HOLONET_CHANGELOG__` (changelog with `changelog.d/`) for "What's new"                          |
-| `apps/web/res/css/**`                                                                              | Holonet layout styles (room list, member list, presence)                                                 |
-| `apps/web/src/i18n/strings/en_EN.json`                                                             | Holonet strings (English only)                                                                           |
-| `apps/desktop/src/updater.ts`                                                                      | Uses `getWindowsFeedUrl`                                                                                 |
-| `apps/desktop/src/electron-main.ts`, `store.ts`                                                    | Calls `setupHolonetZoom` and `getHolonetAppUserModelId`; adds the `holonetZoomLevel` store key           |
-| `apps/desktop/build/icon.*`, `apps/web/res/vector-icons/*`                                         | Holonet icons                                                                                            |
-| `packages/shared-components/.../RoomListItemView`, `RoomListItemWrapper`                           | Renders `CallParticipantsView`; room description bar on hover (`HolonetRoomDescriptionTooltip`)          |
-| `pnpm-workspace.yaml`                                                                              | Registers the Element Call patches                                                                       |
+| File                                                                                               | Change                                                                                                               |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `apps/web/src/IConfigOptions.ts`                                                                   | Adds the `holonet_*` config keys (typed, documented)                                                                 |
+| `apps/web/src/settings/Settings.tsx`                                                               | `enableLegacyCallsVoip` and `showAvatarChanges` default `false`; `useCompactLayout` settable from config             |
+| `apps/web/src/slash-commands/SlashCommands.tsx`                                                    | Registers `/callbanner`, `/voiceroom`, `/sound`                                                                      |
+| `apps/web/src/components/structures/MatrixChat.tsx`                                                | Starts Help seeder, achievements, avatar rotation, avatar styles, What's new after first sync; mounts `UpdatePrompt` |
+| `apps/web/src/components/views/settings/UserProfileSettings.tsx`                                   | Shows `HolonetAvatarShape`, `HolonetAvatarRotation`, `HolonetHologramColour` under the picture                       |
+| `apps/web/src/toasts/UpdateToast.tsx`                                                              | Desktop "update downloaded" now shows the floating prompt instead of a toast                                         |
+| `apps/web/src/components/structures/auth/Login.tsx`, `views/auth/PasswordLogin.tsx`                | One-step sign-in, signup URL                                                                                         |
+| `apps/web/src/hooks/room/useRoomCall.ts`                                                           | Call buttons start a call immediately, Matrix calls first; shift-click opens the lobby                               |
+| `apps/web/src/components/views/rooms/RoomHeader/RoomHeader.tsx`                                    | No call-type picker; expand/collapse icons; phone icon on Join                                                       |
+| `apps/web/src/models/Call.ts`                                                                      | Tracks Element Call's mic state; `setMicrophoneEnabled` for the status bar                                           |
+| `apps/web/src/createRoom.ts`                                                                       | New rooms let everyone (PL 0) send `cloud.trevors.holonet.sound`                                                     |
+| `apps/web/src/theme.ts`                                                                            | Custom themes can set `holonet_style`; `setTheme` marks the body with it                                             |
+| `apps/web/src/stores/right-panel/RightPanelStore.ts`                                               | Rooms open with the member list showing                                                                              |
+| `apps/web/src/viewmodels/structures/auto-collapse/behaviours/behaviours.ts`                        | Room list no longer collapses when a call starts                                                                     |
+| `apps/web/src/stores/room-list-v3/section.ts`, `skip-list/filters/SectionFilter.ts`                | Adds the Voice rooms section (`holonet.voice`)                                                                       |
+| `apps/web/src/viewmodels/room-list/RoomListItemViewModel.ts` (+ section header / list VMs)         | Call participants and banner under rooms; room description; voice room click / double-click join a call              |
+| `apps/web/src/components/viewmodels/memberlist/MemberListViewModel.ts`, `views/rooms/MemberList/*` | Presence-grouped member list with headings                                                                           |
+| `apps/web/src/components/views/avatars/MemberAvatar.tsx`                                           | `animated` prop: loads the original image so GIF avatars play                                                        |
+| `apps/web/src/components/views/avatars/BaseAvatar.tsx`                                             | Marks people's avatars with `data-holonet-user` for shapes and framing                                               |
+| `.../right_panel/user_info/UserInfoHeaderView.tsx`, `.../EventTile/EventTileAvatarAdapter.tsx`     | Use `animated` avatars                                                                                               |
+| `.../avatars/DecoratedRoomAvatarView.tsx`, `.../MemberList/tiles/common/PresenceIconView.tsx`      | Use `PresenceBadge`                                                                                                  |
+| `apps/web/src/components/views/rooms/RoomListPanel/RoomListPanel.tsx`                              | Mounts `HolonetStatusBar`                                                                                            |
+| `apps/web/src/Presence.ts`                                                                         | Sends the status picked in the status bar instead of the activity-based presence                                     |
+| `apps/web/src/components/structures/PipContainer.tsx`                                              | Renders the call into the sidebar's dock slot instead of the floating window when there is one                       |
+| `apps/web/src/components/structures/RightPanel.tsx`                                                | Renders `HolonetCallDockSlot` above the panel's card                                                                 |
+| `apps/web/src/components/structures/RoomView.tsx`                                                  | Shows a call-only sidebar when the right panel is closed and a call needs docking                                    |
+| `apps/web/webpack.config.ts`                                                                       | Injects the soundboard, hologram and sound emoji files into the bundled Element Call page                            |
+| `apps/web/webpack.config.ts`, `vitest.config.ts`                                                   | Define `__HOLONET_CHANGELOG__` (changelog with `changelog.d/`) for "What's new"                                      |
+| `apps/web/res/css/**`                                                                              | Holonet layout styles (room list, member list, presence)                                                             |
+| `apps/web/src/i18n/strings/en_EN.json`                                                             | Holonet strings (English only)                                                                                       |
+| `apps/desktop/src/updater.ts`                                                                      | Uses `getWindowsFeedUrl`                                                                                             |
+| `apps/desktop/src/electron-main.ts`, `store.ts`                                                    | Calls `setupHolonetZoom` and `getHolonetAppUserModelId`; adds the `holonetZoomLevel` store key                       |
+| `apps/desktop/build/icon.*`, `apps/web/res/vector-icons/*`                                         | Holonet icons                                                                                                        |
+| `packages/shared-components/.../RoomListItemView`, `RoomListItemWrapper`                           | Renders `CallParticipantsView`; room description bar on hover (`HolonetRoomDescriptionTooltip`)                      |
+| `pnpm-workspace.yaml`                                                                              | Registers the Element Call patches                                                                                   |
 
 ## How the web app and desktop app relate
 
