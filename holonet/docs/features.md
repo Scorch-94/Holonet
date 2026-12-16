@@ -167,7 +167,8 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   Check it still lines up when bumping Element Call.
 - **Hologram colours.** Everyone can pick their own hologram colour: twelve colours (one of them "clear": the picture
   keeps its own colours, with a white beam, scanlines and flicker) or the theme's colour (the default). Pick it from
-  the swatch button in the status bar's voice row during a call, or in Settings → Account under the profile picture.
+  the hologram button in the status bar's voice row during a call (a small projector whose beam and hologram show
+  your colour), or in Settings → Account under the profile picture.
   Saved in the user's profile as custom profile field `cloud.trevors.holonet.hologram_colour` (MSC4133 / Matrix
   1.16 extended profiles; needs a Synapse that supports them, otherwise saving shows an error and everyone stays on
   the theme colour). The Element Call page asks Holonet for each visible avatar's colour by user ID (the avatar's
