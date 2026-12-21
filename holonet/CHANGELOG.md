@@ -10,6 +10,21 @@ Versions are `2.<CI run number>.0`, so gaps between versions are normal (see
 
 ## Unreleased
 
+## 2.120.0 (2026-12-21)
+
+### Element update
+- Holonet is now based on Element 1.12.38, which fixes several serious security problems, including in message
+  encryption.
+- New from Element: previous and next arrows in the image viewer, a redesigned link preview while you type, and
+  custom emoji that animate inline.
+- Lots of Element fixes, such as editing messages that are still sending, files sent in threads, notifications that
+  showed twice, and Escape in dialogs.
+
+### Room list
+- Hovering over a room no longer pops up a second box with the room's full name, so only the description bar shows.
+- Drag a room onto another room in the same section to put it where you want. The list switches to a new "Custom order"
+  sort (in the room list's ⋯ menu), and your order follows you to your other devices.
+
 ## 2.114.0 (2026-12-21)
 
 ### Calls
