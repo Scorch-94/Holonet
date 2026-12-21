@@ -10,6 +10,16 @@ Versions are `2.<CI run number>.0`, so gaps between versions are normal (see
 
 ## Unreleased
 
+## 2.114.0 (2026-12-21)
+
+### Calls
+- The expanded call in the sidebar shows everyone's tiles again, even when you're the only one in the call.
+- The compact call in the sidebar has the reaction button too, so you can send sound emojis from it.
+
+### Desktop
+- Fixed: if you pinned Holonet to the taskbar from an older version, it could still open as a second icon beside the
+  pin. Holonet now updates the old pin when it starts, so it opens on the pinned icon.
+
 ## 2.110.0 (2026-12-21)
 
 ### Achievements

@@ -60,9 +60,10 @@ export const RoomListItemContent = memo(function RoomListItemContent({
         >
             {renderAvatar(item.room)}
             <Flex className={styles.content} gap="var(--cpd-space-2x)" align="center" justify="space-between">
-                {/* We truncate the room name when too long. Title here is to show the full name on hover */}
+                {/* We truncate the room name when too long. Holonet: no title with the full name, so hovering only
+                    shows the room description bar */}
                 <div className={styles.ellipsis}>
-                    <div className={styles.roomName} title={item.name} data-testid="room-name">
+                    <div className={styles.roomName} data-testid="room-name">
                         {item.name}
                         {item.userStatus && (
                             <Tooltip description={item.userStatus.text} maxWidth="30ch" maxLines={1}>

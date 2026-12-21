@@ -39,7 +39,6 @@ exports[`<RoomListItemView /> > renders Bold story 1`] = `
             <div
               class="RoomListItemView-module_roomName"
               data-testid="room-name"
-              title="Team Updates"
             >
               Team Updates
             </div>
@@ -169,7 +168,6 @@ exports[`<RoomListItemView /> > renders Default story 1`] = `
             <div
               class="RoomListItemView-module_roomName"
               data-testid="room-name"
-              title="General"
             >
               General
             </div>
@@ -299,7 +297,6 @@ exports[`<RoomListItemView /> > renders Invitation story 1`] = `
             <div
               class="RoomListItemView-module_roomName"
               data-testid="room-name"
-              title="Secret Project"
             >
               Secret Project
             </div>
@@ -447,7 +444,6 @@ exports[`<RoomListItemView /> > renders NoMessagePreview story 1`] = `
             <div
               class="RoomListItemView-module_roomName"
               data-testid="room-name"
-              title="General"
             >
               General
             </div>
@@ -571,7 +567,6 @@ exports[`<RoomListItemView /> > renders Selected story 1`] = `
             <div
               class="RoomListItemView-module_roomName"
               data-testid="room-name"
-              title="General"
             >
               General
             </div>
@@ -701,7 +696,6 @@ exports[`<RoomListItemView /> > renders UnsentMessage story 1`] = `
             <div
               class="RoomListItemView-module_roomName"
               data-testid="room-name"
-              title="General"
             >
               General
             </div>
@@ -849,7 +843,6 @@ exports[`<RoomListItemView /> > renders WithHoverMenu story 1`] = `
             <div
               class="RoomListItemView-module_roomName"
               data-testid="room-name"
-              title="General"
             >
               General
             </div>
@@ -979,7 +972,6 @@ exports[`<RoomListItemView /> > renders WithMention story 1`] = `
             <div
               class="RoomListItemView-module_roomName"
               data-testid="room-name"
-              title="General"
             >
               General
             </div>
@@ -1132,7 +1124,6 @@ exports[`<RoomListItemView /> > renders WithNotification story 1`] = `
             <div
               class="RoomListItemView-module_roomName"
               data-testid="room-name"
-              title="General"
             >
               General
             </div>
@@ -1274,7 +1265,6 @@ exports[`<RoomListItemView /> > renders WithVideoCall story 1`] = `
             <div
               class="RoomListItemView-module_roomName"
               data-testid="room-name"
-              title="General"
             >
               General
             </div>
@@ -1438,7 +1428,6 @@ exports[`<RoomListItemView /> > renders WithVoiceCall story 1`] = `
             <div
               class="RoomListItemView-module_roomName"
               data-testid="room-name"
-              title="General"
             >
               General
             </div>

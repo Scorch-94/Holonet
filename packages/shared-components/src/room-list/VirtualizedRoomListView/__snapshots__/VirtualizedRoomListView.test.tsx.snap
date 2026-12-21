@@ -65,7 +65,6 @@ exports[`<VirtualizedRoomListView /> > renders Default story 1`] = `
                       <div
                         class="RoomListItemView-module_roomName"
                         data-testid="room-name"
-                        title="General"
                       >
                         General
                       </div>
@@ -214,7 +213,6 @@ exports[`<VirtualizedRoomListView /> > renders Default story 1`] = `
                       <div
                         class="RoomListItemView-module_roomName"
                         data-testid="room-name"
-                        title="Random"
                       >
                         Random
                       </div>
@@ -336,7 +334,6 @@ exports[`<VirtualizedRoomListView /> > renders Default story 1`] = `
                       <div
                         class="RoomListItemView-module_roomName"
                         data-testid="room-name"
-                        title="Engineering"
                       >
                         Engineering
                       </div>
@@ -464,7 +461,6 @@ exports[`<VirtualizedRoomListView /> > renders Default story 1`] = `
                       <div
                         class="RoomListItemView-module_roomName"
                         data-testid="room-name"
-                        title="Design"
                       >
                         Design
                       </div>
@@ -586,7 +582,6 @@ exports[`<VirtualizedRoomListView /> > renders Default story 1`] = `
                       <div
                         class="RoomListItemView-module_roomName"
                         data-testid="room-name"
-                        title="Product"
                       >
                         Product
                       </div>
@@ -714,7 +709,6 @@ exports[`<VirtualizedRoomListView /> > renders Default story 1`] = `
                       <div
                         class="RoomListItemView-module_roomName"
                         data-testid="room-name"
-                        title="Marketing"
                       >
                         Marketing
                       </div>
@@ -859,7 +853,6 @@ exports[`<VirtualizedRoomListView /> > renders Default story 1`] = `
                       <div
                         class="RoomListItemView-module_roomName"
                         data-testid="room-name"
-                        title="Sales"
                       >
                         Sales
                       </div>
@@ -987,7 +980,6 @@ exports[`<VirtualizedRoomListView /> > renders Default story 1`] = `
                       <div
                         class="RoomListItemView-module_roomName"
                         data-testid="room-name"
-                        title="Support"
                       >
                         Support
                       </div>
@@ -1109,7 +1101,6 @@ exports[`<VirtualizedRoomListView /> > renders Default story 1`] = `
                       <div
                         class="RoomListItemView-module_roomName"
                         data-testid="room-name"
-                        title="Announcements"
                       >
                         Announcements
                       </div>
@@ -1237,7 +1228,6 @@ exports[`<VirtualizedRoomListView /> > renders Default story 1`] = `
                       <div
                         class="RoomListItemView-module_roomName"
                         data-testid="room-name"
-                        title="Off-topic"
                       >
                         Off-topic
                       </div>

@@ -113,7 +113,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="General"
                         >
                           General
                         </div>
@@ -262,7 +261,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Random"
                         >
                           Random
                         </div>
@@ -384,7 +382,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Engineering"
                         >
                           Engineering
                         </div>
@@ -512,7 +509,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Design"
                         >
                           Design
                         </div>
@@ -634,7 +630,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Product"
                         >
                           Product
                         </div>
@@ -762,7 +757,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Marketing"
                         >
                           Marketing
                         </div>
@@ -907,7 +901,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Sales"
                         >
                           Sales
                         </div>
@@ -1035,7 +1028,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Support"
                         >
                           Support
                         </div>
@@ -1157,7 +1149,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Announcements"
                         >
                           Announcements
                         </div>
@@ -1285,7 +1276,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Off-topic"
                         >
                           Off-topic
                         </div>
@@ -1407,7 +1397,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Team Alpha"
                         >
                           Team Alpha
                         </div>
@@ -1558,7 +1547,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Team Beta"
                         >
                           Team Beta
                         </div>
@@ -1680,7 +1668,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Project X"
                         >
                           Project X
                         </div>
@@ -1808,7 +1795,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Project Y"
                         >
                           Project Y
                         </div>
@@ -1930,7 +1916,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Water Cooler"
                         >
                           Water Cooler
                         </div>
@@ -2058,7 +2043,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Feedback"
                         >
                           Feedback
                         </div>
@@ -2203,7 +2187,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Ideas"
                         >
                           Ideas
                         </div>
@@ -2331,7 +2314,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Bugs"
                         >
                           Bugs
                         </div>
@@ -2453,7 +2435,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Features"
                         >
                           Features
                         </div>
@@ -2581,7 +2562,6 @@ exports[`<RoomListView /> > renders Default story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Releases"
                         >
                           Releases
                         </div>
@@ -3371,7 +3351,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="General"
                         >
                           General
                         </div>
@@ -3520,7 +3499,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Random"
                         >
                           Random
                         </div>
@@ -3642,7 +3620,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Engineering"
                         >
                           Engineering
                         </div>
@@ -3770,7 +3747,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Design"
                         >
                           Design
                         </div>
@@ -3892,7 +3868,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Product"
                         >
                           Product
                         </div>
@@ -4020,7 +3995,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Marketing"
                         >
                           Marketing
                         </div>
@@ -4165,7 +4139,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Sales"
                         >
                           Sales
                         </div>
@@ -4293,7 +4266,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Support"
                         >
                           Support
                         </div>
@@ -4415,7 +4387,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Announcements"
                         >
                           Announcements
                         </div>
@@ -4543,7 +4514,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Off-topic"
                         >
                           Off-topic
                         </div>
@@ -4665,7 +4635,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Team Alpha"
                         >
                           Team Alpha
                         </div>
@@ -4816,7 +4785,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Team Beta"
                         >
                           Team Beta
                         </div>
@@ -4938,7 +4906,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Project X"
                         >
                           Project X
                         </div>
@@ -5066,7 +5033,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Project Y"
                         >
                           Project Y
                         </div>
@@ -5188,7 +5154,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Water Cooler"
                         >
                           Water Cooler
                         </div>
@@ -5316,7 +5281,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Feedback"
                         >
                           Feedback
                         </div>
@@ -5461,7 +5425,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Ideas"
                         >
                           Ideas
                         </div>
@@ -5589,7 +5552,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Bugs"
                         >
                           Bugs
                         </div>
@@ -5711,7 +5673,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Features"
                         >
                           Features
                         </div>
@@ -5839,7 +5800,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Releases"
                         >
                           Releases
                         </div>
@@ -5961,7 +5921,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="General"
                         >
                           General
                         </div>
@@ -6112,7 +6071,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Random"
                         >
                           Random
                         </div>
@@ -6234,7 +6192,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Engineering"
                         >
                           Engineering
                         </div>
@@ -6362,7 +6319,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Design"
                         >
                           Design
                         </div>
@@ -6484,7 +6440,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Product"
                         >
                           Product
                         </div>
@@ -6612,7 +6567,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Marketing"
                         >
                           Marketing
                         </div>
@@ -6757,7 +6711,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Sales"
                         >
                           Sales
                         </div>
@@ -6885,7 +6838,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Support"
                         >
                           Support
                         </div>
@@ -7007,7 +6959,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Announcements"
                         >
                           Announcements
                         </div>
@@ -7135,7 +7086,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Off-topic"
                         >
                           Off-topic
                         </div>
@@ -7257,7 +7207,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Team Alpha"
                         >
                           Team Alpha
                         </div>
@@ -7408,7 +7357,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Team Beta"
                         >
                           Team Beta
                         </div>
@@ -7530,7 +7478,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Project X"
                         >
                           Project X
                         </div>
@@ -7658,7 +7605,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Project Y"
                         >
                           Project Y
                         </div>
@@ -7780,7 +7726,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Water Cooler"
                         >
                           Water Cooler
                         </div>
@@ -7908,7 +7853,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Feedback"
                         >
                           Feedback
                         </div>
@@ -8053,7 +7997,6 @@ exports[`<RoomListView /> > renders LargeFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Ideas"
                         >
                           Ideas
                         </div>
@@ -8378,7 +8321,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="General"
                               >
                                 General
                               </div>
@@ -8536,7 +8478,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Random"
                               >
                                 Random
                               </div>
@@ -8667,7 +8608,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Engineering"
                               >
                                 Engineering
                               </div>
@@ -8804,7 +8744,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Design"
                               >
                                 Design
                               </div>
@@ -8935,7 +8874,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Product"
                               >
                                 Product
                               </div>
@@ -9072,7 +9010,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Marketing"
                               >
                                 Marketing
                               </div>
@@ -9226,7 +9163,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Sales"
                               >
                                 Sales
                               </div>
@@ -9363,7 +9299,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Support"
                               >
                                 Support
                               </div>
@@ -9494,7 +9429,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Announcements"
                               >
                                 Announcements
                               </div>
@@ -9631,7 +9565,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Off-topic"
                               >
                                 Off-topic
                               </div>
@@ -9762,7 +9695,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Team Alpha"
                               >
                                 Team Alpha
                               </div>
@@ -9922,7 +9854,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Team Beta"
                               >
                                 Team Beta
                               </div>
@@ -10053,7 +9984,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Project X"
                               >
                                 Project X
                               </div>
@@ -10190,7 +10120,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Project Y"
                               >
                                 Project Y
                               </div>
@@ -10321,7 +10250,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Water Cooler"
                               >
                                 Water Cooler
                               </div>
@@ -10458,7 +10386,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Feedback"
                               >
                                 Feedback
                               </div>
@@ -10612,7 +10539,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Ideas"
                               >
                                 Ideas
                               </div>
@@ -10749,7 +10675,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Bugs"
                               >
                                 Bugs
                               </div>
@@ -10880,7 +10805,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Features"
                               >
                                 Features
                               </div>
@@ -11017,7 +10941,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Releases"
                               >
                                 Releases
                               </div>
@@ -11148,7 +11071,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="General"
                               >
                                 General
                               </div>
@@ -11308,7 +11230,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Random"
                               >
                                 Random
                               </div>
@@ -11439,7 +11360,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Engineering"
                               >
                                 Engineering
                               </div>
@@ -11634,7 +11554,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Design"
                               >
                                 Design
                               </div>
@@ -11765,7 +11684,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Product"
                               >
                                 Product
                               </div>
@@ -11902,7 +11820,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Marketing"
                               >
                                 Marketing
                               </div>
@@ -12056,7 +11973,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Sales"
                               >
                                 Sales
                               </div>
@@ -12193,7 +12109,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Support"
                               >
                                 Support
                               </div>
@@ -12324,7 +12239,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Announcements"
                               >
                                 Announcements
                               </div>
@@ -12461,7 +12375,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Off-topic"
                               >
                                 Off-topic
                               </div>
@@ -12592,7 +12505,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Team Alpha"
                               >
                                 Team Alpha
                               </div>
@@ -12752,7 +12664,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Team Beta"
                               >
                                 Team Beta
                               </div>
@@ -12883,7 +12794,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Project X"
                               >
                                 Project X
                               </div>
@@ -13020,7 +12930,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Project Y"
                               >
                                 Project Y
                               </div>
@@ -13151,7 +13060,6 @@ exports[`<RoomListView /> > renders LargeSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Water Cooler"
                               >
                                 Water Cooler
                               </div>
@@ -13429,7 +13337,6 @@ exports[`<RoomListView /> > renders SmallFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="General"
                         >
                           General
                         </div>
@@ -13578,7 +13485,6 @@ exports[`<RoomListView /> > renders SmallFlatList story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Random"
                         >
                           Random
                         </div>
@@ -13897,7 +13803,6 @@ exports[`<RoomListView /> > renders SmallSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="General"
                               >
                                 General
                               </div>
@@ -14055,7 +13960,6 @@ exports[`<RoomListView /> > renders SmallSectionList story 1`] = `
                               <div
                                 class="RoomListItemView-module_roomName"
                                 data-testid="room-name"
-                                title="Random"
                               >
                                 Random
                               </div>
@@ -14320,7 +14224,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="General"
                         >
                           General
                         </div>
@@ -14469,7 +14372,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Random"
                         >
                           Random
                         </div>
@@ -14591,7 +14493,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Engineering"
                         >
                           Engineering
                         </div>
@@ -14719,7 +14620,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Design"
                         >
                           Design
                         </div>
@@ -14841,7 +14741,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Product"
                         >
                           Product
                         </div>
@@ -14969,7 +14868,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Marketing"
                         >
                           Marketing
                         </div>
@@ -15114,7 +15012,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Sales"
                         >
                           Sales
                         </div>
@@ -15242,7 +15139,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Support"
                         >
                           Support
                         </div>
@@ -15364,7 +15260,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Announcements"
                         >
                           Announcements
                         </div>
@@ -15492,7 +15387,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Off-topic"
                         >
                           Off-topic
                         </div>
@@ -15614,7 +15508,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Team Alpha"
                         >
                           Team Alpha
                         </div>
@@ -15765,7 +15658,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Team Beta"
                         >
                           Team Beta
                         </div>
@@ -15887,7 +15779,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Project X"
                         >
                           Project X
                         </div>
@@ -16015,7 +15906,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Project Y"
                         >
                           Project Y
                         </div>
@@ -16137,7 +16027,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Water Cooler"
                         >
                           Water Cooler
                         </div>
@@ -16265,7 +16154,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Feedback"
                         >
                           Feedback
                         </div>
@@ -16410,7 +16298,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Ideas"
                         >
                           Ideas
                         </div>
@@ -16538,7 +16425,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Bugs"
                         >
                           Bugs
                         </div>
@@ -16660,7 +16546,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Features"
                         >
                           Features
                         </div>
@@ -16788,7 +16673,6 @@ exports[`<RoomListView /> > renders Toast story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Releases"
                         >
                           Releases
                         </div>
@@ -17026,7 +16910,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="General"
                         >
                           General
                         </div>
@@ -17175,7 +17058,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Random"
                         >
                           Random
                         </div>
@@ -17297,7 +17179,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Engineering"
                         >
                           Engineering
                         </div>
@@ -17425,7 +17306,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Design"
                         >
                           Design
                         </div>
@@ -17547,7 +17427,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Product"
                         >
                           Product
                         </div>
@@ -17675,7 +17554,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Marketing"
                         >
                           Marketing
                         </div>
@@ -17820,7 +17698,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Sales"
                         >
                           Sales
                         </div>
@@ -17948,7 +17825,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Support"
                         >
                           Support
                         </div>
@@ -18070,7 +17946,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Announcements"
                         >
                           Announcements
                         </div>
@@ -18198,7 +18073,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Off-topic"
                         >
                           Off-topic
                         </div>
@@ -18320,7 +18194,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Team Alpha"
                         >
                           Team Alpha
                         </div>
@@ -18471,7 +18344,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Team Beta"
                         >
                           Team Beta
                         </div>
@@ -18593,7 +18465,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Project X"
                         >
                           Project X
                         </div>
@@ -18721,7 +18592,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Project Y"
                         >
                           Project Y
                         </div>
@@ -18843,7 +18713,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Water Cooler"
                         >
                           Water Cooler
                         </div>
@@ -18971,7 +18840,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Feedback"
                         >
                           Feedback
                         </div>
@@ -19116,7 +18984,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Ideas"
                         >
                           Ideas
                         </div>
@@ -19244,7 +19111,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Bugs"
                         >
                           Bugs
                         </div>
@@ -19366,7 +19232,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Features"
                         >
                           Features
                         </div>
@@ -19494,7 +19359,6 @@ exports[`<RoomListView /> > renders WithActiveFilter story 1`] = `
                         <div
                           class="RoomListItemView-module_roomName"
                           data-testid="room-name"
-                          title="Releases"
                         >
                           Releases
                         </div>
