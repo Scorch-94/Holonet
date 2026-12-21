@@ -132,3 +132,16 @@ Please see LICENSE files in the repository root for full details.
         gap: var(--cpd-space-2x);
     }
 }
+
+/*
+ * The reaction menu in a short call, such as the compact call docked in the sidebar: Element Call places it low in the
+ * window, which runs off the bottom when the call is only a couple of hundred pixels tall. Centre it and let it
+ * scroll instead.
+ */
+@media (max-height: 420px) {
+    [class*="_reactionPopupMenuModal_"] {
+        --overlay-top: 50% !important;
+        max-block-size: calc(100vh - 8px);
+        overflow-y: auto;
+    }
+}
