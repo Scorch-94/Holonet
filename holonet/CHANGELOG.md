@@ -10,6 +10,35 @@ Versions are `2.<CI run number>.0`, so gaps between versions are normal (see
 
 ## Unreleased
 
+## 2.110.0 (2026-12-21)
+
+### Achievements
+- New achievements for time spent in calls: Comms Cadet (1 hour), Comms Officer (10 hours), Comms Commander (50 hours)
+  and Voice of the Holonet (200 hours). Settings → Achievements now groups badges into GIFs and Calls.
+
+### Timeline
+- Messages saying someone joined or left a room are now hidden. Invites, removals and bans still show. Anyone who
+  wants them back can turn on "Show join/leave messages" in Settings > Preferences.
+
+### Notifications
+- Pick the sound new messages make in Settings > Notifications: Element's classic sound, one of five new Holonet sounds
+  (Chime, Ping, Droplet, Comlink, Pluck) or a sound file of your own. Your choice follows you to every device.
+- Your phone stays quiet while you're using the Holonet desktop app. Phone notifications come back after 5 minutes
+  without using Holonet, unless you're in a call. Turn it off in Settings → Notifications. Needs a server setting
+  (`msc3881_enabled`) before it works.
+
+### Room list
+- Rooms can have their own description, separate from the topic. Set it in Room settings under General, and it shows when you hover over the room in the room list. Rooms without one still show their topic.
+
+### Calls
+- Switching between screen shares works every time. When several people share their screens, the back and next arrows
+  no longer miss a click when you press them quickly or while the call is busy.
+- The call docked in the sidebar now has the emoji (reaction) and screen share buttons, like the full call window.
+- Call controls wrap onto a second row in a narrow call instead of being cut off at the edge, at any window size or zoom.
+- Switch a call docked in the sidebar between a compact view (the shared screen or whoever is talking, plus the call
+  buttons) and an expanded view (everyone's tiles and all the call controls) with the button in the call's corner. In
+  the compact view the space under the call stays empty instead of showing room info. Holonet remembers your choice.
+
 ## 2.95.0 (2026-12-16)
 
 ### Profile
