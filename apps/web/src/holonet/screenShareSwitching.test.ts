@@ -49,6 +49,6 @@ describe.each(bundles())("Element Call %s bundle: switching between screen share
 
     it("scrolls to the chosen screen share itself instead of waiting for the browser to re-snap", () => {
         expect(source).toContain("function holonetScrollToSpotlightItem(");
-        expect(source.match(/holonetScrollToSpotlightItem\(h\.value,/g)).toHaveLength(2);
+        expect(source.match(/holonetScrollToSpotlightItem\(\w+\.value,/g)).toHaveLength(2);
     });
 });

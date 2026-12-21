@@ -283,6 +283,8 @@ packageExtensionsChecksum: sha256-q1StOOl3V9hnMOVERKsIio6iWOVJB7IFyBICiVg2cZw=
 
 patchedDependencies:
   '@arcmantle/vite-plugin-import-css-sheet': 8019aa9feca17db6bab3483612b4150c911d70b58fddc52bf2d7258a1484a747
+  '@element-hq/element-call-component@0.30.2': 05dd23cdc0d3bb505d65c763a08afd54dc3e84c6b69b14760f055095ec578946
+  '@element-hq/element-call-embedded@0.30.2': 058a661fbb83b00acb0571676930d06b762b59d8154a699d0f3f8c4a566639ae
   '@storybook/react@10.6.9': 544eb702406c645a0674377a638d35917f3da20947e5f7f1329f00ce85ba255c
   '@tanstack/virtual-core@3': 764c42cedcc501c8f5ee54723bbc3ca26a8a59d35f5b35a9ec6afdc3436149e7
   '@types/auto-launch': b60dc9846a11a1684ce52c55493f29ea398d3dc44b88f66ab44e9843d6c01538
@@ -508,7 +510,7 @@ importers:
         version: 7.29.16
       '@element-hq/element-call-component':
         specifier: 0.30.2
-        version: 0.30.2(@vector-im/compound-design-tokens@11.3.0)(@vector-im/compound-web@10.8.0)(react-dom@19.3.1)(react@19.3.1)
+        version: 0.30.2(patch_hash=05dd23cdc0d3bb505d65c763a08afd54dc3e84c6b69b14760f055095ec578946)(@vector-im/compound-design-tokens@11.3.0)(@vector-im/compound-web@10.8.0)(react-dom@19.3.1)(react@19.3.1)
       '@element-hq/element-web-module-api':
         specifier: workspace:*
         version: link:../../packages/module-api
@@ -746,7 +748,7 @@ importers:
         version: 7.29.16(@babel/core@7.29.16)(supports-color@10.2.2)
       '@element-hq/element-call-embedded':
         specifier: 0.30.2
-        version: 0.30.2
+        version: 0.30.2(patch_hash=058a661fbb83b00acb0571676930d06b762b59d8154a699d0f3f8c4a566639ae)
       '@element-hq/element-web-playwright-common':
         specifier: workspace:*
         version: link:../../packages/playwright-common
@@ -15154,14 +15156,14 @@ snapshots:
       - supports-color
     optional: true
 
-  '@element-hq/element-call-component@0.30.2(@vector-im/compound-design-tokens@11.3.0)(@vector-im/compound-web@10.8.0)(react-dom@19.3.1)(react@19.3.1)':
+  '@element-hq/element-call-component@0.30.2(patch_hash=05dd23cdc0d3bb505d65c763a08afd54dc3e84c6b69b14760f055095ec578946)(@vector-im/compound-design-tokens@11.3.0)(@vector-im/compound-web@10.8.0)(react-dom@19.3.1)(react@19.3.1)':
     dependencies:
       '@vector-im/compound-design-tokens': 11.3.0(@types/react@19.3.3)(react@19.3.1)
       '@vector-im/compound-web': 10.8.0(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.3)(@vector-im/compound-design-tokens@11.3.0)(react-dom@19.3.1)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@element-hq/element-call-embedded@0.30.2': {}
+  '@element-hq/element-call-embedded@0.30.2(patch_hash=058a661fbb83b00acb0571676930d06b762b59d8154a699d0f3f8c4a566639ae)': {}
 
   '@emnapi/core@1.11.0':
     dependencies:

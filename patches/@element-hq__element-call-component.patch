@@ -1,48 +1,48 @@
 diff --git a/dist/element-call.js b/dist/element-call.js
-index 7942463056f1796a6129f7b534fccd7128e0addc..fe3d7df9a752a3a5824c365c55809775c05d02dd 100644
+index e7699d2..b96578d 100644
 --- a/dist/element-call.js
 +++ b/dist/element-call.js
-@@ -22067,25 +22067,28 @@ var OB = (e) => {
- 	let { t: p } = P(), m = wt(), h = GA(() => new Gt(null)), g = JI(Mn((e) => h.next(e), [h]), e), _ = L(t.maximised$), v = L(t.background$), y = L(t.media$), [b, x] = U(y[0]?.id), S = rt(y), C = rt(b), w = y.findIndex((e) => e.id === b), T = y.at(w), E = w > 0, D = w !== -1 && w < y.length - 1, O = Mn(() => !!(m && document.fullscreenElement), [m]), k = O() ? _B : gB, A = Mn(() => {
- 		m && (O() ? document?.exitFullscreen() : m.requestFullscreen());
- 	}, [O, m]), j = GA(() => h.pipe(R((e) => new IntersectionObserver((e) => {
+@@ -93162,25 +93162,28 @@ var X1e = (e) => {
+ 	let { t: m } = xn(), h = d$(), g = E9(() => new XH(null)), _ = l9(ie((e) => g.next(e), [g]), e), v = $(t.maximised$), y = $(t.background$), b = $(t.media$), [x, S] = de(b[0]?.id), C = f$(b), w = f$(x), T = b.findIndex((e) => e.id === x), E = b.at(T), D = T > 0, O = T !== -1 && T < b.length - 1, k = ie(() => !!(h && document.fullscreenElement), [h]), A = k() ? B1e : z1e, ee = ie(() => {
+ 		h && (k() ? document?.exitFullscreen() : h.requestFullscreen());
+ 	}, [k, h]), te = E9(() => g.pipe(Z((e) => new IntersectionObserver((e) => {
 -		let t = e.find((e) => e.isIntersecting);
 +		let t;
 +		for (let n of e) n.isIntersecting ? t = n : t?.target === n.target && (t = void 0);
- 		t !== void 0 && x(t.target.getAttribute("data-id"));
+ 		t !== void 0 && S(t.target.getAttribute("data-id"));
  	}, {
  		root: e,
  		threshold: .5
--	})))), [ee, te] = yB((e) => e == null || e === b || y.every((t) => t.id !== e) ? null : e, [b]), ne = Mn(() => {
--		let e = S.current, t = e.findIndex((e) => e.id === C.current);
--		t > 0 && te(e[t - 1].id);
-+	})))), [ee, te] = yB((e) => e == null || e === b || y.every((t) => t.id !== e) ? null : e, [b]), holonetTarget = (C.holonetTarget = ee, w = y.findIndex((e) => e.id === (ee ?? b)), E = w > 0, D = w !== -1 && w < y.length - 1, ee), ne = Mn(() => {
-+		let e = S.current, t = e.findIndex((e) => e.id === (C.holonetTarget ?? C.current));
-+		t > 0 && (C.holonetTarget = e[t - 1].id, te(C.holonetTarget), holonetScrollToSpotlightItem(h.value, C.holonetTarget));
+-	})))), [ne, re] = V1e((e) => e == null || e === x || b.every((t) => t.id !== e) ? null : e, [x]), j = ie(() => {
+-		let e = C.current, t = e.findIndex((e) => e.id === w.current);
+-		t > 0 && re(e[t - 1].id);
++	})))), [ne, re] = V1e((e) => e == null || e === x || b.every((t) => t.id !== e) ? null : e, [x]), holonetTarget = (w.holonetTarget = ne, T = b.findIndex((e) => e.id === (ne ?? x)), D = T > 0, O = T !== -1 && T < b.length - 1, ne), j = ie(() => {
++		let e = C.current, t = e.findIndex((e) => e.id === (w.holonetTarget ?? w.current));
++		t > 0 && (w.holonetTarget = e[t - 1].id, re(w.holonetTarget), holonetScrollToSpotlightItem(g.value, w.holonetTarget));
  	}, [
+ 		w,
  		C,
- 		S,
--		te
-+		te,
-+		h
- 	]), M = Mn(() => {
--		let e = S.current, t = e.findIndex((e) => e.id === C.current);
--		t !== -1 && t !== e.length - 1 && te(e[t + 1].id);
-+		let e = S.current, t = e.findIndex((e) => e.id === (C.holonetTarget ?? C.current));
-+		t !== -1 && t !== e.length - 1 && (C.holonetTarget = e[t + 1].id, te(C.holonetTarget), holonetScrollToSpotlightItem(h.value, C.holonetTarget));
+-		re
++		re,
++		g
+ 	]), ae = ie(() => {
+-		let e = C.current, t = e.findIndex((e) => e.id === w.current);
+-		t !== -1 && t !== e.length - 1 && re(e[t + 1].id);
++		let e = C.current, t = e.findIndex((e) => e.id === (w.holonetTarget ?? w.current));
++		t !== -1 && t !== e.length - 1 && (w.holonetTarget = e[t + 1].id, re(w.holonetTarget), holonetScrollToSpotlightItem(g.value, w.holonetTarget));
  	}, [
+ 		w,
  		C,
- 		S,
--		te
-+		te,
-+		h
- 	]), N = n ? Pr : zr;
- 	return /* @__PURE__ */ K(zI.div, {
- 		ref: g,
-@@ -22171,6 +22174,13 @@ var OB = (e) => {
+-		re
++		re,
++		g
+ 	]), M = n ? et : at;
+ 	return /* @__PURE__ */ P(QQe.div, {
+ 		ref: _,
+@@ -93266,6 +93269,13 @@ var X1e = (e) => {
  	});
  };
- kB.displayName = "SpotlightTile";
+ A9.displayName = "SpotlightTile";
 +function holonetScrollToSpotlightItem(e, t) {
 +	let n = e?.querySelector(`[data-id="${CSS.escape(t)}"]`), r = n?.parentElement;
 +	r && r.scrollBy({
@@ -50,64 +50,14 @@ index 7942463056f1796a6129f7b534fccd7128e0addc..fe3d7df9a752a3a5824c365c55809775
 +		behavior: "instant"
 +	});
 +}
- var AB = {
+ var j9 = {
  	fixed: "_fixed_1s6z9_8",
  	scrolling: "_scrolling_1s6z9_9",
-@@ -24778,7 +24788,7 @@ var TH = async (e) => Promise.resolve(e), EH = class {
- 		this.handler$.next(TH);
- 	}
- 	constructor(e, t, n, r) {
--		this.scope = e, this.device = t, this.enabledByDefault = n, this.forceMute$ = r, this.handler$ = new Gt(TH), this.canControlDevices$ = Dt([this.device.available$, this.forceMute$]).pipe(R(([e, t]) => !t && e.size > 0)), this.data$ = this.scope.behavior(this.canControlDevices$.pipe(M(), R((e) => {
-+		this.scope = e, this.device = t, this.enabledByDefault = n, this.forceMute$ = r, this.handler$ = new Gt(TH), this.devicesConnectedBefore = !1, this.canControlDevices$ = Dt([this.device.available$, this.forceMute$]).pipe(R(([e, t]) => !t && e.size > 0)), this.data$ = this.scope.behavior(this.canControlDevices$.pipe(M(), R((e) => {
- 			if (W.info(`MuteState: canControlDevices: ${e}, enabled by default: ${this.enabledByDefault}`), !e) return W.info(`MuteState: devices connected: ${e}, disabling`), this.handler$.value(!1).catch((e) => {
- 				W.error("MuteState-disable: handler error", e);
- 			}), {
-@@ -24787,7 +24797,11 @@ var TH = async (e) => Promise.resolve(e), EH = class {
- 				set: null,
- 				toggle: null
- 			};
--			let t = this.enabledByDefault, n = new $e(), r = new $e(), i = new Gt(!1), a = he(n, r.pipe(R(() => !t)));
-+			// Holonet: backport of Element Call 0.29's fix. When the devices come back, show the mic as it really
-+			// is and turn it on if it should be, instead of showing it on while it stays off.
-+			let h = this.handler$.value !== TH, c = h && this.devicesConnectedBefore;
-+			this.devicesConnectedBefore = !0;
-+			let d = !c && this.enabledByDefault, t = !h && d, n = new $e(), r = new $e(), i = new Gt(!1), a = he(n, r.pipe(R(() => !t)));
- 			return {
- 				set: (e) => n.next(e),
- 				toggle: () => {
-@@ -24795,7 +24809,7 @@ var TH = async (e) => Promise.resolve(e), EH = class {
- 				},
- 				enabled$: new Tt((e) => {
- 					e.next(t);
--					let n = this.enabledByDefault, r = async () => {
-+					let n = d, r = async () => {
- 						if (t === n) i.next(!1);
- 						else {
- 							let a = t;
-@@ -24803,12 +24817,14 @@ var TH = async (e) => Promise.resolve(e), EH = class {
- 								W.error("MuteState: handler error", e);
- 							}));
- 						}
--					}, o = a.subscribe((e) => {
--						n = e, i.value === !1 && (i.next(!0), r().catch((e) => {
-+					}, u = () => {
-+						i.next(!0), r().catch((e) => {
- 							W.error("MuteState: handler error", e);
--						}));
-+						});
-+					}, o = a.subscribe((e) => {
-+						n = e, i.value === !1 && u();
- 					});
--					return () => {
-+					return t !== n && u(), () => {
- 						o.unsubscribe(), i.complete();
- 					};
- 				}),
-@@ -24842,7 +24858,7 @@ function OH(e, t, n) {
+@@ -96338,7 +96348,7 @@ function l4e(e, t, n) {
  		videoEnabled: !1
  	} : {
  		audioEnabled: !0,
--		videoEnabled: t != "audio"
+-		videoEnabled: t != o
 +		videoEnabled: !1
  	};
  }

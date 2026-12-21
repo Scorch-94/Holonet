@@ -124,8 +124,8 @@ patchedDependencies:
     # for video calls; there is no URL parameter or host option for it, so its initial mute state is patched.
     # Re-check calculateInitialMuteState (src/state/initialMuteState.ts) when bumping Element Call.
     # The same patches make switching between screen shares reliable (SpotlightTile, src/tile/SpotlightTile.tsx).
-    "@element-hq/element-call-component@0.28.2": patches/@element-hq__element-call-component.patch
-    "@element-hq/element-call-embedded@0.28.2": patches/@element-hq__element-call-embedded.patch
+    "@element-hq/element-call-component@0.30.2": patches/@element-hq__element-call-component.patch
+    "@element-hq/element-call-embedded@0.30.2": patches/@element-hq__element-call-embedded.patch
     # Tweaks to record screenshot diffs as vitest artifacts
     vitest-plugin-vis@5: patches/vitest-plugin-vis@5.7.0.patch
     storybook-addon-vis@4: patches/storybook-addon-vis@4.8.0.patch

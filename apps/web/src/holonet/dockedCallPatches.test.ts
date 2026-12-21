@@ -61,9 +61,9 @@ describe("Element Call embedded bundle: docked call patches", () => {
     it("keeps the reaction button in the picture-in-picture view", () => {
         // Upstream only adds it when modals are allowed, which they aren't in picture-in-picture.
         expect(source).toMatch(
-            /if\(\w+&&\w+\)\{let e;t\[64\]!==\w+\|\|t\[65\]!==\w+\|\|t\[66\]!==\w+\?\(e=\(0,\w+\.jsx\)\(\w+,\{size:\w+,reactionData:/,
+            /if\(\w+&&\w+\)\{let e;t\[\d+\]!==\w+\|\|t\[\d+\]!==\w+\|\|t\[\d+\]!==\w+\?\(e=\(0,\w+\.jsx\)\(\w+,\{size:\w+,reactionData:/,
         );
-        expect(source).not.toMatch(/if\(\w+&&\w+&&\w+\)\{let e;t\[64\]/);
+        expect(source).not.toMatch(/if\(\w+&&\w+&&\w+\)\{let e;t\[\d+\]!==\w+\|\|t\[\d+\]!==\w+\|\|t\[\d+\]!==\w+\?\(e=\(0,\w+\.jsx\)\(\w+,\{size:\w+,reactionData:/);
     });
 });
 
