@@ -7,7 +7,8 @@ Please see LICENSE files in the repository root for full details.
 
 /*
  * Holonet sound emojis, loaded into the embedded Element Call page (see holonet-call-reactions.js): their buttons in
- * Element Call's reaction menu, and the pictures that float up over the call.
+ * Element Call's reaction menu, and the pictures that float up over the call. Also keeps the reaction button in narrow
+ * calls, such as the call docked in the sidebar (see the end of this file).
  */
 
 /* Pictures fill the round reaction button, at the size of Element Call's emojis */
@@ -101,5 +102,33 @@ Please see LICENSE files in the repository root for full details.
         80% {
             opacity: 1;
         }
+    }
+}
+
+/*
+ * The call controls. In a narrow call, such as the call docked in the sidebar, Element Call hides the reaction (emoji)
+ * button below 320px wide and the screen share button below 370px wide. Holonet keeps both, and lets the controls wrap
+ * onto a second row instead of running off the edge, at any window width or zoom.
+ */
+[data-testid="footer-container"] > [class*="_buttons_"] {
+    flex-wrap: wrap;
+    justify-content: center;
+    min-width: 0;
+}
+
+[data-testid="footer-container"] > [class*="_buttons_"] > [class*="_raiseHand_"],
+[data-testid="footer-container"] > [class*="_buttons_"] > [class*="_shareScreen_"] {
+    display: flex;
+}
+
+/* Narrow calls: a little less space around and between the controls, so more of them fit on one row */
+@container element-call (width <= 500px) {
+    [data-testid="footer-container"] {
+        padding-left: calc(env(safe-area-inset-left) + var(--cpd-space-3x));
+        padding-right: calc(env(safe-area-inset-right) + var(--cpd-space-3x));
+    }
+
+    [data-testid="footer-container"] > [class*="_buttons_"] {
+        gap: var(--cpd-space-2x);
     }
 }

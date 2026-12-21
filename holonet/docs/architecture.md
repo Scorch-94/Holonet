@@ -67,7 +67,7 @@ Please see LICENSE files in the repository root for full details.
 | `apps/web/res/holonet/holonet-hologram.{css,js}`                                          | Runs inside the Element Call page; projector and hologram look for camera-off avatars             |
 | `apps/web/src/holonet/callReactions.ts`                                                   | Sound emojis: pictures on sounds, the bridge for the call page, showing other people's            |
 | `apps/web/src/holonet/injectCallReactions.ts`                                             | Build-time helper: links the sound emoji style and script into Element Call's `index.html`        |
-| `apps/web/res/holonet/holonet-call-reactions.{css,js}`                                    | Runs inside the Element Call page; sound emojis in the reaction menu and floating over the call   |
+| `apps/web/res/holonet/holonet-call-reactions.{css,js}`                                    | Runs inside the Element Call page; sound emojis, and keeps the reaction button in narrow calls    |
 | `apps/web/src/holonet/hologramColours.ts`                                                 | Hologram colours: the palette, reading/saving the profile field, the bridge for the call page     |
 | `apps/web/src/holonet/notificationSounds.ts`, `.../settings/HolonetNotificationSound.tsx` | Notification sound picker: bundled sounds, your own file, account data                            |
 | `holonet/scripts/make_notification_sounds.py`                                             | Makes the bundled notification sounds in `apps/web/res/media/holonet/`                            |
