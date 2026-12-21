@@ -52,7 +52,7 @@ Please see LICENSE files in the repository root for full details.
 | `apps/web/src/holonet/whatsNew.ts`, `WhatsNewDialog.tsx`, `showWhatsNew.ts`               | "What's new" window after an update, from the bundled `holonet/CHANGELOG.md`                      |
 | `apps/web/src/holonet/changelogEntries.ts`, `readChangelog.ts`                            | Folds `holonet/changelog.d/` entry files into the changelog at build time                         |
 | `apps/web/src/holonet/callBanner.ts`                                                      | Call banner state event: read, set, clear                                                         |
-| `apps/web/src/holonet/roomDescription.ts`                                                 | Room description (plain topic) shown in the bar beside a hovered room                             |
+| `apps/web/src/holonet/roomDescription.ts`                                                 | Room description (or topic) shown in the bar beside a hovered room; reads and saves it            |
 | `apps/web/src/holonet/callParticipants.ts`                                                | Lists people in a room's call for the room list                                                   |
 | `apps/web/src/holonet/voiceRooms.ts`                                                      | Voice room marker: `isVoiceRoom`, `setVoiceRoom`                                                  |
 | `apps/web/src/holonet/memberGroups.ts`                                                    | Splits the member list into Online / Away / Offline                                               |
@@ -105,6 +105,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/hooks/room/useRoomCall.ts`                                                           | Call buttons start a call immediately, Matrix calls first; shift-click opens the lobby                               |
 | `apps/web/src/components/views/rooms/RoomHeader/RoomHeader.tsx`                                    | No call-type picker; expand/collapse icons; phone icon on Join                                                       |
 | `apps/web/src/models/Call.ts`                                                                      | Tracks Element Call's mic state; `setMicrophoneEnabled` for the status bar                                           |
+| `apps/web/src/components/views/room_settings/RoomProfileSettings.tsx`                              | Room Description field under the topic                                                                               |
 | `apps/web/src/createRoom.ts`                                                                       | New rooms let everyone (PL 0) send `cloud.trevors.holonet.sound`                                                     |
 | `apps/web/src/theme.ts`                                                                            | Custom themes can set `holonet_style`; `setTheme` marks the body with it                                             |
 | `apps/web/src/stores/right-panel/RightPanelStore.ts`                                               | Rooms open with the member list showing                                                                              |

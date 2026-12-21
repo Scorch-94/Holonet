@@ -16,6 +16,7 @@ import { mkStubRoom, stubClient } from "test-utils";
 
 import RoomProfileSettings from "./RoomProfileSettings";
 import DMRoomMap from "../../../utils/DMRoomMap";
+import { ROOM_DESCRIPTION_EVENT_TYPE } from "../../../holonet/roomDescription";
 
 const BASE64_GIF = "R0lGODlhAQABAAAAACw=";
 const AVATAR_FILE = new File([Uint8Array.from(atob(BASE64_GIF), (c) => c.charCodeAt(0))], "avatar.gif", {
@@ -101,5 +102,49 @@ describe("RoomProfileSetting", () => {
         await user.click(screen.getByRole("button", { name: "Cancel" }));
 
         expect(roomNameInput).toHaveValue("");
+    });
+
+    describe("room description (Holonet)", () => {
+        it("saves a new description", async () => {
+            const user = userEvent.setup();
+            render(<RoomProfileSettings roomId={ROOM_ID} />);
+
+            await user.type(screen.getByLabelText("Room Description"), "Game nights");
+            await user.click(screen.getByRole("button", { name: "Save" }));
+
+            await waitFor(() =>
+                expect(client.sendStateEvent).toHaveBeenCalledWith(
+                    ROOM_ID,
+                    ROOM_DESCRIPTION_EVENT_TYPE,
+                    { description: "Game nights" },
+                    "",
+                ),
+            );
+        });
+
+        it("shows the saved description and puts it back on cancel", async () => {
+            const user = userEvent.setup();
+            vi.mocked(client).getRoom.mockReturnValue(room);
+            vi.spyOn(room.currentState, "getStateEvents").mockImplementation(
+                // @ts-ignore
+                (type: string): MatrixEvent[] | MatrixEvent | null => {
+                    if (type === ROOM_DESCRIPTION_EVENT_TYPE) {
+                        // @ts-ignore
+                        return { getContent: () => ({ description: "Old" }) };
+                    }
+                    return null;
+                },
+            );
+            render(<RoomProfileSettings roomId={ROOM_ID} />);
+
+            const field = screen.getByLabelText("Room Description");
+            expect(field).toHaveValue("Old");
+            await user.clear(field);
+            await user.type(field, "New");
+            await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+            expect(field).toHaveValue("Old");
+            expect(client.sendStateEvent).not.toHaveBeenCalled();
+        });
     });
 });
