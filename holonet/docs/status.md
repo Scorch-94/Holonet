@@ -40,7 +40,7 @@ After that release, the owner needs to open the soundboard panel and click **Set
 - Windows x64 only; no macOS/Linux desktop builds, installer not code-signed.
 - Soundboard "only admins replace/remove" is enforced by the app, not by Synapse.
 - Mute/deafen and soundboard playback can't be tested automatically (no LiveKit in CI).
-- No upstream Element merge has been done since the fork (Element 1.12.36).
+- Last upstream Element merge: 1.12.38 (2026-12-21), which brought security fixes and Element Call 0.30.2.
 - Holonet strings are English only.
 
 ## Ideas mentioned but not started

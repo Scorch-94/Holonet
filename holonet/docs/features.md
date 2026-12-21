@@ -155,12 +155,11 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   voice and video buttons come back with their usual icons.
 - Maximise/minimise call uses expand/collapse arrows instead of a camera icon.
 - **Mic on, camera off on join**, always. Element Call has no option for this, so `calculateInitialMuteState` is
-  patched in both `@element-hq/element-call-embedded` and `@element-hq/element-call-component` (pinned to **0.28.2** in
+  patched in both `@element-hq/element-call-embedded` and `@element-hq/element-call-component` (pinned to **0.30.2** in
   `pnpm-workspace.yaml`, patches in `patches/`). Redo the patches when bumping Element Call.
-- **Mic stays on when the device list blips.** Element Call 0.28.2 turns the mic off when the list of microphones is
-  briefly empty (common right at call start), then shows it as on again without turning it back on, so nobody hears
-  you until you mute and unmute. The same patches backport Element Call 0.29.0's fix to `MuteState` (the
-  `devicesConnectedBefore` change). Drop this part of the patches once Element Call is 0.29.0 or newer.
+- **Mic stays on when the device list blips.** Element Call 0.28 turned the mic off when the list of microphones was
+  briefly empty (common right at call start). Holonet patched in the fix from Element Call 0.29; since the Element
+  1.12.38 merge (Element Call 0.30.2) it comes from upstream and is no longer patched.
 - **Switching between screen shares works every time.** With several screen shares, Element Call shows one at a time
   with back and next arrows (`SpotlightTile`). Upstream (still in 0.30) only moved on once the browser had re-snapped
   the carousel and reported which share was in view, and read that report from the first entry of a batch, which can be

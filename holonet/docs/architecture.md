@@ -6,7 +6,7 @@
   Element Web (`apps/web`), Element Desktop (`apps/desktop`), shared components and modules. See the upstream
   [AGENTS.md](../../AGENTS.md) for how that monorepo works.
 - Holonet forked from upstream at commit `86e9d6c` (Element **1.12.36**, 2026-11-17). Every Holonet commit since is on
-  top of that.
+  top of that. Upstream **1.12.38** (2026-12-17) was merged in on 2026-12-21.
 - Default branch: **`holonet`**. All Holonet work lands there through pull requests. `develop` is upstream's branch
   and is not used for Holonet.
 - The obsolete `holocord` branch held a Discord-style test spinoff ("Holocord"). Its layout became the main Holonet app
@@ -151,7 +151,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 
 ## Merging upstream Element
 
-Not done yet since the fork. When it is:
+Last done for Element 1.12.38 (2026-12-21). Next time:
 
 1. Merge an upstream release tag into a branch off `holonet`, never the other way round.
 2. Expect conflicts in the files listed above. Search for `Holonet:` comments to find each edit and re-apply its intent.

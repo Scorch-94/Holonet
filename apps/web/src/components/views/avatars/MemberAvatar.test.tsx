@@ -74,15 +74,9 @@ describe("MemberAvatar", () => {
 
         it("requests a thumbnail by default", () => {
             const { container } = render(getComponent({ member }));
-            expect(getByTestId(container, "avatar-img")).toBeInTheDocument();
-            expect(mockClient.mxcUrlToHttp).toHaveBeenCalledWith(
-                "mxc://example.org/animated",
-                expect.any(Number),
-                expect.any(Number),
-                "crop",
-                false,
-                true,
-            );
+            const avatar = getByTestId(container, "avatar-img");
+            // Thumbnails are built with getHttpUriForMxc (not mxcUrlToHttp) since Element 1.12.38
+            expect(avatar.querySelector("img")?.getAttribute("src")).toContain("/thumbnail/example.org/animated");
             expect(mockClient.mxcUrlToHttp).not.toHaveBeenCalledWith(
                 "mxc://example.org/animated",
                 undefined,
