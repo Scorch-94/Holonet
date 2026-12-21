@@ -64,6 +64,7 @@ import { type ThreadPayload } from "./dispatcher/payloads/ThreadPayload";
 import { Action } from "./dispatcher/actions";
 import { addReplyToMessageContent } from "./utils/Reply";
 import type * as audioCompat from "./audio/compat";
+import { NOTIFICATION_SOUND_EVENT_TYPE } from "./holonet/notificationSounds";
 
 vi.mock("./utils/notifications", async () => ({
     ...(await vi.importActual<typeof notificationsUtils>("./utils/notifications")),
@@ -697,6 +698,19 @@ describe("Notifier", () => {
             expect(customPlaySpy).toHaveBeenCalledTimes(2);
             expect(customPlaySpy).toHaveBeenNthCalledWith(1, soundA.url);
             expect(customPlaySpy).toHaveBeenNthCalledWith(2, soundB.url);
+            customPlaySpy.mockRestore();
+        });
+
+        // Holonet: the notification sound picked in Settings > Notifications
+        it("plays the notification sound you picked when the room has none of its own", async () => {
+            await mockClient.setAccountData(NOTIFICATION_SOUND_EVENT_TYPE, { sound: "chime" });
+            // @ts-ignore - backgroundAudio is private
+            const customPlaySpy = vi.spyOn(notifier.backgroundAudio, "play").mockResolvedValue({} as any);
+
+            await notifier.playAudioNotification(testEvent, testRoom);
+
+            expect(customPlaySpy).toHaveBeenCalledWith("media/holonet/notification-chime.mp3");
+            expect(playSpy).not.toHaveBeenCalled();
             customPlaySpy.mockRestore();
         });
 
