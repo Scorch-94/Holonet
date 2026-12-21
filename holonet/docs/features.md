@@ -244,6 +244,8 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   the room is for, cut off after three lines. Screen readers hear it as the row's description while it is shown.
 - The text is the room's description, set in Room settings → General → **Room Description** (plain text, line breaks
   squashed). A room without one shows its topic (`m.room.topic`) instead, and a room with neither shows no bar.
+- The browser's own tooltip with the full room name (upstream's `title` on the name) is removed, so the description bar
+  is the only thing that pops up on hover. Long names are still cut off with "…".
 - Description: room state `cloud.trevors.holonet.room_description` `{ "description": "..." }`, `{}` = cleared. Saving
   an empty field clears it. Needs the same power level as other unknown state (50 by default).
 - Files: `apps/web/src/holonet/roomDescription.ts`, `RoomProfileSettings.tsx` (the field), `RoomListItemViewModel.ts`

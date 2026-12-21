@@ -144,6 +144,11 @@ describe("<RoomListItemView />", () => {
         expect(screen.getByRole("option")).toHaveAccessibleDescription(description);
     });
 
+    it("Holonet: doesn't show the full room name in a browser tooltip on hover", () => {
+        render(<WithDescription />);
+        expect(screen.getByTestId("room-name")).not.toHaveAttribute("title");
+    });
+
     it("Holonet: shows no description bar when the room has no description", async () => {
         const user = userEvent.setup();
         render(<Default />);
