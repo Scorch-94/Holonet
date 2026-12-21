@@ -30,9 +30,15 @@ describe("Holonet timeline setting defaults", () => {
         expect(shouldHideEvent(memberEvent({}, { avatar_url: "mxc://trevors.cloud/new" }))).toBe(true);
     });
 
-    it("still shows name changes, joins and leaves", () => {
+    it("hides joins and leaves by default", () => {
+        expect(SettingsStore.getDefaultValue("showJoinLeaves")).toBe(false);
+        expect(shouldHideEvent(memberEvent({ membership: "leave" }, { membership: "join" }))).toBe(true);
+        expect(shouldHideEvent(memberEvent({ membership: "join" }, { membership: "leave" }))).toBe(true);
+    });
+
+    it("still shows name changes and invites", () => {
         expect(SettingsStore.getDefaultValue("showDisplaynameChanges")).toBe(true);
-        expect(SettingsStore.getDefaultValue("showJoinLeaves")).toBe(true);
         expect(shouldHideEvent(memberEvent({ displayname: "aveo" }, { displayname: "Aveo" }))).toBe(false);
+        expect(shouldHideEvent(memberEvent({ membership: "leave" }, { membership: "invite" }))).toBe(false);
     });
 });
