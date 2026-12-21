@@ -211,11 +211,14 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
 ## Room descriptions on hover
 
 - Hovering over a room in the room list (or focusing it with the keyboard) shows a bar to the right of it with what
-  the room is for. The text is the room's topic (`m.room.topic`, plain text, line breaks squashed), cut off after three
-  lines. Rooms with no topic show no bar. Screen readers hear it as the row's description while it is shown.
-- No new event types or settings: the description is edited wherever the topic is (room settings, `/topic`).
-- Files: `apps/web/src/holonet/roomDescription.ts`, `RoomListItemViewModel.ts` (`description` in the snapshot, updated
-  on topic changes) and `packages/shared-components/.../RoomListItemView/HolonetRoomDescriptionTooltip.tsx`.
+  the room is for, cut off after three lines. Screen readers hear it as the row's description while it is shown.
+- The text is the room's description, set in Room settings → General → **Room Description** (plain text, line breaks
+  squashed). A room without one shows its topic (`m.room.topic`) instead, and a room with neither shows no bar.
+- Description: room state `cloud.trevors.holonet.room_description` `{ "description": "..." }`, `{}` = cleared. Saving
+  an empty field clears it. Needs the same power level as other unknown state (50 by default).
+- Files: `apps/web/src/holonet/roomDescription.ts`, `RoomProfileSettings.tsx` (the field), `RoomListItemViewModel.ts`
+  (`description` in the snapshot, updated on description and topic changes) and
+  `packages/shared-components/.../RoomListItemView/HolonetRoomDescriptionTooltip.tsx`.
 
 ## Status bar (mute, deafen)
 
