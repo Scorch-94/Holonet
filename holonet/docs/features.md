@@ -196,13 +196,16 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
 - **Compact or expanded docked call.** A button in the corner of the docked call's header switches between two views,
   remembered per device (localStorage `holonet_call_dock_mode`, default expanded). **Compact** keeps a short call
   window and puts Element Call in its picture-in-picture view (spotlight only: the shared screen or whoever is talking,
-  plus mic, camera and hang up) through Element Call's `window.controls.enablePip()` on the same-origin call page; the
+  plus mic, camera, screen share, the reaction button and hang up) through Element Call's `window.controls.enablePip()` on the same-origin call page; the
   room info card is left out so the space under the call stays empty, while other cards (threads, people, ...) still
   show under it. **Expanded** lets the call fill the sidebar, tall enough for Element Call's own layout with everyone's
   tiles and all its controls; the panel's card is hidden, and opening another card switches back to compact. How:
   `CallDock` in `holonet/callDock.ts` keeps the mode and re-checks the call page every second while a call is docked
   (Element Call only accepts the switch once its call is running); `HolonetCallDockModeButton` is the button and
-  `HolonetCallDockCard` wraps the right panel's card.
+  `HolonetCallDockCard` wraps the right panel's card. Two fixes live in the embedded Element Call patch: its grid
+  worked out zero columns for a tall, narrow window with one person in it (so the expanded view drew no tiles), and
+  its picture-in-picture view left out the reaction button. `holonet-call-reactions.css` centres the reaction menu in
+  short call windows so it doesn't run off the bottom. Redo these when bumping Element Call.
 - **The docked call keeps all its controls.** In a narrow call, such as the one docked in the sidebar, Element Call
   hides the reaction (emoji) button below 320 px wide and screen sharing below 370 px, and lets the rest run off the
   edge. Holonet keeps both buttons and wraps the controls onto more rows, with slightly tighter spacing below 500 px
