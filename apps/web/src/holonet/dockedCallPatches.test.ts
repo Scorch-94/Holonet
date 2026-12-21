@@ -63,7 +63,9 @@ describe("Element Call embedded bundle: docked call patches", () => {
         expect(source).toMatch(
             /if\(\w+&&\w+\)\{let e;t\[\d+\]!==\w+\|\|t\[\d+\]!==\w+\|\|t\[\d+\]!==\w+\?\(e=\(0,\w+\.jsx\)\(\w+,\{size:\w+,reactionData:/,
         );
-        expect(source).not.toMatch(/if\(\w+&&\w+&&\w+\)\{let e;t\[\d+\]!==\w+\|\|t\[\d+\]!==\w+\|\|t\[\d+\]!==\w+\?\(e=\(0,\w+\.jsx\)\(\w+,\{size:\w+,reactionData:/);
+        expect(source).not.toMatch(
+            /if\(\w+&&\w+&&\w+\)\{let e;t\[\d+\]!==\w+\|\|t\[\d+\]!==\w+\|\|t\[\d+\]!==\w+\?\(e=\(0,\w+\.jsx\)\(\w+,\{size:\w+,reactionData:/,
+        );
     });
 });
 
