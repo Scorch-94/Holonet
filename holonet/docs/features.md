@@ -53,9 +53,12 @@ A Discord-style layout, first built as a separate test app called Holocord and m
 - **Status bar** at the bottom-left of the room list. See [Status bar](#status-bar-mute-deafen).
 - **Compact message layout** on by default (`setting_defaults.useCompactLayout: true`; upstream only allowed that per
   device, Holonet made it configurable). Timeline tweaks in `apps/web/res/css/holonet/_HolonetTimeline.pcss`.
-- **Profile picture changes hidden** from the timeline by default ("aveo set a profile picture"); name changes,
-  joins and leaves still show. Members can turn them back on in Settings > Preferences ("Show avatar changes").
+- **Profile picture changes hidden** from the timeline by default ("aveo set a profile picture"); name changes
+  still show. Members can turn them back on in Settings > Preferences ("Show profile picture changes").
   Default set in `settings/Settings.tsx` (`showAvatarChanges: false`).
+- **Join and leave messages hidden** from the timeline by default ("aveo joined the room", "aveo left the room");
+  invites, removals and bans still show. Members can turn them back on in Settings > Preferences ("Show join/leave
+  messages"), or per room in its settings. Default set in `settings/Settings.tsx` (`showJoinLeaves: false`).
 - Spaces stay in Element's left icon rail. Settings are reached from the gear in the space bar.
 
 ## Presence badges
