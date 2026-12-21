@@ -55,6 +55,7 @@ Please see LICENSE files in the repository root for full details.
 | `apps/web/src/holonet/roomDescription.ts`                                                 | Room description (or topic) shown in the bar beside a hovered room; reads and saves it            |
 | `apps/web/src/holonet/callParticipants.ts`                                                | Lists people in a room's call for the room list                                                   |
 | `apps/web/src/holonet/voiceRooms.ts`                                                      | Voice room marker: `isVoiceRoom`, `setVoiceRoom`                                                  |
+| `apps/web/src/holonet/roomOrder.ts`, `ManualRoomSorter.ts`                                | Custom room order: account data, moving a room, the "Custom order" sorter                         |
 | `apps/web/src/holonet/memberGroups.ts`                                                    | Splits the member list into Online / Away / Offline                                               |
 | `apps/web/src/holonet/voiceControls.ts`                                                   | Mute / deafen state shared by the status bar and calls                                            |
 | `apps/web/src/holonet/callDock.ts`, `.../right_panel/HolonetCallDock*.tsx`                | Where the call window docks in the right sidebar, and its compact/expanded view                   |
@@ -112,6 +113,9 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/stores/right-panel/RightPanelStore.ts`                                               | Rooms open with the member list showing                                                                              |
 | `apps/web/src/viewmodels/structures/auto-collapse/behaviours/behaviours.ts`                        | Room list no longer collapses when a call starts                                                                     |
 | `apps/web/src/stores/room-list-v3/section.ts`, `skip-list/filters/SectionFilter.ts`                | Adds the Voice rooms section (`holonet.voice`)                                                                       |
+| `apps/web/src/stores/room-list-v3/RoomListStoreV3.ts`, `skip-list/sorters/index.ts`                | "Custom order" sort (`SortingAlgorithm.Manual`) and `moveRoom`; `PosthogTrackers.ts` leaves it out                   |
+| `apps/web/src/viewmodels/room-list/RoomListViewModel.ts`, `RoomListHeaderViewModel.ts`             | `moveRoom`; a dragged room's section stays open; the sort menu follows the setting                                   |
+| `packages/shared-components/.../VirtualizedRoomListView`, `RoomListHeaderView/menu`                | Rooms are drop targets for rooms of their section, with a line; "Custom order" in the sort menu                      |
 | `apps/web/src/viewmodels/room-list/RoomListItemViewModel.ts` (+ section header / list VMs)         | Call participants and banner under rooms; room description; voice room click / double-click join a call              |
 | `apps/web/src/components/viewmodels/memberlist/MemberListViewModel.ts`, `views/rooms/MemberList/*` | Presence-grouped member list with headings                                                                           |
 | `apps/web/src/components/views/avatars/MemberAvatar.tsx`                                           | `animated` prop: loads the original image so GIF avatars play                                                        |
