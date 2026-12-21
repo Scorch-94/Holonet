@@ -1371,6 +1371,10 @@
         "pick_colour": "Hologram color",
         "settings_description": "The color of your hologram when your camera is off in a call. Everyone in the call sees it."
     },
+    "holonet_room_description": {
+        "field_label": "Room Description",
+        "field_placeholder": "Shown when someone hovers over the room in the room list. Leave empty to use the topic."
+    },
     "holonet_soundboard": {
         "add": "Add sound",
         "add_emoji": "Make %(name)s a sound emoji in calls",
