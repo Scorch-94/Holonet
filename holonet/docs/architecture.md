@@ -83,7 +83,7 @@ Please see LICENSE files in the repository root for full details.
 | `.github/workflows/holonet-build.yml`                                                    | Build, test and release workflow                                                                  |
 | `.github/workflows/holonet-release-notes.yml`                                            | Fills in notes on published releases from the changelog                                           |
 | `holonet/scripts/release_notes.py`                                                       | Reads a version's changelog section (with `changelog.d/`); `--collect` records a release          |
-| `patches/@element-hq__element-call-{component,embedded}.patch`                           | Element Call patches: camera off on join, mic kept on (0.29 backport)                             |
+| `patches/@element-hq__element-call-{component,embedded}.patch`                           | Element Call patches: camera off on join, mic kept on (0.29 backport), screen share switching     |
 
 ## Upstream files Holonet changes
 
@@ -149,8 +149,9 @@ Not done yet since the fork. When it is:
    prompt, legacy calls opt-in.
 4. If `@element-hq/element-call-*` changes version, the patches in `patches/` and the version pins in
    `pnpm-workspace.yaml` must be redone (check `calculateInitialMuteState` in Element Call's
-   `src/state/initialMuteState.ts`). Also confirm the soundboard script still lands in the Element Call `index.html`;
-   the build workflow checks this.
+   `src/state/initialMuteState.ts`, and the `SpotlightTile` arrows in `src/tile/SpotlightTile.tsx`, which
+   `apps/web/src/holonet/screenShareSwitching.test.ts` checks for). Also confirm the soundboard script still lands in
+   the Element Call `index.html`; the build workflow checks this.
 5. Run the Holonet tests (see [development.md](development.md)) and the type checks.
 6. Leave the root `CHANGELOG.md` and the upstream parts of `README.md` as upstream has them; record the merge in
    [`holonet/CHANGELOG.md`](../CHANGELOG.md).

@@ -81,5 +81,5 @@ apps/desktop/src/holonet-update-feed.ts      GitHub Releases update feed for Squ
 apps/desktop/src/holonet-zoom.ts             Ctrl + scroll zoom in the desktop app
 .github/workflows/holonet-build.yml          Build + release workflow
 .github/workflows/holonet-release-notes.yml  Fills in notes on published releases
-patches/@element-hq__element-call-*.patch    Mic on / camera off patches
+patches/@element-hq__element-call-*.patch    Mic on / camera off, screen share switching patches
 ```
