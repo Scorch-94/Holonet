@@ -1297,6 +1297,15 @@
         "sent": "Sent"
     },
     "holonet_achievements": {
+        "calls_12000_description": "Spend 200 hours in calls",
+        "calls_12000_name": "Voice of the Holonet",
+        "calls_3000_description": "Spend 50 hours in calls",
+        "calls_3000_name": "Comms Commander",
+        "calls_600_description": "Spend 10 hours in calls",
+        "calls_600_name": "Comms Officer",
+        "calls_60_description": "Spend 1 hour in calls",
+        "calls_60_name": "Comms Cadet",
+        "calls_heading": "Calls",
         "dialog_title": "<strong>Settings:</strong> Achievements",
         "gifs_100_description": "Send 100 GIFs",
         "gifs_100_name": "GIF Slinger",
@@ -1308,6 +1317,7 @@
         "gifs_5_name": "GIF Rookie",
         "gifs_heading": "GIFs",
         "progress": "%(value)s / %(max)s",
+        "progress_hours": "%(value)s / %(max)s hours",
         "summary": "%(unlocked)s of %(total)s unlocked",
         "tier_bronze": "Bronze",
         "tier_gold": "Gold",
@@ -1350,6 +1360,10 @@
         "square": "Square",
         "title": "Profile picture shape",
         "zoom": "Zoom"
+    },
+    "holonet_call_dock": {
+        "switch_to_compact": "Switch to compact call view",
+        "switch_to_expanded": "Switch to expanded call view"
     },
     "holonet_hologram": {
         "button": "Hologram color: %(colour)s",

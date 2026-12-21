@@ -8,7 +8,7 @@ Please see LICENSE files in the repository root for full details.
 import { type MatrixClient } from "matrix-js-sdk/src/matrix";
 import { logger } from "matrix-js-sdk/src/logger";
 
-import { _td } from "../languageHandler";
+import { _t, _td } from "../languageHandler";
 import SdkConfig from "../SdkConfig";
 import { type AchievementRecord, type AchievementStat } from "./AchievementRecord";
 
@@ -68,7 +68,68 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
         name: _td("holonet_achievements|gifs_500_name"),
         description: _td("holonet_achievements|gifs_500_description"),
     },
+    {
+        id: "calls_60",
+        stat: "callMinutes",
+        threshold: 60,
+        tier: "bronze",
+        name: _td("holonet_achievements|calls_60_name"),
+        description: _td("holonet_achievements|calls_60_description"),
+    },
+    {
+        id: "calls_600",
+        stat: "callMinutes",
+        threshold: 600,
+        tier: "silver",
+        name: _td("holonet_achievements|calls_600_name"),
+        description: _td("holonet_achievements|calls_600_description"),
+    },
+    {
+        id: "calls_3000",
+        stat: "callMinutes",
+        threshold: 3000,
+        tier: "gold",
+        name: _td("holonet_achievements|calls_3000_name"),
+        description: _td("holonet_achievements|calls_3000_description"),
+    },
+    {
+        id: "calls_12000",
+        stat: "callMinutes",
+        threshold: 12000,
+        tier: "holo",
+        name: _td("holonet_achievements|calls_12000_name"),
+        description: _td("holonet_achievements|calls_12000_description"),
+    },
 ];
+
+/** Stats in the order the Settings tab groups them, with their section headings. */
+export const ACHIEVEMENT_STATS: readonly { stat: AchievementStat; heading: TranslationKey }[] = [
+    { stat: "gifsSent", heading: _td("holonet_achievements|gifs_heading") },
+    { stat: "callMinutes", heading: _td("holonet_achievements|calls_heading") },
+];
+
+/** Call minutes are shown in hours, with at most one decimal place. */
+function minutesToHours(minutes: number): number {
+    return Math.floor((minutes / 60) * 10) / 10;
+}
+
+/** Short text for an achievement's badge, such as "100" for 100 GIFs or "10h" for 10 hours in calls. */
+export function achievementBadgeText(achievement: AchievementDefinition): string {
+    if (achievement.stat === "callMinutes") return `${minutesToHours(achievement.threshold)}h`;
+    return String(achievement.threshold);
+}
+
+/** Progress towards an achievement, such as "7 / 20" GIFs or "2.5 / 10 hours" in calls. */
+export function achievementProgressText(achievement: AchievementDefinition, value: number): string {
+    const progress = Math.min(value, achievement.threshold);
+    if (achievement.stat === "callMinutes") {
+        return _t("holonet_achievements|progress_hours", {
+            value: minutesToHours(progress),
+            max: minutesToHours(achievement.threshold),
+        });
+    }
+    return _t("holonet_achievements|progress", { value: progress, max: achievement.threshold });
+}
 
 /** Makes a clean record from state event content, dropping anything malformed. */
 export function normaliseRecord(content: unknown): AchievementRecord {

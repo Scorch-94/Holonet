@@ -13,6 +13,8 @@ import SdkConfig from "../SdkConfig";
 import {
     ACHIEVEMENTS,
     ACHIEVEMENTS_STATE_EVENT_TYPE,
+    achievementBadgeText,
+    achievementProgressText,
     fetchAchievements,
     getAchievementsRoomId,
     normaliseRecord,
@@ -49,6 +51,23 @@ describe("achievements", () => {
 
     it("has GIF achievements at 5, 20, 100 and 500", () => {
         expect(ACHIEVEMENTS.filter((a) => a.stat === "gifsSent").map((a) => a.threshold)).toEqual([5, 20, 100, 500]);
+    });
+
+    it("has call achievements at 1, 10, 50 and 200 hours", () => {
+        expect(ACHIEVEMENTS.filter((a) => a.stat === "callMinutes").map((a) => a.threshold)).toEqual([
+            60, 600, 3000, 12000,
+        ]);
+    });
+
+    it("shows call achievements in hours", () => {
+        const gifs20 = ACHIEVEMENTS.find((a) => a.id === "gifs_20")!;
+        const calls600 = ACHIEVEMENTS.find((a) => a.id === "calls_600")!;
+        expect(achievementBadgeText(gifs20)).toBe("20");
+        expect(achievementBadgeText(calls600)).toBe("10h");
+        expect(achievementProgressText(gifs20, 7)).toBe("7 / 20");
+        expect(achievementProgressText(gifs20, 30)).toBe("20 / 20");
+        expect(achievementProgressText(calls600, 155)).toBe("2.5 / 10 hours");
+        expect(achievementProgressText(calls600, 9000)).toBe("10 / 10 hours");
     });
 
     it("cleans up stored records", () => {

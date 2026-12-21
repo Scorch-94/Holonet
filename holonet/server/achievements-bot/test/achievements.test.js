@@ -37,6 +37,12 @@ describe("addToStat", () => {
             [5, 20, 100, 500],
         );
     });
+    it("has call achievements at 60, 600, 3000 and 12000 minutes", () => {
+        assert.deepEqual(
+            DEFINITIONS.achievements.filter((a) => a.stat === "callMinutes").map((a) => a.threshold),
+            [60, 600, 3000, 12000],
+        );
+    });
     it("unlocks on the fifth GIF and only once", () => {
         let record = { stats: { gifsSent: 4 }, unlocked: {} };
         let result = addToStat(record, "gifsSent", 1, 1000);
