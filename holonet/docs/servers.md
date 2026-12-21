@@ -22,6 +22,14 @@ Matrix calls need, on Synapse: a recent release, the `openid` listener resource,
 features for MatrixRTC, and `rtc.trevors.cloud` advertised as the LiveKit focus. Presence should be enabled
 (`presence: enabled: true`) for the member list groups and badges.
 
+"No phone notifications while on the desktop app" needs MSC3881 turned on in Synapse's `homeserver.yaml`, then a
+restart:
+
+```yaml
+experimental_features:
+    msc3881_enabled: true
+```
+
 ## Voice backend (MatrixRTC)
 
 - Runbook: [`holonet/server/matrixrtc/README.md`](../server/matrixrtc/README.md) (Steps 0–7), with
