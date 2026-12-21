@@ -70,6 +70,12 @@ export function OptionMenuView({ vm }: OptionMenuViewProps): JSX.Element {
                 checked={activeSortOption === "alphabetical"}
                 onSelect={() => vm.sort("alphabetical")}
             />
+            {/* Holonet: the order the user dragged the rooms into */}
+            <RadioMenuItem
+                label={_t("room_list|sort_type|custom")}
+                checked={activeSortOption === "custom"}
+                onSelect={() => vm.sort("custom")}
+            />
             <MenuTitle title={_t("room_list|appearance")} />
             <CheckboxMenuItem
                 label={_t("room_list|show_message_previews")}

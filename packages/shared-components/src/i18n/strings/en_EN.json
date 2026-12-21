@@ -268,6 +268,7 @@
         "sort_type": {
             "activity": "Latest activity",
             "atoz": "A-Z",
+            "custom": "Custom order",
             "unread_first": "Unread first"
         },
         "space_menu": {

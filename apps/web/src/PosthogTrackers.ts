@@ -47,10 +47,12 @@ const loggedInPageTypeMap: Record<PageType | string, ScreenName> = {
     [PageType.UserView]: "User",
 };
 
-const SortingAlgorithmMap: Record<SortingAlgorithm, RoomListSortingAlgorithmChanged["newAlgorithm"]> = {
+const SortingAlgorithmMap: Record<SortingAlgorithm, RoomListSortingAlgorithmChanged["newAlgorithm"] | undefined> = {
     [SortingAlgorithm.Recency]: "Activity",
     [SortingAlgorithm.Unread]: "Unread",
     [SortingAlgorithm.Alphabetic]: "Alphabetic",
+    // Holonet: the analytics schema has no value for the custom order, so changes to or from it aren't tracked
+    [SortingAlgorithm.Manual]: undefined,
 };
 
 export default class PosthogTrackers {
@@ -141,10 +143,13 @@ export default class PosthogTrackers {
         oldAlgorithm: SortingAlgorithm,
         newAlgorithm: SortingAlgorithm,
     ): void {
+        const oldValue = SortingAlgorithmMap[oldAlgorithm];
+        const newValue = SortingAlgorithmMap[newAlgorithm];
+        if (!oldValue || !newValue) return;
         PosthogAnalytics.instance.trackEvent<RoomListSortingAlgorithmChanged>({
             eventName: "RoomListSortingAlgorithmChanged",
-            oldAlgorithm: SortingAlgorithmMap[oldAlgorithm],
-            newAlgorithm: SortingAlgorithmMap[newAlgorithm],
+            oldAlgorithm: oldValue,
+            newAlgorithm: newValue,
         });
     }
 
