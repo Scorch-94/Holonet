@@ -59,6 +59,7 @@ import SettingsStore from "../../settings/SettingsStore";
 import { startHelpSectionSeeder } from "../../holonet/HelpSectionSeeder";
 import { startAchievementWatcher } from "../../holonet/achievementWatcher";
 import { startAvatarRotation } from "../../holonet/avatarRotation";
+import { startPhonePushPause } from "../../holonet/phonePushPause";
 import { startAvatarStyles } from "../../holonet/avatarStyle";
 import { UpdatePrompt } from "../../holonet/UpdatePrompt";
 import { showWhatsNewIfUpdated } from "../../holonet/showWhatsNew";
@@ -230,6 +231,7 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
     // Holonet: stops the background check for new achievements
     private stopAchievementWatcher?: () => void;
     private stopAvatarRotation?: () => void;
+    private stopPhonePushPause?: () => void;
     // Holonet: draws avatars in their owners' shape and framing
     private stopAvatarStyles?: () => void;
 
@@ -1579,6 +1581,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
         this.stopAchievementWatcher = undefined;
         this.stopAvatarRotation?.();
         this.stopAvatarRotation = undefined;
+        this.stopPhonePushPause?.();
+        this.stopPhonePushPause = undefined;
         this.stopAvatarStyles?.();
         this.stopAvatarStyles = undefined;
         this.viewWelcome({
@@ -1852,6 +1856,9 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
             // Holonet: rotating profile pictures change while the app is open.
             this.stopAvatarRotation?.();
             this.stopAvatarRotation = startAvatarRotation(cli);
+            // Holonet: no phone notifications while you're using the desktop app.
+            this.stopPhonePushPause?.();
+            this.stopPhonePushPause = startPhonePushPause(cli, () => CallStore.instance.connectedCalls.size > 0);
             this.stopAvatarStyles?.();
             this.stopAvatarStyles = startAvatarStyles(cli);
         });

@@ -1402,6 +1402,12 @@
         "sound_pluck": "Pluck",
         "title": "Notification sound"
     },
+    "holonet_phone_push_pause": {
+        "description": "When you're using the Holonet desktop app, your phone stays quiet. Phone notifications come back after %(minutes)s minutes without a click or key press here, unless you're in a call.",
+        "error": "Couldn't save this setting. Check your connection and try again.",
+        "label": "No phone notifications while I'm on my computer",
+        "unsupported": "Your server can't do this yet. An admin needs to turn on msc3881_enabled in Synapse's experimental_features."
+    },
     "holonet_room_description": {
         "field_label": "Room Description",
         "field_placeholder": "Shown when someone hovers over the room in the room list. Leave empty to use the topic."

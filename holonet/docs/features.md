@@ -337,6 +337,27 @@ One shared soundboard for the whole server. Sounds play **into the call**, so ev
   `BUNDLED_NOTIFICATION_SOUNDS`.
 - Code: `holonet/notificationSounds.ts`, `settings/HolonetNotificationSound.tsx`; `Notifier.ts` plays it.
 
+## No phone notifications while on the desktop app
+
+- While you're using the Holonet **desktop app**, your phone doesn't buzz. Phone notifications come back once you've
+  gone 5 minutes without a click, key press or scroll in Holonet (only counted while its window has focus), unless
+  you're in a call there. Settings > Notifications has a switch for it ("No phone notifications while I'm on my
+  computer", on by default). The web app doesn't do this.
+- How: the server decides when to push to a phone, so the desktop app switches the account's phone **pushers** off
+  while you're active and back on when you're idle, using MSC3881 (one session toggling another session's push
+  notifications). The server must have `msc3881_enabled: true` (see [servers.md](servers.md)); without it the switch
+  says so and nothing happens. Turning a pusher back on starts it from "now", so the phone doesn't get a burst of the
+  messages you already saw on the computer.
+- Only `http` pushers that are on and belong to another session are touched. One switched off by hand (Settings >
+  Sessions) stays off. The pushers Holonet switched off are listed in account data
+  `cloud.trevors.holonet.phone_push_pause`, so any copy of Holonet can switch them back on: on sign-in, on quit, when
+  the setting is turned off, or after a crash the next time the desktop app starts. While active, the app checks
+  again once a minute, so a new phone or a second computer going idle is caught.
+- Known gap: if the desktop app crashes or loses its connection while you're active, the phone stays quiet until a
+  Holonet desktop app runs again (or someone switches the pusher on in Settings > Sessions).
+- Code: `holonet/phonePushPause.ts` (started from `MatrixChat.tsx` with the in-call check),
+  `settings/HolonetPhonePushPause.tsx`.
+
 ## Zoom (desktop)
 
 - Hold **Ctrl** (⌘ on macOS) and scroll to make the whole app bigger or smaller, from about 58% to 250%, in the same
