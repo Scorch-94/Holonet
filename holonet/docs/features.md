@@ -184,6 +184,14 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   appear. How: `RightPanel` renders `HolonetCallDockSlot`, which registers itself with `holonet/callDock.ts`;
   `PipContainer` renders its content into that slot with a portal when one exists, and tells the dock whether it has
   a call so `RoomView` can show the call-only sidebar. Styles: `res/css/holonet/_HolonetCallDock.pcss`.
+- **The docked call keeps all its controls.** In a narrow call, such as the one docked in the sidebar, Element Call
+  hides the reaction (emoji) button below 320 px wide and screen sharing below 370 px, and lets the rest run off the
+  edge. Holonet keeps both buttons and wraps the controls onto more rows, with slightly tighter spacing below 500 px
+  so more fit on one row. This works at any window size and zoom (Element Call sizes it from the call's own width).
+  How: a few rules at the end of `res/holonet/holonet-call-reactions.css`, which finds the controls by the readable
+  part of Element Call's hashed class names (`_buttons_`, `_raiseHand_`, `_shareScreen_`);
+  `holonet/callControls.test.ts` checks the bundled Element Call still uses them. The compact call (Element Call's
+  picture-in-picture layout) has no reaction button at all; that is unchanged.
 
 ## Voice rooms
 
