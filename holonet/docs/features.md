@@ -161,6 +161,12 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   briefly empty (common right at call start), then shows it as on again without turning it back on, so nobody hears
   you until you mute and unmute. The same patches backport Element Call 0.29.0's fix to `MuteState` (the
   `devicesConnectedBefore` change). Drop this part of the patches once Element Call is 0.29.0 or newer.
+- **Switching between screen shares works every time.** With several screen shares, Element Call shows one at a time
+  with back and next arrows (`SpotlightTile`). Upstream (still in 0.30) only moved on once the browser had re-snapped
+  the carousel and reported which share was in view, and read that report from the first entry of a batch, which can be
+  out of date. A click made before that, such as a quick second click or any click while the call kept the page busy,
+  did nothing. The same patches make each arrow scroll straight to its share, count on from the share a click is
+  already heading to, and read the newest entry for each share. Redo this when bumping Element Call.
 - **Hologram avatars.** In a call, a camera-off avatar sits over a small projector that shines a cone of light up over
   it; the avatar is tinted the hologram colour, with scanlines, a slight flicker and the odd tiny jitter. The colour
   follows the Holonet theme: cyan by default and with Broadcast, purple with Kyber, red with Empire, and changes live
@@ -232,11 +238,14 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
 ## Room descriptions on hover
 
 - Hovering over a room in the room list (or focusing it with the keyboard) shows a bar to the right of it with what
-  the room is for. The text is the room's topic (`m.room.topic`, plain text, line breaks squashed), cut off after three
-  lines. Rooms with no topic show no bar. Screen readers hear it as the row's description while it is shown.
-- No new event types or settings: the description is edited wherever the topic is (room settings, `/topic`).
-- Files: `apps/web/src/holonet/roomDescription.ts`, `RoomListItemViewModel.ts` (`description` in the snapshot, updated
-  on topic changes) and `packages/shared-components/.../RoomListItemView/HolonetRoomDescriptionTooltip.tsx`.
+  the room is for, cut off after three lines. Screen readers hear it as the row's description while it is shown.
+- The text is the room's description, set in Room settings → General → **Room Description** (plain text, line breaks
+  squashed). A room without one shows its topic (`m.room.topic`) instead, and a room with neither shows no bar.
+- Description: room state `cloud.trevors.holonet.room_description` `{ "description": "..." }`, `{}` = cleared. Saving
+  an empty field clears it. Needs the same power level as other unknown state (50 by default).
+- Files: `apps/web/src/holonet/roomDescription.ts`, `RoomProfileSettings.tsx` (the field), `RoomListItemViewModel.ts`
+  (`description` in the snapshot, updated on description and topic changes) and
+  `packages/shared-components/.../RoomListItemView/HolonetRoomDescriptionTooltip.tsx`.
 
 ## Status bar (mute, deafen)
 

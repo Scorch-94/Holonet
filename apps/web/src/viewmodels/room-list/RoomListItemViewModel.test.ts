@@ -46,6 +46,7 @@ import { RoomEchoChamber } from "../../stores/local-echo/RoomEchoChamber";
 import { RoomEchoContext } from "../../stores/local-echo/RoomEchoContext";
 import { getCallParticipants } from "../../holonet/callParticipants";
 import { startCallFromRoomList } from "../../holonet/roomListCall";
+import { ROOM_DESCRIPTION_EVENT_TYPE } from "../../holonet/roomDescription";
 
 // Holonet: the call mocks below use plain user IDs as members, so the participant list is
 // tested on its own in holonet/callParticipants.test.ts
@@ -599,6 +600,23 @@ describe("RoomListItemViewModel", () => {
             matrixClient.emit(RoomStateEvent.Events, event, room.currentState, null);
 
             expect(viewModel.getSnapshot().description).toBe("New topic");
+        });
+
+        it("prefers the room's description and follows its changes", () => {
+            setTopic("Topic");
+            viewModel = new RoomListItemViewModel({ room, client: matrixClient });
+
+            const event = new MatrixEvent({
+                type: ROOM_DESCRIPTION_EVENT_TYPE,
+                state_key: "",
+                room_id: room.roomId,
+                sender: matrixClient.getSafeUserId(),
+                content: { description: "What this room is for" },
+            });
+            room.currentState.setStateEvents([event]);
+            matrixClient.emit(RoomStateEvent.Events, event, room.currentState, null);
+
+            expect(viewModel.getSnapshot().description).toBe("What this room is for");
         });
     });
 

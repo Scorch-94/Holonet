@@ -49,7 +49,7 @@ import { fetchUserStatus } from "../../utils/userStatus";
 import { getCallParticipants } from "../../holonet/callParticipants";
 import { isVoiceRoom } from "../../holonet/voiceRooms";
 import { CALL_BANNER_EVENT_TYPE, getCallBannerUrl } from "../../holonet/callBanner";
-import { getRoomDescription } from "../../holonet/roomDescription";
+import { getRoomDescription, ROOM_DESCRIPTION_EVENT_TYPE } from "../../holonet/roomDescription";
 import { startCallFromRoomList } from "../../holonet/roomListCall";
 
 /**
@@ -149,7 +149,7 @@ export class RoomListItemViewModel
         // Subscribe to room-specific events
         this.disposables.trackListener(props.room, RoomEvent.Name, this.onRoomChanged);
         this.disposables.trackListener(props.room, RoomEvent.Tags, this.onRoomChanged);
-        // Holonet: the room's call banner and its description (topic) live in room state
+        // Holonet: the room's call banner and its description (or topic) live in room state
         props.client.on(RoomStateEvent.Events, this.onRoomStateEvent);
         this.disposables.track(() => {
             props.client.off(RoomStateEvent.Events, this.onRoomStateEvent);
@@ -230,12 +230,13 @@ export class RoomListItemViewModel
     };
 
     /**
-     * Holonet: updates the item when the room's call banner or description (topic) changes.
+     * Holonet: updates the item when the room's call banner, description or topic changes.
      * @param event - The room state event that changed.
      */
     private onRoomStateEvent: ClientEventHandlerMap[RoomStateEvent.Events] = (event: MatrixEvent): void => {
         if (event.getRoomId() !== this.props.room.roomId) return;
-        if (event.getType() === CALL_BANNER_EVENT_TYPE || event.getType() === EventType.RoomTopic) {
+        const type = event.getType();
+        if (type === CALL_BANNER_EVENT_TYPE || type === ROOM_DESCRIPTION_EVENT_TYPE || type === EventType.RoomTopic) {
             this.updateItem();
         }
     };
