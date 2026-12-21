@@ -40,8 +40,8 @@ describe("UserInfoAchievementsView", () => {
 
     it("shows another person's unlocked badges", async () => {
         vi.mocked(client.getStateEvent).mockResolvedValue({
-            stats: { gifsSent: 30 },
-            unlocked: { gifs_5: 1, gifs_20: 2 },
+            stats: { gifsSent: 30, callMinutes: 70 },
+            unlocked: { gifs_5: 1, gifs_20: 2, calls_60: 3 },
         });
         renderView();
         const list = await screen.findByRole("list", { name: "Achievements" });
@@ -49,6 +49,7 @@ describe("UserInfoAchievementsView", () => {
         expect(screen.getByLabelText("GIF Rookie: Send 5 GIFs")).toBeInTheDocument();
         expect(screen.getByLabelText("GIF Enthusiast: Send 20 GIFs")).toBeInTheDocument();
         expect(screen.queryByLabelText("GIF Slinger: Send 100 GIFs")).toBeNull();
+        expect(screen.getByLabelText("Comms Cadet: Spend 1 hour in calls")).toHaveTextContent("1h");
         expect(client.getStateEvent).toHaveBeenCalledWith(
             "!ach:server",
             "cloud.trevors.holonet.achievements",

@@ -5,8 +5,8 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
 Please see LICENSE files in the repository root for full details.
 */
 
-// Holonet achievements bot: joins rooms it is invited to, counts GIFs people send, and publishes
-// everyone's progress in the achievements room for the Holonet app to show.
+// Holonet achievements bot: joins rooms it is invited to, counts GIFs people send and minutes they
+// spend in calls, and publishes everyone's progress in the achievements room for the Holonet app to show.
 
 import path from "node:path";
 import {
@@ -20,6 +20,7 @@ import {
 import { StoreType } from "@matrix-org/matrix-sdk-crypto-nodejs";
 
 import { AchievementTracker } from "./tracker.js";
+import { CALL_MEMBER_EVENT_TYPE, CallTimeTracker } from "./calls.js";
 import { ensureAchievementsRoom } from "./room.js";
 
 function required(name) {
@@ -66,5 +67,37 @@ client.on("room.failed_decryption", (room, event, error) => {
     LogService.warn("achievements", `Could not decrypt ${event?.event_id} in ${room}: ${error?.message ?? error}`);
 });
 
+const calls = new CallTimeTracker({
+    record: (userId, stat, amount) => tracker.record(userId, stat, amount),
+    getMembership: async (room, stateKey) =>
+        (await client.getRoomState(room)).find((e) => e.type === CALL_MEMBER_EVENT_TYPE && e.state_key === stateKey) ??
+        null,
+    store: {
+        load: () => JSON.parse(storage.readValue("call_sessions") ?? "null"),
+        save: (data) => storage.storeValue("call_sessions", JSON.stringify(data)),
+    },
+    countFrom,
+    log,
+});
+
+client.on("room.event", (room, event) => {
+    if (room === roomId || event?.type !== CALL_MEMBER_EVENT_TYPE) return;
+    calls.onMembershipEvent(room, event).catch((e) => LogService.warn("achievements", e));
+});
+
 await client.start();
+
+// Pick up calls that were already going, or that ended while the bot was offline.
+for (const room of await client.getJoinedRooms()) {
+    if (room === roomId) continue;
+    try {
+        await calls.addRoomState(room, await client.getRoomState(room));
+    } catch (e) {
+        LogService.warn("achievements", `Could not read calls in ${room}: ${e?.message ?? e}`);
+    }
+}
+await calls.tick();
+// Save call minutes every 5 minutes, so long calls unlock achievements while they're still going.
+setInterval(() => calls.tick().catch((e) => LogService.warn("achievements", e)), 5 * 60 * 1000);
+
 log("Achievements bot started");

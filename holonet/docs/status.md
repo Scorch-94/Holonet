@@ -18,22 +18,22 @@ After that release, the owner needs to open the soundboard panel and click **Set
 
 ## Waiting on server work
 
-| Item            | What's needed                                                                                                                    |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| YouTube sounds  | Deploy `holonet/server/sound-clipper` on the Mac Studio, route it, then set `holonet_sound_clipper_url` in `holonet/config.json` |
-| Voice rooms     | Run `/voiceroom on` in the chosen rooms (Imperial Ruling Council, Outlander Club, The Executor)                                  |
-| Web app hosting | Serve the `holonet-webapp` tarball over HTTPS (e.g. `holonet.trevors.cloud`)                                                     |
-| Presence        | Confirm `presence: enabled: true` on Synapse, or member groups/badges show everyone offline                                      |
+| Item            | What's needed                                                                                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Achievements    | Create the `@achievements:trevors.cloud` account, run `holonet/server/achievements-bot` on the Mac Studio and invite it to the rooms that should count (guide in its README) |
+| YouTube sounds  | Deploy `holonet/server/sound-clipper` on the Mac Studio, route it, then set `holonet_sound_clipper_url` in `holonet/config.json`                                             |
+| Voice rooms     | Run `/voiceroom on` in the chosen rooms (Imperial Ruling Council, Outlander Club, The Executor)                                                                              |
+| Web app hosting | Serve the `holonet-webapp` tarball over HTTPS (e.g. `holonet.trevors.cloud`)                                                                                                 |
+| Presence        | Confirm `presence: enabled: true` on Synapse, or member groups/badges show everyone offline                                                                                  |
 
 ## Open branches (not merged)
 
-| Branch                          | What                                                                                                                                                                                                                                                                                                                             | State                                                                                                         |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `claude/project-thread-ykzfab`  | Mac Studio voice backend files (`holonet/server/matrixrtc/mac-studio/`) and the runbook's missing `.env.example`                                                                                                                                                                                                                 | Matches what is running; not yet PR'd/merged                                                                  |
-| `claude/project-thread-kheqqh`  | Achievements: a server bot (`holonet/server/achievements-bot`, Node 22) counts GIFs sent and writes per-user state in a shared achievements room; app shows a Settings → Achievements tab, unlock toasts and profile badges. First set: GIFs sent 5/20/100/500 (Bronze/Silver/Gold/Holo). Config key `holonet_achievements_room` | Built, not merged; bot not deployed. Branched before the layout merge, so it needs updating against `holonet` |
-| `holocord`                      | Old Holocord test app                                                                                                                                                                                                                                                                                                            | Obsolete; don't use                                                                                           |
-| `codex/gpttest`                 | A test file from tpz84 checking write access                                                                                                                                                                                                                                                                                     | Can be deleted                                                                                                |
-| other `claude/project-thread-*` | Branches of merged PRs                                                                                                                                                                                                                                                                                                           | Safe to delete                                                                                                |
+| Branch                          | What                                                                                                             | State                                        |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `claude/project-thread-ykzfab`  | Mac Studio voice backend files (`holonet/server/matrixrtc/mac-studio/`) and the runbook's missing `.env.example` | Matches what is running; not yet PR'd/merged |
+| `holocord`                      | Old Holocord test app                                                                                            | Obsolete; don't use                          |
+| `codex/gpttest`                 | A test file from tpz84 checking write access                                                                     | Can be deleted                               |
+| other `claude/project-thread-*` | Branches of merged PRs                                                                                           | Safe to delete                               |
 
 ## Known limitations
 
@@ -46,4 +46,3 @@ After that release, the owner needs to open the soundboard panel and click **Set
 ## Ideas mentioned but not started
 
 - Self-hosting a Gitea mirror / Windows build runner (GitHub stays the primary).
-- Achievements for call minutes.

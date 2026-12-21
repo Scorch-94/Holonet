@@ -10,7 +10,7 @@ import { Tooltip } from "@vector-im/compound-web";
 
 import { _t } from "../../../../languageHandler";
 import { useMatrixClientContext } from "../../../../contexts/MatrixClientContext";
-import { unlockedAchievements } from "../../../../holonet/achievements";
+import { achievementBadgeText, unlockedAchievements } from "../../../../holonet/achievements";
 import { useAchievements } from "../../../../holonet/useAchievements";
 
 interface Props {
@@ -37,7 +37,7 @@ export function UserInfoAchievementsView({ userId }: Props): JSX.Element | null 
                             aria-label={label}
                             tabIndex={0}
                         >
-                            {achievement.threshold}
+                            {achievementBadgeText(achievement)}
                         </li>
                     </Tooltip>
                 );
