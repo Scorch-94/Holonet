@@ -57,7 +57,7 @@ Please see LICENSE files in the repository root for full details.
 | `apps/web/src/holonet/voiceRooms.ts`                                                      | Voice room marker: `isVoiceRoom`, `setVoiceRoom`                                                  |
 | `apps/web/src/holonet/memberGroups.ts`                                                    | Splits the member list into Online / Away / Offline                                               |
 | `apps/web/src/holonet/voiceControls.ts`                                                   | Mute / deafen state shared by the status bar and calls                                            |
-| `apps/web/src/holonet/callDock.ts`, `.../right_panel/HolonetCallDockSlot.tsx`             | Where the call window docks in the right sidebar                                                  |
+| `apps/web/src/holonet/callDock.ts`, `.../right_panel/HolonetCallDock*.tsx`                | Where the call window docks in the right sidebar, and its compact/expanded view                   |
 | `apps/web/src/holonet/sounds.ts`                                                          | Soundboard sounds: list, add (link, file, YouTube), remove, play, permissions                     |
 | `apps/web/src/holonet/soundboardRoom.ts`                                                  | Finds, joins or creates the shared soundboard room                                                |
 | `apps/web/src/holonet/soundFavourites.ts`                                                 | Starred sounds in account data                                                                    |
@@ -118,8 +118,8 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `.../avatars/DecoratedRoomAvatarView.tsx`, `.../MemberList/tiles/common/PresenceIconView.tsx`      | Use `PresenceBadge`                                                                                                  |
 | `apps/web/src/components/views/rooms/RoomListPanel/RoomListPanel.tsx`                              | Mounts `HolonetStatusBar`                                                                                            |
 | `apps/web/src/Presence.ts`                                                                         | Sends the status picked in the status bar instead of the activity-based presence                                     |
-| `apps/web/src/components/structures/PipContainer.tsx`                                              | Renders the call into the sidebar's dock slot instead of the floating window when there is one                       |
-| `apps/web/src/components/structures/RightPanel.tsx`                                                | Renders `HolonetCallDockSlot` above the panel's card                                                                 |
+| `apps/web/src/components/structures/PipContainer.tsx`                                              | Renders the call (and the compact/expanded button) into the sidebar's dock slot instead of the floating window       |
+| `apps/web/src/components/structures/RightPanel.tsx`                                                | Renders `HolonetCallDockSlot` above the panel's card and wraps the card in `HolonetCallDockCard`                     |
 | `apps/web/src/components/structures/RoomView.tsx`                                                  | Shows a call-only sidebar when the right panel is closed and a call needs docking                                    |
 | `apps/web/webpack.config.ts`                                                                       | Injects the soundboard, hologram and sound emoji files into the bundled Element Call page                            |
 | `apps/web/webpack.config.ts`, `vitest.config.ts`                                                   | Define `__HOLONET_CHANGELOG__` (changelog with `changelog.d/`) for "What's new"                                      |

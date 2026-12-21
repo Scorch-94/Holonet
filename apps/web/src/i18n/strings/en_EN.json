@@ -1361,6 +1361,10 @@
         "title": "Profile picture shape",
         "zoom": "Zoom"
     },
+    "holonet_call_dock": {
+        "switch_to_compact": "Switch to compact call view",
+        "switch_to_expanded": "Switch to expanded call view"
+    },
     "holonet_hologram": {
         "button": "Hologram color: %(colour)s",
         "colour_blue": "Blue",

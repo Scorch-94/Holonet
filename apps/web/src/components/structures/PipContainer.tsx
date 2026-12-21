@@ -27,6 +27,7 @@ import { SDKContext } from "../../contexts/SDKContext.ts";
 import { DocumentPipStoreEvent } from "../../stores/DocumentPipStore";
 // Holonet: calls dock in the right sidebar instead of floating over the app.
 import { CALL_DOCK_UPDATE, callDock } from "../../holonet/callDock";
+import { HolonetCallDockModeButton } from "../views/right_panel/HolonetCallDockModeButton";
 
 const SHOW_CALL_IN_STATES = [
     CallState.Connected,
@@ -306,6 +307,7 @@ class PipContainerInner extends React.Component<IProps, IState> {
             return createPortal(
                 <div className="mx_HolonetCallDock_content">
                     {pipContent.map((create) => create({ onStartMoving: noop, onResize: noop }))}
+                    <HolonetCallDockModeButton />
                 </div>,
                 dockSlot,
             );
