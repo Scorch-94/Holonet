@@ -51,13 +51,15 @@ import { getArgs } from "./args.js";
 // Holonet: Ctrl + scroll zoom
 import { setupHolonetZoom } from "./holonet-zoom.js";
 // Holonet: group the window under the pinned taskbar icon
-import { getHolonetAppUserModelId } from "./holonet-app-user-model-id.js";
+import { getHolonetAppUserModelId, setupHolonetTaskbarPins } from "./holonet-app-user-model-id.js";
 import { configureSpellChecker } from "./spellcheck.js";
 import { type ConfigOptions, loadConfig } from "./config.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const buildConfig = getBuildConfig();
+// Holonet: Windows taskbar ID, see holonet-app-user-model-id.ts
+const holonetAppUserModelId = getHolonetAppUserModelId(buildConfig.appId);
 const protocolHandler = new ProtocolHandler(buildConfig.protocol);
 const args = getArgs(protocolHandler);
 
@@ -371,6 +373,8 @@ app.on("ready", async () => {
     webContentsHandler(global.mainWindow.webContents);
     // Holonet: scale the app with Ctrl + scroll and remember the zoom level
     setupHolonetZoom(global.mainWindow, store);
+    // Holonet: give taskbar pins made with an older ID the current one, so the window opens on them
+    setupHolonetTaskbarPins(holonetAppUserModelId);
 
     // Auto-recover from an upstream renderer/GPU-process crash (white screen, element-web#32222). This
     // is a MITIGATION of an upstream Electron/Chromium defect, not a root-cause fix — without it a dead
@@ -446,4 +450,4 @@ app.on("second-instance", (ev, commandLine, workingDirectory) => {
 // in order to get the title and icon to show up correctly.
 // Ref: https://stackoverflow.com/a/77314604/3525780
 // Holonet: Squirrel installs use the ID Squirrel puts on its shortcuts, so the window groups with a pinned icon
-app.setAppUserModelId(getHolonetAppUserModelId(buildConfig.appId));
+app.setAppUserModelId(holonetAppUserModelId);
