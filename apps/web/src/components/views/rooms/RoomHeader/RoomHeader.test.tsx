@@ -27,17 +27,7 @@ import {
 } from "matrix-js-sdk/src/matrix";
 import { KnownMembership } from "matrix-js-sdk/src/types";
 import { CryptoEvent, UserVerificationStatus } from "matrix-js-sdk/src/crypto-api";
-import {
-    act,
-    getAllByLabelText,
-    getByLabelText,
-    getByText,
-    queryByLabelText,
-    render,
-    type RenderOptions,
-    screen,
-    waitFor,
-} from "test-utils-rtl";
+import { act, getByLabelText, getByText, render, type RenderOptions, screen, waitFor } from "test-utils-rtl";
 import userEvent from "@testing-library/user-event";
 import { filterConsole, setupAsyncStoreWithClient, stubClient } from "test-utils";
 
@@ -251,6 +241,18 @@ describe("RoomHeader", () => {
         );
     });
 
+    it("anchors each call button's tooltip on the button rather than its icon", () => {
+        mockRoomMembers(room, 2);
+        render(<RoomHeader room={room} />, getWrapper());
+
+        // Holonet: Matrix calls have a single call button
+        for (const name of ["Video call"]) {
+            const button = screen.getByRole("button", { name });
+            expect(document.getElementById(button.getAttribute("aria-labelledby")!)).toHaveTextContent(name);
+            expect(button.querySelector("[aria-labelledby]")).toBeNull();
+        }
+    });
+
     it("should not show voice call button in managed hybrid environments", async () => {
         mockRoomMembers(room, 2);
         vi.spyOn(SdkConfig, "get").mockReturnValue({ widget_build_url: "https://widget.build.url" });
@@ -352,8 +354,8 @@ describe("RoomHeader", () => {
 
         it("should not show call buttons in a room with more than 2 members", () => {
             mockRoomMembers(room, 3);
-            const { container } = render(<RoomHeader room={room} />, getWrapper());
-            expect(queryByLabelText(container, "Video call")).not.toBeInTheDocument();
+            render(<RoomHeader room={room} />, getWrapper());
+            expect(screen.queryByRole("button", { name: "Video call" })).not.toBeInTheDocument();
         });
     });
 
@@ -397,8 +399,8 @@ describe("RoomHeader", () => {
                 // The JS-SDK does not export the class `MatrixCall` only the type
                 {} as MatrixCall,
             );
-            const { container } = render(<RoomHeader room={room} />, getWrapper());
-            for (const button of getAllByLabelText(container, "Ongoing call")) {
+            render(<RoomHeader room={room} />, getWrapper());
+            for (const button of screen.getAllByRole("button", { name: "Ongoing call" })) {
                 expect(button).toHaveAttribute("aria-disabled", "true");
             }
         });
@@ -480,8 +482,9 @@ describe("RoomHeader", () => {
                 vi.spyOn(room.currentState, "mayClientSendStateEvent").mockReturnValue(true);
                 vi.spyOn(CallStore.instance, "getCall").mockReturnValue(connectedElementCall());
                 vi.spyOn(DocumentPipStore, "isSupported", "get").mockReturnValue(true);
-                // The widget transport by default; the setting persists across tests, so set it explicitly
+                // The widget transport by default; the settings persist across tests, so set them explicitly
                 await SettingsStore.setValue("feature_element_call_react", null, SettingLevel.DEVICE, false);
+                await SettingsStore.setValue("feature_element_call_document_pip", null, SettingLevel.DEVICE, true);
             });
 
             it("offers minimising into PiP instead of starting a call", async () => {
@@ -540,6 +543,14 @@ describe("RoomHeader", () => {
 
             it("does not offer the browser window for the widget transport", async () => {
                 await SettingsStore.setValue("feature_element_call_react", null, SettingLevel.DEVICE, false);
+                render(<RoomHeader room={room} />, getWrapper());
+                expect(screen.queryByTestId("document-pip-button")).not.toBeInTheDocument();
+                expect(screen.getByRole("button", { name: "Maximise call" })).toBeInTheDocument();
+            });
+
+            it("does not offer the browser window without its feature flag", async () => {
+                await SettingsStore.setValue("feature_element_call_react", null, SettingLevel.DEVICE, true);
+                await SettingsStore.setValue("feature_element_call_document_pip", null, SettingLevel.DEVICE, false);
                 render(<RoomHeader room={room} />, getWrapper());
                 expect(screen.queryByTestId("document-pip-button")).not.toBeInTheDocument();
                 expect(screen.getByRole("button", { name: "Maximise call" })).toBeInTheDocument();
@@ -613,8 +624,8 @@ describe("RoomHeader", () => {
                 // The JS-SDK does not export the class `MatrixCall` only the type
                 {} as MatrixCall,
             );
-            const { container } = render(<RoomHeader room={room} />, getWrapper());
-            for (const button of getAllByLabelText(container, "Ongoing call")) {
+            render(<RoomHeader room={room} />, getWrapper());
+            for (const button of screen.getAllByRole("button", { name: "Ongoing call" })) {
                 expect(button).toHaveAttribute("aria-disabled", "true");
             }
         });
@@ -687,9 +698,9 @@ describe("RoomHeader", () => {
             vi.spyOn(CallStore.prototype, "connectedCalls", "get").mockReturnValue(
                 new Set([{ roomId: "some_other_room" } as Call]),
             );
-            const { container } = render(<RoomHeader room={room} />, getWrapper());
+            render(<RoomHeader room={room} />, getWrapper());
 
-            const [videoButton] = getAllByLabelText(container, "Ongoing call");
+            const [videoButton] = screen.getAllByRole("button", { name: "Ongoing call" });
 
             expect(videoButton).toHaveAttribute("aria-disabled", "true");
         });
@@ -847,6 +858,40 @@ describe("RoomHeader", () => {
             await user.click(screen.getByRole("button", { name: "Voice call" }));
             expect(screen.queryByRole("menuitem")).not.toBeInTheDocument();
             expect(placeCallSpy).toHaveBeenLastCalledWith(room.roomId, CallType.Voice);
+        });
+
+        // Holonet: the call buttons start a call straight away, so they open no menu
+        it("anchors the tooltips of the call buttons on the buttons", () => {
+            mockRoomMembers(room, 2);
+            vi.spyOn(room.currentState, "mayClientSendStateEvent").mockImplementation(
+                (key) => key === ElementCallMemberEventType.name,
+            );
+            render(<RoomHeader room={room} />, getWrapper());
+
+            for (const name of ["Video call"]) {
+                const button = screen.getByRole("button", { name });
+                expect(button).not.toHaveAttribute("aria-haspopup");
+                expect(document.getElementById(button.getAttribute("aria-labelledby")!)).toHaveTextContent(name);
+                expect(button.querySelector("[aria-labelledby]")).toBeNull();
+            }
+        });
+
+        // Holonet: Matrix calls have a single call button, and its tooltip says why calls are disabled
+        it("shows why calls are disabled in the call button's tooltip", () => {
+            mockRoomMembers(room, 2);
+            SdkConfig.add({
+                element_call: {
+                    use_exclusively: true,
+                },
+            });
+            // disallow element calls
+            vi.spyOn(room.currentState, "mayClientSendStateEvent").mockReturnValue(false);
+            render(<RoomHeader room={room} />, getWrapper());
+
+            const reason = "You do not have permission to start video calls";
+            const button = screen.getByRole("button", { name: reason });
+            expect(button).toHaveAttribute("aria-disabled", "true");
+            expect(document.getElementById(button.getAttribute("aria-labelledby")!)).toHaveTextContent(reason);
         });
     });
 

@@ -147,36 +147,24 @@ function RoomHeaderButtons({ room, extraButtons }: { room: Room; extraButtons?: 
     // only one of it (the voice call button would do the same). Legacy calls keep both buttons.
     const startsMatrixCall = callOptions[0] === PlatformCallType.ElementCall;
 
-    const videoCallIconWithTooltip = (
-        <Tooltip label={videoCallDisabledReason ?? _t("voip|video_call")}>
-            {startsMatrixCall ? <VoiceCallIcon /> : <VideoCallIcon />}
-        </Tooltip>
-    );
-
-    const voiceCallIconWithTooltip = (
-        <Tooltip label={videoCallDisabledReason ?? _t("voip|voice_call")}>
-            <VoiceCallIcon />
-        </Tooltip>
-    );
-
     // Holonet: the call buttons start a call straight away with the preferred call type (Matrix calls,
     // unless legacy calls are turned on in settings) instead of asking which kind of call to use.
     const startVideoCallButton = (
         <IconButton
             disabled={!!videoCallDisabledReason}
-            aria-label={videoCallDisabledReason ?? _t("voip|video_call")}
+            tooltip={videoCallDisabledReason ?? _t("voip|video_call")}
             onClick={videoClick}
         >
-            {videoCallIconWithTooltip}
+            {startsMatrixCall ? <VoiceCallIcon /> : <VideoCallIcon />}
         </IconButton>
     );
     const startVoiceCallButton = (
         <IconButton
             disabled={!!voiceCallDisabledReason}
-            aria-label={voiceCallDisabledReason ?? _t("voip|voice_call")}
+            tooltip={voiceCallDisabledReason ?? _t("voip|voice_call")}
             onClick={voiceClick}
         >
-            {voiceCallIconWithTooltip}
+            <VoiceCallIcon />
         </IconButton>
     );
 

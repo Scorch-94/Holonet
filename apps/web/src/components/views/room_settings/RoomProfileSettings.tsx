@@ -22,6 +22,7 @@ import {
     ROOM_DESCRIPTION_EVENT_TYPE,
     setRoomDescription,
 } from "../../../holonet/roomDescription";
+import { stripFileMetadataIfEnabled } from "../../../utils/media/stripFileMetadataIfEnabled";
 
 interface IProps {
     roomId: string;
@@ -160,7 +161,9 @@ export default class RoomProfileSettings extends React.Component<IProps, IState>
         }
 
         if (this.state.avatarFile) {
-            const { content_uri: uri } = await client.uploadContent(this.state.avatarFile);
+            const { content_uri: uri } = await client.uploadContent(
+                await stripFileMetadataIfEnabled(this.state.avatarFile),
+            );
             await client.sendStateEvent(this.props.roomId, EventType.RoomAvatar, { url: uri }, "");
             newState.originalAvatarUrl = uri;
             newState.avatarFile = null;
