@@ -1375,6 +1375,23 @@
         "pick_colour": "Hologram color",
         "settings_description": "The color of your hologram when your camera is off in a call. Everyone in the call sees it."
     },
+    "holonet_notification_sound": {
+        "choose_file": "Use a sound file of your own",
+        "custom": "Your own sound",
+        "custom_named": "Your own sound (%(name)s)",
+        "description": "The sound new messages make. A sound picked for one room in that room's settings still plays there.",
+        "error": "Couldn't save your notification sound. Check your connection and try again.",
+        "error_too_big": "That file is too big. Pick a short sound under 2 MB.",
+        "play": "Play %(name)s",
+        "play_short": "Play",
+        "sound_chime": "Chime",
+        "sound_classic": "Classic (Element)",
+        "sound_comlink": "Comlink",
+        "sound_droplet": "Droplet",
+        "sound_ping": "Ping",
+        "sound_pluck": "Pluck",
+        "title": "Notification sound"
+    },
     "holonet_soundboard": {
         "add": "Add sound",
         "add_emoji": "Make %(name)s a sound emoji in calls",
