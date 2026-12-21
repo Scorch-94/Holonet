@@ -34,4 +34,6 @@ export const enum SortingAlgorithm {
     Unread = "Unread",
     Recency = "Recency",
     Alphabetic = "Alphabetic",
+    /** Holonet: the order the user dragged the rooms into, see ManualRoomSorter. */
+    Manual = "Manual",
 }

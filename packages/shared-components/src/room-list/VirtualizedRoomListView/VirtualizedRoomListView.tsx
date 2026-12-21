@@ -25,7 +25,7 @@ import { RoomListSectionHeaderView, RoomListStickySectionHeaderView } from "./Ro
 import { RoomListSectionHeaderDragOverlayView } from "./RoomListSectionHeaderDragOverlayView";
 import { RoomListItemWrapper } from "./RoomListItemWrapper";
 import { RoomListItemDragOverlayView } from "./RoomListItemDragOverlayView";
-import { isSectionDragData, type RoomListDragData } from "./dragAndDrop";
+import { isRoomDragData, isSectionDragData, type RoomListDragData } from "./dragAndDrop";
 import { useRoomListAccessibilityPlugin } from "./RoomListAccessibilityPlugin";
 import styles from "./VirtualizedRoomListView.module.css";
 import { useI18n } from "../../core/i18n/i18nContext";
@@ -346,6 +346,7 @@ export function VirtualizedRoomListView({ vm, renderAvatar, onKeyDown }: Virtual
             onFocus: (item: string, e: React.FocusEvent) => void,
             isInLastSection?: boolean,
             roomIndexInSection?: number,
+            sectionId?: string,
         ): JSX.Element => {
             const { activeRoomIndex, roomCount, vm, isFlatList } = context.context;
             const isSelected = activeRoomIndex === index;
@@ -378,6 +379,7 @@ export function VirtualizedRoomListView({ vm, renderAvatar, onKeyDown }: Virtual
                     isFirstItem={isFirstItem}
                     isLastItem={isLastItem}
                     isInFlatList={isFlatList}
+                    sectionId={sectionId}
                 />
             );
         },
@@ -399,7 +401,15 @@ export function VirtualizedRoomListView({ vm, renderAvatar, onKeyDown }: Virtual
             const { sections } = context.context;
             const roomIndexInSection = sections[groupIndex].roomIds.findIndex((id) => id === roomId);
             const isInLastSection = groupIndex === sections.length - 1;
-            return getItemComponent(index, roomId, context, onFocus, isInLastSection, roomIndexInSection);
+            return getItemComponent(
+                index,
+                roomId,
+                context,
+                onFocus,
+                isInLastSection,
+                roomIndexInSection,
+                sections[groupIndex].id,
+            );
         },
         [getItemComponent],
     );
@@ -609,7 +619,9 @@ export function VirtualizedRoomListView({ vm, renderAvatar, onKeyDown }: Virtual
         <DragDropProvider<RoomListDragData>
             onDragStart={(event) => {
                 // Changing the state of sections (collapsed/expanded) while dragging a section header or a room causes a double readback for the a11y announcement.
-                vm.onSectionOrRoomDragStart();
+                // Holonet: a dragged room's section stays open so it can be reordered within it
+                const { source } = event.operation;
+                vm.onSectionOrRoomDragStart(isRoomDragData(source?.data) ? String(source.id) : undefined);
             }}
             onDragEnd={(event) => {
                 const { source, target } = event.operation;
@@ -618,6 +630,9 @@ export function VirtualizedRoomListView({ vm, renderAvatar, onKeyDown }: Virtual
                 if (event.canceled || !source || !target) return;
                 if (isSectionDragData(source.data)) {
                     vm.changeSectionOrder(String(source.id), String(target.id));
+                } else if (isRoomDragData(target.data)) {
+                    // Holonet: a room dropped on another room moves next to it
+                    vm.moveRoom(String(source.id), String(target.id));
                 } else {
                     vm.changeRoomSection(String(source.id), String(target.id));
                 }

@@ -7,8 +7,11 @@
 
 /** Drag payload for a section header. */
 export type SectionDragData = { type: "section"; index: number };
-/** Drag payload for a room item. */
-export type RoomDragData = { type: "room"; isDm: boolean };
+/**
+ * Drag payload for a room item. Holonet: `sectionId` and `index` (position in the whole list) let a
+ * room be dropped on another room of its section, with the line drawn on the side it will land.
+ */
+export type RoomDragData = { type: "room"; isDm: boolean; sectionId?: string; index?: number };
 /** Discriminated union of all drag payloads in the room list. */
 export type RoomListDragData = SectionDragData | RoomDragData;
 
@@ -46,4 +49,14 @@ export function rejectsDraggedRoom(accepted: AcceptedRoomKind, dragged: RoomList
         case "none":
             return true;
     }
+}
+
+/**
+ * Holonet: whether a room row refuses the room being dragged. Rooms can only be dropped on another
+ * room of the same section, to be moved next to it.
+ * @param sectionId - The section of the room row.
+ * @param dragged - The drag payload.
+ */
+export function rowRejectsDraggedRoom(sectionId: string | undefined, dragged: RoomListDragData | undefined): boolean {
+    return !isRoomDragData(dragged) || sectionId === undefined || dragged.sectionId !== sectionId;
 }

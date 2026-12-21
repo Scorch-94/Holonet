@@ -16,6 +16,7 @@ import { MetaSpace, UPDATE_HOME_BEHAVIOUR, UPDATE_SELECTED_SPACE } from "../../s
 import defaultDispatcher from "../../dispatcher/dispatcher";
 import { Action } from "../../dispatcher/actions";
 import SettingsStore from "../../settings/SettingsStore";
+import { SettingLevel } from "../../settings/SettingLevel";
 import { SortingAlgorithm } from "../../stores/room-list-v3/skip-list/sorters";
 import RoomListStoreV3 from "../../stores/room-list-v3/RoomListStoreV3";
 import {
@@ -126,6 +127,26 @@ describe("RoomListHeaderViewModel", () => {
 
             vm = new RoomListHeaderViewModel({ matrixClient, spaceStore: sdkContext.spaceStore });
             expect(vm.getSnapshot().activeSortOption).toBe("alphabetical");
+        });
+
+        it("Holonet: should show the custom order option when RoomList.preferredSorting is Manual", () => {
+            vi.spyOn(SettingsStore, "getValue").mockImplementation((settingName: string) => {
+                if (settingName === "RoomList.preferredSorting") return SortingAlgorithm.Manual;
+                return false;
+            });
+
+            vm = new RoomListHeaderViewModel({ matrixClient, spaceStore: sdkContext.spaceStore });
+            expect(vm.getSnapshot().activeSortOption).toBe("custom");
+        });
+
+        it("Holonet: should follow RoomList.preferredSorting when a dragged room switches it", () => {
+            const watchSpy = vi.spyOn(SettingsStore, "watchSetting");
+            vm = new RoomListHeaderViewModel({ matrixClient, spaceStore: sdkContext.spaceStore });
+            const call = watchSpy.mock.calls.find(([name]) => name === "RoomList.preferredSorting");
+            const callback = call![2] as (...args: unknown[]) => void;
+
+            callback("RoomList.preferredSorting", null, SettingLevel.DEVICE, null, SortingAlgorithm.Manual);
+            expect(vm.getSnapshot().activeSortOption).toBe("custom");
         });
 
         it("should show invite option when space is public", () => {
@@ -312,6 +333,7 @@ describe("RoomListHeaderViewModel", () => {
             ["recent" as const, SortingAlgorithm.Recency],
             ["alphabetical" as const, SortingAlgorithm.Alphabetic],
             ["unread-first" as const, SortingAlgorithm.Unread],
+            ["custom" as const, SortingAlgorithm.Manual],
         ])("should resort when sort is called with '%s'", (option, expectedAlgorithm) => {
             const resortSpy = vi.spyOn(RoomListStoreV3.instance, "resort").mockImplementation(vi.fn());
             vm = new RoomListHeaderViewModel({ matrixClient, spaceStore: sdkContext.spaceStore });

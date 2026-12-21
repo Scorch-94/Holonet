@@ -18,7 +18,8 @@ import styles from "./RoomListHeaderView.module.css";
 /**
  * The available sorting options for the room list.
  */
-export type SortOption = "recent" | "alphabetical" | "unread-first";
+// Holonet: "custom" is the order the user dragged the rooms into
+export type SortOption = "recent" | "alphabetical" | "unread-first" | "custom";
 
 /**
  * The available options for collapsing sections in the room list.

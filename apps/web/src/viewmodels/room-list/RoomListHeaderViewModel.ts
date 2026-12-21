@@ -77,6 +77,15 @@ export class RoomListHeaderViewModel
         );
         this.disposables.track(() => SettingsStore.unwatchSetting(settingsShowSectionsRef));
 
+        // Holonet: dragging a room switches the list to the custom order, so keep the sort menu in step
+        const preferredSortingRef = SettingsStore.watchSetting(
+            "RoomList.preferredSorting",
+            null,
+            (_settingName, _roomId, _level, _newValueAtLevel, newValue) =>
+                this.snapshot.merge({ activeSortOption: getSortOption(newValue as SortingAlgorithm) }),
+        );
+        this.disposables.track(() => SettingsStore.unwatchSetting(preferredSortingRef));
+
         // Listen for space changes
         this.disposables.trackListener(props.spaceStore, UPDATE_SELECTED_SPACE, this.onSpaceChange);
         this.disposables.trackListener(props.spaceStore, UPDATE_HOME_BEHAVIOUR, this.onHomeBehaviourChange);
@@ -210,6 +219,10 @@ export class RoomListHeaderViewModel
             case "unread-first":
                 newSortingAlgorithm = SortingAlgorithm.Unread;
                 break;
+            // Holonet: the order the user dragged the rooms into
+            case "custom":
+                newSortingAlgorithm = SortingAlgorithm.Manual;
+                break;
         }
         RoomListStoreV3.instance.resort(newSortingAlgorithm);
         this.snapshot.merge({ activeSortOption: option });
@@ -266,27 +279,32 @@ export class RoomListHeaderViewModel
 }
 
 /**
+ * Get the sort option shown in the menu for a sorting algorithm.
+ * @param sortingAlgorithm - The sorting algorithm.
+ */
+function getSortOption(sortingAlgorithm: SortingAlgorithm): SortOption {
+    switch (sortingAlgorithm) {
+        case SortingAlgorithm.Alphabetic:
+            return "alphabetical";
+        case SortingAlgorithm.Unread:
+            return "unread-first";
+        // Holonet: the order the user dragged the rooms into
+        case SortingAlgorithm.Manual:
+            return "custom";
+        case SortingAlgorithm.Recency:
+        default:
+            return "recent";
+    }
+}
+
+/**
  * Get the initial snapshot for the RoomListHeaderViewModel.
  * @param spaceStore - The space store instance.
  * @param matrixClient - The Matrix client instance.
  * @returns
  */
 function getInitialSnapshot(spaceStore: SpaceStore, matrixClient: MatrixClient): RoomListHeaderViewSnapshot {
-    const sortingAlgorithm = SettingsStore.getValue("RoomList.preferredSorting");
-
-    let activeSortOption: SortOption;
-    switch (sortingAlgorithm) {
-        case SortingAlgorithm.Alphabetic:
-            activeSortOption = "alphabetical";
-            break;
-        case SortingAlgorithm.Recency:
-            activeSortOption = "recent";
-            break;
-        case SortingAlgorithm.Unread:
-            activeSortOption = "unread-first";
-            break;
-    }
-
+    const activeSortOption = getSortOption(SettingsStore.getValue("RoomList.preferredSorting"));
     const isMessagePreviewEnabled = SettingsStore.getValue("RoomList.showMessagePreview");
 
     return {

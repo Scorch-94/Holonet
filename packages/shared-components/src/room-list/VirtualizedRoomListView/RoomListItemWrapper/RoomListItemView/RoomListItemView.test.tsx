@@ -30,6 +30,12 @@ const {
 } = composeStories(stories);
 
 describe("<RoomListItemView />", () => {
+    it.each(["top", "bottom"] as const)("Holonet: marks where a dragged room will land (%s)", (dropPosition) => {
+        const { container } = render(<Default dropPosition={dropPosition} />);
+        const className = dropPosition === "top" ? /dropTargetTop/ : /dropTargetBottom/;
+        expect(container.querySelector(".mx_RoomListItemView")?.className).toMatch(className);
+    });
+
     it("renders Default story", () => {
         const { container } = render(<Default />);
         expect(container).toMatchSnapshot();

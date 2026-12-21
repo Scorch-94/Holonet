@@ -114,6 +114,7 @@ describe("<VirtualizedRoomListView />", () => {
             // reach them, so explicitly reset call history for the spies under test.
             (Sections.args.changeRoomSection as any).mockClear?.();
             (Sections.args.changeSectionOrder as any).mockClear?.();
+            (Sections.args.moveRoom as any).mockClear?.();
             (Sections.args.onSectionOrRoomDragStart as any).mockClear?.();
             (Sections.args.onSectionOrRoomDragEnd as any).mockClear?.();
         });
@@ -141,6 +142,28 @@ describe("<VirtualizedRoomListView />", () => {
             await waitFor(() => {
                 expect(Sections.args.changeRoomSection).toHaveBeenCalledWith("!room0:server", "low-priority");
             });
+        });
+
+        it("Holonet: should call moveRoom when a room is dropped on another room of its section", async () => {
+            // Less than one row down from "General" is over the next room of the same section
+            const presses = Math.round(35 / KEYBOARD_DRAG_OFFSET);
+            const user = userEvent.setup();
+            renderWithMockContext(<Sections />);
+
+            const roomButton = await screen.findByRole("button", { name: "Open room General" });
+            roomButton.focus();
+
+            await user.keyboard(" "); // start drag
+            expect(Sections.args.onSectionOrRoomDragStart).toHaveBeenCalledWith("!room0:server");
+            for (let i = 0; i < presses; i++) {
+                await user.keyboard("{ArrowDown}");
+            }
+            await user.keyboard(" "); // drop
+
+            await waitFor(() => {
+                expect(Sections.args.moveRoom).toHaveBeenCalledWith("!room0:server", "!room1:server");
+            });
+            expect(Sections.args.changeRoomSection).not.toHaveBeenCalled();
         });
 
         it("does not reflect aria-pressed onto draggable room items or section headers", async () => {

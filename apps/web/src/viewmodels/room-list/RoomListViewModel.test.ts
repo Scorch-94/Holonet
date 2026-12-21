@@ -1984,6 +1984,24 @@ describe("RoomListViewModel", () => {
                     }
                 });
 
+                it("Holonet: should keep the dragged room's section open on drag start", () => {
+                    viewModel.onSectionOrRoomDragStart("!reg1:server");
+
+                    expect(viewModel.getSectionHeaderViewModel(DefaultTagID.Favourite).isExpanded).toBe(false);
+                    expect(viewModel.getSectionHeaderViewModel(CHATS_TAG).isExpanded).toBe(true);
+                    expect(viewModel.getSectionHeaderViewModel(DefaultTagID.LowPriority).isExpanded).toBe(false);
+                    expect(viewModel.getSnapshot().sections.find((s) => s.id === CHATS_TAG)!.roomIds).toEqual([
+                        "!reg1:server",
+                        "!reg2:server",
+                    ]);
+                });
+
+                it("Holonet: should delegate moveRoom to RoomListStoreV3.moveRoom", () => {
+                    const moveSpy = vi.spyOn(RoomListStoreV3.instance, "moveRoom").mockResolvedValue(undefined);
+                    viewModel.moveRoom("!reg2:server", "!reg1:server");
+                    expect(moveSpy).toHaveBeenCalledWith("!reg2:server", "!reg1:server");
+                });
+
                 it("should restore the pre-drag expansion state on drag end", async () => {
                     // Collapse Favourite before the drag; other sections remain expanded
                     await viewModel.getSectionHeaderViewModel(DefaultTagID.Favourite).onClick();

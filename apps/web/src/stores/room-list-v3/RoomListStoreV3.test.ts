@@ -41,6 +41,7 @@ import { SettingLevel } from "../../settings/SettingLevel.ts";
 import { CHATS_TAG, VOICE_TAG } from "./section";
 import { SDKContextClass } from "../../contexts/SDKContextClass.ts";
 import { UPDATE_EVENT } from "../AsyncStore.ts";
+import { ROOM_ORDER_EVENT_TYPE } from "../../holonet/roomOrder";
 
 describe("RoomListStoreV3", () => {
     /** Creates a store which is destroyed when the test finishes, so stores do not pile up across tests. */
@@ -128,6 +129,58 @@ describe("RoomListStoreV3", () => {
         sortedRooms = new RecencySorter(client.getSafeUserId()).sort(rooms);
         expect(store.getSortedRooms()).toEqual(sortedRooms);
         expect(store.activeSortAlgorithm).toEqual(SortingAlgorithm.Recency);
+    });
+
+    describe("Holonet: custom room order", () => {
+        it("moves a dropped room next to the target and switches to the custom order", async () => {
+            const { store, client } = await getRoomListStore();
+            const setValueSpy = vi.spyOn(SettingsStore, "setValue").mockResolvedValue();
+            const shown = store.getSortedRooms().map((room) => room.roomId);
+
+            await store.moveRoom(shown[3], shown[0]);
+
+            const expected = [shown[3], shown[0], shown[1], shown[2], ...shown.slice(4)];
+            expect(store.getSortedRooms().map((room) => room.roomId)).toEqual(expected);
+            expect(store.activeSortAlgorithm).toEqual(SortingAlgorithm.Manual);
+            expect(setValueSpy).toHaveBeenCalledWith(
+                "RoomList.preferredSorting",
+                null,
+                SettingLevel.DEVICE,
+                SortingAlgorithm.Manual,
+            );
+            expect(client.setAccountData).toHaveBeenCalledWith(ROOM_ORDER_EVENT_TYPE, { rooms: expected });
+        });
+
+        it("does nothing when the room is dropped on itself", async () => {
+            const { store, client } = await getRoomListStore();
+            const shown = store.getSortedRooms().map((room) => room.roomId);
+            await store.moveRoom(shown[0], shown[0]);
+            expect(store.activeSortAlgorithm).toEqual(SortingAlgorithm.Recency);
+            expect(client.setAccountData).not.toHaveBeenCalledWith(ROOM_ORDER_EVENT_TYPE, expect.anything());
+        });
+
+        it("re-sorts when the saved order changes on another device", async () => {
+            const { store, client, rooms } = await getRoomListStore();
+            vi.spyOn(SettingsStore, "setValue").mockResolvedValue();
+            store.resort(SortingAlgorithm.Manual);
+
+            const order = [rooms[2].roomId, rooms[0].roomId];
+            const event = new MatrixEvent({ type: ROOM_ORDER_EVENT_TYPE, content: { rooms: order } });
+            vi.mocked(client.getAccountData).mockImplementation((type) =>
+                type === ROOM_ORDER_EVENT_TYPE ? event : undefined,
+            );
+            dispatcher.dispatch(
+                { action: "MatrixActions.accountData", event_type: ROOM_ORDER_EVENT_TYPE, event },
+                true,
+            );
+
+            expect(
+                store
+                    .getSortedRooms()
+                    .slice(0, 2)
+                    .map((room) => room.roomId),
+            ).toEqual(order);
+        });
     });
 
     it("Uses preferred sorter on startup", async () => {

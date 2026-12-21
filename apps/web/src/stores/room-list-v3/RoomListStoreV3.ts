@@ -41,6 +41,8 @@ import { filterBoolean } from "../../utils/arrays";
 import { CHATS_TAG, createSection, deleteSection, editSection, getOrderedSectionTags, reorderSection } from "./section";
 import { DefaultTagID, type TagID } from "./skip-list/tag";
 import { SDKContextClass } from "../../contexts/SDKContextClass.ts";
+import { ManualRoomSorter } from "../../holonet/ManualRoomSorter";
+import { getRoomOrder, moveRoomInOrder, ROOM_ORDER_EVENT_TYPE, saveRoomOrder } from "../../holonet/roomOrder";
 
 export enum RoomListStoreV3Event {
     // The event/channel which is called when the room lists have been changed.
@@ -251,6 +253,25 @@ export class RoomListStoreV3Class extends AsyncStoreWithClient<EmptyObject> {
     }
 
     /**
+     * Holonet: moves a room next to another one, as dropped in the room list, and switches the list to
+     * the custom order. The new order starts from the order shown now, so no other room moves.
+     * @param roomId - The room being moved.
+     * @param targetRoomId - The room it was dropped on.
+     */
+    public async moveRoom(roomId: string, targetRoomId: string): Promise<void> {
+        if (!this.roomSkipList || !this.matrixClient) return;
+        const shown = this.getSortedRooms().map((room) => room.roomId);
+        const order = moveRoomInOrder(shown, roomId, targetRoomId);
+        if (order === shown) return;
+
+        // Show the new order straight away rather than after the account data round trip
+        this.roomSkipList.useNewSorter(new ManualRoomSorter(order), this.getRooms());
+        this.emit(LISTS_UPDATE_EVENT);
+        await SettingsStore.setValue("RoomList.preferredSorting", null, SettingLevel.DEVICE, SortingAlgorithm.Manual);
+        await saveRoomOrder(this.matrixClient, order);
+    }
+
+    /**
      * Currently active sorting algorithm if the store is ready or undefined otherwise.
      */
     public get activeSortAlgorithm(): SortingAlgorithm | undefined {
@@ -427,6 +448,13 @@ export class RoomListStoreV3Class extends AsyncStoreWithClient<EmptyObject> {
                 }
                 break;
             }
+            // Holonet: the custom room order changed, here or on another device
+            case ROOM_ORDER_EVENT_TYPE: {
+                if (this.roomSkipList?.activeSortAlgorithm !== SortingAlgorithm.Manual || !this.matrixClient) break;
+                this.roomSkipList.useNewSorter(new ManualRoomSorter(getRoomOrder(this.matrixClient)), this.getRooms());
+                needsEmit = true;
+                break;
+            }
         }
         if (needsEmit) this.scheduleEmit();
     }
@@ -455,6 +483,9 @@ export class RoomListStoreV3Class extends AsyncStoreWithClient<EmptyObject> {
                 return new RecencySorter(myUserId);
             case SortingAlgorithm.Unread:
                 return new UnreadSorter(myUserId);
+            // Holonet: the order the user dragged their rooms into
+            case SortingAlgorithm.Manual:
+                return new ManualRoomSorter(this.matrixClient ? getRoomOrder(this.matrixClient) : []);
             default:
                 logger.info(
                     `RoomListStoreV3: There is no sorting implementation for algorithm ${algorithm}, defaulting to recency sorter`,

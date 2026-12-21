@@ -252,6 +252,23 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   (`description` in the snapshot, updated on description and topic changes) and
   `packages/shared-components/.../RoomListItemView/HolonetRoomDescriptionTooltip.tsx`.
 
+## Custom room order
+
+- Drag a room onto another room in the same section to move it there: dragged upwards it lands above that room,
+  downwards below it, with a line showing where. While a room is dragged, the other sections fold away and its own
+  section stays open. Dropping a room on a section header still moves it to that section, as upstream.
+- The first drop switches the room list to the **Custom order** sort (⋯ menu → Sort), starting from the order shown at
+  that moment, so nothing else moves. Activity, Unread first and A-Z still work; picking Custom order again brings the
+  saved order back.
+- Rooms that aren't in the saved order yet (joined later) go below the ordered ones, A-Z.
+- Saved in account data `cloud.trevors.holonet.room_order` `{ "rooms": ["!id:server", ...] }`, one list for all
+  sections and spaces, so it is the same on every device. The chosen sort itself (`RoomList.preferredSorting`) is per
+  device, as upstream.
+- Only in the room list with sections; the flat list (sections off, or a filter showing one list) has no dragging.
+- Files: `apps/web/src/holonet/roomOrder.ts`, `ManualRoomSorter.ts`, `RoomListStoreV3.ts` (`moveRoom`, re-sorts when
+  the account data changes), `RoomListViewModel.ts`, `RoomListHeaderViewModel.ts` and in shared-components
+  `RoomListItemWrapper.tsx` (rooms as drop targets), `dragAndDrop.ts`, `VirtualizedRoomListView.tsx`.
+
 ## Status bar (mute, deafen)
 
 - Bottom-left of the room list: your avatar and presence, "Voice connected" + Disconnect when in a call, and buttons

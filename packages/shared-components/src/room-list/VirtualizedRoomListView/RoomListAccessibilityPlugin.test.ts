@@ -359,6 +359,7 @@ describe("RoomListAccessibilityPlugin", () => {
         };
         const ROOM_NAMES: Record<string, string> = {
             "!room:server": "My Room",
+            "!other:server": "Other Room",
         };
 
         function createMockVm(): RoomListViewModel {
@@ -423,6 +424,24 @@ describe("RoomListAccessibilityPlugin", () => {
             };
             expect(dragover!(event)).toBe("Fun will be dropped before Work");
             expect(dragend!(event)).toBe("Fun was dropped before Work");
+        });
+
+        it("Holonet: announces before/after the target room when a room is dragged over another room", () => {
+            const { dragover, dragend } = getAnnouncements(createMockVm());
+            const roomEntity = (id: string, index: number): A11yData["operation"]["source"] =>
+                ({
+                    id,
+                    data: { type: "room", isDm: false, sectionId: "work", index },
+                }) as A11yData["operation"]["source"];
+            const event: A11yData = {
+                operation: {
+                    source: roomEntity("!room:server", 1),
+                    target: roomEntity("!other:server", 4) as unknown as A11yData["operation"]["target"],
+                },
+                canceled: false,
+            };
+            expect(dragover!(event)).toBe("My Room will be dropped after Other Room");
+            expect(dragend!(event)).toBe("My Room was dropped after Other Room");
         });
 
         it("announces cancellation even when there is no target", () => {

@@ -41,6 +41,7 @@ const RoomListWrapperImpl = ({
     renderAvatar: renderAvatarProp,
     changeRoomSection,
     changeSectionOrder,
+    moveRoom,
     onSectionOrRoomDragStart,
     onSectionOrRoomDragEnd,
     ...rest
@@ -58,6 +59,7 @@ const RoomListWrapperImpl = ({
         setScrollToIndex,
         changeRoomSection,
         changeSectionOrder,
+        moveRoom,
         onSectionOrRoomDragStart,
         onSectionOrRoomDragEnd,
     });
@@ -104,6 +106,7 @@ const meta = {
         setScrollToIndex: fn(),
         changeRoomSection: fn(),
         changeSectionOrder: fn(),
+        moveRoom: fn(),
         onSectionOrRoomDragStart: fn(),
         onSectionOrRoomDragEnd: fn(),
     },
