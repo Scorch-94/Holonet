@@ -304,6 +304,20 @@ One shared soundboard for the whole server. Sounds play **into the call**, so ev
   `res/holonet/holonet-call-reactions.{css,js}`, `slash-commands/sound.tsx`, `RoomListPanel/HolonetSoundboardPanel.tsx`,
   `HolonetSoundboardIcon.tsx`, `createRoom.ts`.
 
+## Notification sound
+
+- Settings > Notifications has a **Notification sound** list: Element's own sound ("Classic", the default), five sounds
+  bundled with Holonet (Chime, Ping, Droplet, Comlink, Pluck), or a sound file of your own (under 2 MB, uploaded to the
+  homeserver). Each one has a **Play** button; picking one also plays it.
+- Saved in account data `cloud.trevors.holonet.notification_sound`, so it follows you to every device. The last file
+  of your own is kept after picking another sound, so you can switch back without uploading it again.
+- A sound picked for one room in that room's own notification settings (upstream feature) still wins in that room.
+- The bundled sounds are made from scratch by `holonet/scripts/make_notification_sounds.py` (sine waves and a plucked
+  string, no outside samples), so they are Holonet's own work under the repository's licence. They live in
+  `apps/web/res/media/holonet/notification-<id>.mp3`. To add or change one, edit the script, re-run it and add the id to
+  `BUNDLED_NOTIFICATION_SOUNDS`.
+- Code: `holonet/notificationSounds.ts`, `settings/HolonetNotificationSound.tsx`; `Notifier.ts` plays it.
+
 ## Zoom (desktop)
 
 - Hold **Ctrl** (⌘ on macOS) and scroll to make the whole app bigger or smaller, from about 58% to 250%, in the same

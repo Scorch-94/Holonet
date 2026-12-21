@@ -14,6 +14,7 @@ import Notifications from "../../Notifications";
 import NotificationSettings2 from "../../notifications/NotificationSettings2";
 import { SettingsSection } from "../../shared/SettingsSection";
 import SettingsTab from "../SettingsTab";
+import { HolonetNotificationSound } from "../../HolonetNotificationSound";
 
 export default class NotificationUserSettingsTab extends React.Component {
     public render(): React.ReactNode {
@@ -28,6 +29,10 @@ export default class NotificationUserSettingsTab extends React.Component {
                         <Notifications />
                     </SettingsSection>
                 )}
+                {/* Holonet: pick the sound new messages make */}
+                <SettingsSection>
+                    <HolonetNotificationSound />
+                </SettingsSection>
             </SettingsTab>
         );
     }

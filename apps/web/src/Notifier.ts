@@ -48,6 +48,7 @@ import ToastStore from "./stores/ToastStore";
 import { stripPlainReply } from "./utils/Reply";
 import { BackgroundAudio } from "./audio/BackgroundAudio";
 import { type MatrixDispatcher } from "./dispatcher/dispatcher.ts";
+import { notificationSoundUrl } from "./holonet/notificationSounds"; // Holonet: the sound picked in settings
 
 /*
  * Dispatches:
@@ -339,8 +340,12 @@ export default class Notifier extends TypedEventEmitter<keyof EmittedEvents, Emi
         }
         this.lastAudioNotificationMs.set(soundKey, now);
 
+        // Holonet: with no sound picked for this room, play the one picked in Settings > Notifications, if any.
+        const holonetSoundUrl = sound ? null : notificationSoundUrl(cli);
         if (sound) {
             await this.backgroundAudio.play(sound.url);
+        } else if (holonetSoundUrl) {
+            await this.backgroundAudio.play(holonetSoundUrl);
         } else {
             await this.backgroundAudio.pickFormatAndPlay("media/message", ["mp3", "ogg"]);
         }
