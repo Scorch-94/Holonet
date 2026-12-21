@@ -17,6 +17,11 @@ import AvatarSetting from "../settings/AvatarSetting";
 import { htmlSerializeFromMdIfNeeded } from "../../../editor/serialize";
 import DMRoomMap from "../../../utils/DMRoomMap";
 import { LocalRoom } from "../../../models/LocalRoom";
+import {
+    getSavedRoomDescription,
+    ROOM_DESCRIPTION_EVENT_TYPE,
+    setRoomDescription,
+} from "../../../holonet/roomDescription";
 
 interface IProps {
     roomId: string;
@@ -31,6 +36,10 @@ interface IState {
     avatarRemovalPending: boolean;
     originalTopic: string;
     topic: string;
+    // Holonet: the room's description, shown when hovering the room in the room list
+    originalDescription: string;
+    description: string;
+    canSetDescription: boolean;
     profileFieldsTouched: Record<string, boolean>;
     canSetName: boolean;
     canSetTopic: boolean;
@@ -79,6 +88,9 @@ export default class RoomProfileSettings extends React.Component<IProps, IState>
             avatarRemovalPending: false,
             originalTopic: topic,
             topic: topic,
+            originalDescription: getSavedRoomDescription(room), // Holonet
+            description: getSavedRoomDescription(room), // Holonet
+            canSetDescription: room.currentState.maySendStateEvent(ROOM_DESCRIPTION_EVENT_TYPE, userId), // Holonet
             profileFieldsTouched: {},
             canSetName: room.currentState.maySendStateEvent(EventType.RoomName, userId),
             canSetTopic: room.currentState.maySendStateEvent(EventType.RoomTopic, userId),
@@ -123,6 +135,7 @@ export default class RoomProfileSettings extends React.Component<IProps, IState>
             profileFieldsTouched: {},
             displayName: this.state.originalDisplayName,
             topic: this.state.originalTopic,
+            description: this.state.originalDescription, // Holonet
             avatarFile: null,
             avatarRemovalPending: false,
         });
@@ -163,6 +176,12 @@ export default class RoomProfileSettings extends React.Component<IProps, IState>
             // than a clearer `undefined` value. Synapse still requires a string in a topic.
             await client.setRoomTopic(this.props.roomId, this.state.topic, html);
             newState.originalTopic = this.state.topic;
+        }
+
+        // Holonet: the room description
+        if (this.state.originalDescription !== this.state.description) {
+            await setRoomDescription(client, this.props.roomId, this.state.description);
+            newState.originalDescription = this.state.description;
         }
 
         this.setState(newState as IState);
@@ -206,9 +225,25 @@ export default class RoomProfileSettings extends React.Component<IProps, IState>
         }
     };
 
+    /** Holonet: tracks edits to the room description like the other fields. */
+    private onDescriptionChanged = (e: React.ChangeEvent<HTMLTextAreaElement>): void => {
+        this.setState({
+            description: e.target.value,
+            profileFieldsTouched: {
+                ...this.state.profileFieldsTouched,
+                description: this.state.originalDescription !== e.target.value,
+            },
+        });
+    };
+
     public render(): React.ReactNode {
         let profileSettingsButtons;
-        if (this.state.canSetName || this.state.canSetTopic || this.state.canSetAvatar) {
+        if (
+            this.state.canSetName ||
+            this.state.canSetTopic ||
+            this.state.canSetAvatar ||
+            this.state.canSetDescription // Holonet
+        ) {
             profileSettingsButtons = (
                 <div className="mx_RoomProfileSettings_buttons">
                     <AccessibleButton
@@ -253,6 +288,18 @@ export default class RoomProfileSettings extends React.Component<IProps, IState>
                             value={this.state.topic}
                             autoComplete="off"
                             onChange={this.onTopicChanged}
+                            element="textarea"
+                        />
+                        {/* Holonet: what the room is for, shown when hovering it in the room list */}
+                        <Field
+                            className="mx_RoomProfileSettings_profile_controls_topic"
+                            label={_t("holonet_room_description|field_label")}
+                            placeholder={_t("holonet_room_description|field_placeholder")}
+                            disabled={!this.state.canSetDescription}
+                            type="text"
+                            value={this.state.description}
+                            autoComplete="off"
+                            onChange={this.onDescriptionChanged}
                             element="textarea"
                         />
                     </div>

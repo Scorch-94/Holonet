@@ -52,7 +52,7 @@ Please see LICENSE files in the repository root for full details.
 | `apps/web/src/holonet/whatsNew.ts`, `WhatsNewDialog.tsx`, `showWhatsNew.ts`               | "What's new" window after an update, from the bundled `holonet/CHANGELOG.md`                      |
 | `apps/web/src/holonet/changelogEntries.ts`, `readChangelog.ts`                            | Folds `holonet/changelog.d/` entry files into the changelog at build time                         |
 | `apps/web/src/holonet/callBanner.ts`                                                      | Call banner state event: read, set, clear                                                         |
-| `apps/web/src/holonet/roomDescription.ts`                                                 | Room description (plain topic) shown in the bar beside a hovered room                             |
+| `apps/web/src/holonet/roomDescription.ts`                                                 | Room description (or topic) shown in the bar beside a hovered room; reads and saves it            |
 | `apps/web/src/holonet/callParticipants.ts`                                                | Lists people in a room's call for the room list                                                   |
 | `apps/web/src/holonet/voiceRooms.ts`                                                      | Voice room marker: `isVoiceRoom`, `setVoiceRoom`                                                  |
 | `apps/web/src/holonet/memberGroups.ts`                                                    | Splits the member list into Online / Away / Offline                                               |
@@ -67,7 +67,7 @@ Please see LICENSE files in the repository root for full details.
 | `apps/web/res/holonet/holonet-hologram.{css,js}`                                          | Runs inside the Element Call page; projector and hologram look for camera-off avatars             |
 | `apps/web/src/holonet/callReactions.ts`                                                   | Sound emojis: pictures on sounds, the bridge for the call page, showing other people's            |
 | `apps/web/src/holonet/injectCallReactions.ts`                                             | Build-time helper: links the sound emoji style and script into Element Call's `index.html`        |
-| `apps/web/res/holonet/holonet-call-reactions.{css,js}`                                    | Runs inside the Element Call page; sound emojis in the reaction menu and floating over the call   |
+| `apps/web/res/holonet/holonet-call-reactions.{css,js}`                                    | Runs inside the Element Call page; sound emojis, and keeps the reaction button in narrow calls    |
 | `apps/web/src/holonet/hologramColours.ts`                                                 | Hologram colours: the palette, reading/saving the profile field, the bridge for the call page     |
 | `apps/web/src/holonet/notificationSounds.ts`, `.../settings/HolonetNotificationSound.tsx` | Notification sound picker: bundled sounds, your own file, account data                            |
 | `holonet/scripts/make_notification_sounds.py`                                             | Makes the bundled notification sounds in `apps/web/res/media/holonet/`                            |
@@ -85,7 +85,7 @@ Please see LICENSE files in the repository root for full details.
 | `.github/workflows/holonet-build.yml`                                                     | Build, test and release workflow                                                                  |
 | `.github/workflows/holonet-release-notes.yml`                                             | Fills in notes on published releases from the changelog                                           |
 | `holonet/scripts/release_notes.py`                                                        | Reads a version's changelog section (with `changelog.d/`); `--collect` records a release          |
-| `patches/@element-hq__element-call-{component,embedded}.patch`                            | Element Call patches: camera off on join, mic kept on (0.29 backport)                             |
+| `patches/@element-hq__element-call-{component,embedded}.patch`                            | Element Call patches: camera off on join, mic kept on (0.29 backport), screen share switching     |
 
 ## Upstream files Holonet changes
 
@@ -105,6 +105,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/hooks/room/useRoomCall.ts`                                                           | Call buttons start a call immediately, Matrix calls first; shift-click opens the lobby                               |
 | `apps/web/src/components/views/rooms/RoomHeader/RoomHeader.tsx`                                    | No call-type picker; expand/collapse icons; phone icon on Join                                                       |
 | `apps/web/src/models/Call.ts`                                                                      | Tracks Element Call's mic state; `setMicrophoneEnabled` for the status bar                                           |
+| `apps/web/src/components/views/room_settings/RoomProfileSettings.tsx`                              | Room Description field under the topic                                                                               |
 | `apps/web/src/createRoom.ts`                                                                       | New rooms let everyone (PL 0) send `cloud.trevors.holonet.sound`                                                     |
 | `apps/web/src/theme.ts`                                                                            | Custom themes can set `holonet_style`; `setTheme` marks the body with it                                             |
 | `apps/web/src/stores/right-panel/RightPanelStore.ts`                                               | Rooms open with the member list showing                                                                              |
@@ -153,8 +154,9 @@ Not done yet since the fork. When it is:
    prompt, legacy calls opt-in.
 4. If `@element-hq/element-call-*` changes version, the patches in `patches/` and the version pins in
    `pnpm-workspace.yaml` must be redone (check `calculateInitialMuteState` in Element Call's
-   `src/state/initialMuteState.ts`). Also confirm the soundboard script still lands in the Element Call `index.html`;
-   the build workflow checks this.
+   `src/state/initialMuteState.ts`, and the `SpotlightTile` arrows in `src/tile/SpotlightTile.tsx`, which
+   `apps/web/src/holonet/screenShareSwitching.test.ts` checks for). Also confirm the soundboard script still lands in
+   the Element Call `index.html`; the build workflow checks this.
 5. Run the Holonet tests (see [development.md](development.md)) and the type checks.
 6. Leave the root `CHANGELOG.md` and the upstream parts of `README.md` as upstream has them; record the merge in
    [`holonet/CHANGELOG.md`](../CHANGELOG.md).

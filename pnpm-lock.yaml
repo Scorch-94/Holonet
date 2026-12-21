@@ -278,8 +278,8 @@ packageExtensionsChecksum: sha256-kCJccFy7l6HmjcpzmxV958fHndI9zZq246f1ttgkURI=
 patchedDependencies:
   '@arcmantle/vite-plugin-import-css-sheet': 8019aa9feca17db6bab3483612b4150c911d70b58fddc52bf2d7258a1484a747
   '@tanstack/virtual-core@3': 530725d29f16ff8df1f4e58a292a80396ab587fb78c3c174d2ac1ce1377af46c
-  '@element-hq/element-call-component@0.28.2': b0d643e317e1b8f61c01937ba46d9fc4585f819b287cf0ebf8b03d857d6faba2
-  '@element-hq/element-call-embedded@0.28.2': 784045b9bf548aaa47765b2a4fd6e7813891f1f16da9731a2e10219b7a2e70a1
+  '@element-hq/element-call-component@0.28.2': ff3193bb75ff6cd17531e0eb3b09e23567f5b191e774b57d64ccc1ee9cd34e4b
+  '@element-hq/element-call-embedded@0.28.2': d32abd89215f48aecb5cdbdb9c5ea36819d7e35b8c01746543b8446642b40d56
   '@types/auto-launch': b60dc9846a11a1684ce52c55493f29ea398d3dc44b88f66ab44e9843d6c01538
   '@vector-im/matrix-wysiwyg': 7bdf6150f2905bc2f055a6bcaa7b9d78fa7ffde82e800bcc454ac7b0096bd65e
   knip: 65f5f004ad90eb9d044dd3af5aa76468c1aec19bf7b245606aa1742cd1e69f7a
@@ -499,7 +499,7 @@ importers:
         version: 7.29.10
       '@element-hq/element-call-component':
         specifier: 0.28.2
-        version: 0.28.2(patch_hash=b0d643e317e1b8f61c01937ba46d9fc4585f819b287cf0ebf8b03d857d6faba2)(@vector-im/compound-design-tokens@11.3.0)(@vector-im/compound-web@10.4.0)(matrix-js-sdk@45.2.0)(react-dom@19.3.1)(react@19.3.1)
+        version: 0.28.2(patch_hash=ff3193bb75ff6cd17531e0eb3b09e23567f5b191e774b57d64ccc1ee9cd34e4b)(@vector-im/compound-design-tokens@11.3.0)(@vector-im/compound-web@10.4.0)(matrix-js-sdk@45.2.0)(react-dom@19.3.1)(react@19.3.1)
       '@element-hq/element-web-module-api':
         specifier: workspace:*
         version: link:../../packages/module-api
@@ -746,7 +746,7 @@ importers:
         version: 7.29.7(@babel/core@7.29.7)(supports-color@10.2.2)
       '@element-hq/element-call-embedded':
         specifier: 0.28.2
-        version: 0.28.2(patch_hash=784045b9bf548aaa47765b2a4fd6e7813891f1f16da9731a2e10219b7a2e70a1)
+        version: 0.28.2(patch_hash=d32abd89215f48aecb5cdbdb9c5ea36819d7e35b8c01746543b8446642b40d56)
       '@element-hq/element-web-playwright-common':
         specifier: workspace:*
         version: link:../../packages/playwright-common
@@ -15094,7 +15094,7 @@ snapshots:
       - supports-color
     optional: true
 
-  '@element-hq/element-call-component@0.28.2(patch_hash=b0d643e317e1b8f61c01937ba46d9fc4585f819b287cf0ebf8b03d857d6faba2)(@vector-im/compound-design-tokens@11.3.0)(@vector-im/compound-web@10.4.0)(matrix-js-sdk@45.2.0)(react-dom@19.3.1)(react@19.3.1)':
+  '@element-hq/element-call-component@0.28.2(patch_hash=ff3193bb75ff6cd17531e0eb3b09e23567f5b191e774b57d64ccc1ee9cd34e4b)(@vector-im/compound-design-tokens@11.3.0)(@vector-im/compound-web@10.4.0)(matrix-js-sdk@45.2.0)(react-dom@19.3.1)(react@19.3.1)':
     dependencies:
       '@vector-im/compound-design-tokens': 11.3.0(@types/react@19.3.0)(react@19.3.1)
       '@vector-im/compound-web': 10.4.0(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@11.3.0)(react-dom@19.3.1)(react@19.3.1)
@@ -15102,7 +15102,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@element-hq/element-call-embedded@0.28.2(patch_hash=784045b9bf548aaa47765b2a4fd6e7813891f1f16da9731a2e10219b7a2e70a1)': {}
+  '@element-hq/element-call-embedded@0.28.2(patch_hash=d32abd89215f48aecb5cdbdb9c5ea36819d7e35b8c01746543b8446642b40d56)': {}
 
   '@emnapi/core@1.11.0':
     dependencies:
