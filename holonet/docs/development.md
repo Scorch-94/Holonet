@@ -54,6 +54,7 @@ Other Holonet tests outside `apps/web/src/holonet/` that are worth running when 
 - `apps/web/src/stores/room-list-v3/` (`section.test.ts`, `SectionFilter.voice.test.ts`, `RoomListStoreV3.test.ts`)
 - `apps/web/src/stores/right-panel/RightPanelStore.test.ts`, `apps/web/src/createRoom.test.ts`
 - Sound clipper (Python): `cd holonet/server/sound-clipper && python3 -m unittest test_sound_clipper.py`
+- Achievements bot (Node 22): `cd holonet/server/achievements-bot && npm ci && npm test`
 - Release notes script (Python): `cd holonet/scripts && python3 -m unittest test_release_notes.py`
 
 Upstream's full suites (`pnpm test:unit`, Playwright e2e) still exist but are not run by Holonet CI.
