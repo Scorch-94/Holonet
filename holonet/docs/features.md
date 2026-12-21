@@ -193,6 +193,16 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   appear. How: `RightPanel` renders `HolonetCallDockSlot`, which registers itself with `holonet/callDock.ts`;
   `PipContainer` renders its content into that slot with a portal when one exists, and tells the dock whether it has
   a call so `RoomView` can show the call-only sidebar. Styles: `res/css/holonet/_HolonetCallDock.pcss`.
+- **Compact or expanded docked call.** A button in the corner of the docked call's header switches between two views,
+  remembered per device (localStorage `holonet_call_dock_mode`, default expanded). **Compact** keeps a short call
+  window and puts Element Call in its picture-in-picture view (spotlight only: the shared screen or whoever is talking,
+  plus mic, camera and hang up) through Element Call's `window.controls.enablePip()` on the same-origin call page; the
+  room info card is left out so the space under the call stays empty, while other cards (threads, people, ...) still
+  show under it. **Expanded** lets the call fill the sidebar, tall enough for Element Call's own layout with everyone's
+  tiles and all its controls; the panel's card is hidden, and opening another card switches back to compact. How:
+  `CallDock` in `holonet/callDock.ts` keeps the mode and re-checks the call page every second while a call is docked
+  (Element Call only accepts the switch once its call is running); `HolonetCallDockModeButton` is the button and
+  `HolonetCallDockCard` wraps the right panel's card.
 
 ## Voice rooms
 

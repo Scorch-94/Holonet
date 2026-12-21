@@ -9,7 +9,7 @@ Please see LICENSE files in the repository root for full details.
 // without pulling in code that needs the global i18n types.
 
 /** Things the achievements bot counts. */
-export type AchievementStat = "gifsSent";
+export type AchievementStat = "gifsSent" | "callMinutes";
 
 /** One person's progress, as the bot saves it. */
 export interface AchievementRecord {
