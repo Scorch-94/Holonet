@@ -20,6 +20,7 @@ Please see LICENSE files in the repository root for full details.
 }
 
 .mx_HolonetCallDock_content {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--cpd-space-3x);
@@ -32,6 +33,11 @@ Please see LICENSE files in the repository root for full details.
         width: 100%;
         height: 278px;
         box-shadow: none;
+
+        /* Keep the room name clear of the compact/expanded button. */
+        > :first-child {
+            padding-right: calc(28px + var(--cpd-space-2x));
+        }
     }
 
     /* Legacy 1:1 calls. */
@@ -41,8 +47,18 @@ Please see LICENSE files in the repository root for full details.
     }
 }
 
-/* With the right panel closed, the sidebar holds only the call, so let it use the full height. */
-.mx_HolonetCallDock_panel .mx_HolonetCallDock {
+/* Switches between the compact and expanded view, in the top corner of the call window's header. */
+.mx_HolonetCallDock_modeButton {
+    position: absolute;
+    top: var(--cpd-space-3x);
+    right: var(--cpd-space-3x);
+}
+
+/*
+ * Expanded: the call fills the whole sidebar (the panel's card is hidden), which is tall enough for Element Call to
+ * show everyone's tiles and all of its controls. Compact keeps the short window above, with empty space under it.
+ */
+.mx_HolonetCallDock[data-mode="expanded"] {
     flex: 1 1 auto;
     min-height: 0;
     border-bottom: none;
@@ -50,4 +66,9 @@ Please see LICENSE files in the repository root for full details.
     [data-testid="widget-pip-container"] {
         height: 100%;
     }
+}
+
+/* With the right panel closed, the sidebar holds only the call. */
+.mx_HolonetCallDock_panel .mx_HolonetCallDock {
+    border-bottom: none;
 }
