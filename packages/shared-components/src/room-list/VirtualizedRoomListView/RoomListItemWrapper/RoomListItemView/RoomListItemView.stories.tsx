@@ -29,6 +29,8 @@ type RoomListItemProps = RoomListItemViewSnapshot &
         isFirstItem: boolean;
         isLastItem: boolean;
         renderAvatar: (room: Room) => React.ReactElement;
+        /** Holonet: where a dragged room would land */
+        dropPosition?: "top" | "bottom";
     };
 
 // Wrapper component that creates a mocked ViewModel
@@ -53,6 +55,7 @@ const RoomListItemWrapperImpl = ({
     isFirstItem,
     isLastItem,
     renderAvatar: renderAvatarProp,
+    dropPosition,
     ...rest
 }: RoomListItemProps): JSX.Element => {
     const vm = useMockedViewModel(rest, {
@@ -80,6 +83,7 @@ const RoomListItemWrapperImpl = ({
             isFirstItem={isFirstItem}
             isLastItem={isLastItem}
             renderAvatar={renderAvatarProp}
+            dropPosition={dropPosition}
             role="option"
         />
     );

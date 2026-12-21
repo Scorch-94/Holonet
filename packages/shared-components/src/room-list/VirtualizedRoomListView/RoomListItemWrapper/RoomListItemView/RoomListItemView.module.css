@@ -83,6 +83,25 @@
     opacity: 0.6;
 }
 
+/* Holonet: a line where a room dragged over this one will land */
+.dropTargetTop::before,
+.dropTargetBottom::after {
+    content: "";
+    position: absolute;
+    left: var(--cpd-space-3x);
+    right: var(--cpd-space-3x);
+    height: 2px;
+    background-color: var(--cpd-color-border-accent-primary);
+}
+
+.dropTargetTop::before {
+    top: 0;
+}
+
+.dropTargetBottom::after {
+    bottom: 0;
+}
+
 .content {
     flex: 1;
     min-width: 0;

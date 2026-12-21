@@ -100,8 +100,16 @@ export interface RoomListViewActions {
     changeRoomSection: (roomId: string, tag: string) => void;
     /** Called to change the order of sections */
     changeSectionOrder: (sourceTag: string, targetTag: string) => void;
-    /** Called when a section drag starts — collapses all sections */
-    onSectionOrRoomDragStart: () => void;
+    /**
+     * Holonet: called when a room is dropped on another room, to move it next to that room
+     * (switches the list to the custom order).
+     */
+    moveRoom: (roomId: string, targetRoomId: string) => void;
+    /**
+     * Called when a section or room drag starts — collapses all sections, except the section of the
+     * dragged room (Holonet) so it can be dropped between its neighbours.
+     */
+    onSectionOrRoomDragStart: (draggedRoomId?: string) => void;
     /** Called when a section drag ends (drop or cancel) — restores expansion states */
     onSectionOrRoomDragEnd: () => void;
 }

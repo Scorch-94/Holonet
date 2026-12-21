@@ -45,6 +45,7 @@ const RoomListViewWrapperImpl = ({
     setScrollToIndex,
     changeRoomSection,
     changeSectionOrder,
+    moveRoom,
     onSectionOrRoomDragStart,
     onSectionOrRoomDragEnd,
     ...rest
@@ -62,6 +63,7 @@ const RoomListViewWrapperImpl = ({
         setScrollToIndex,
         changeRoomSection,
         changeSectionOrder,
+        moveRoom,
         onSectionOrRoomDragStart,
         onSectionOrRoomDragEnd,
     });
@@ -121,6 +123,7 @@ const meta = {
         setScrollToIndex: fn(),
         changeRoomSection: fn(),
         changeSectionOrder: fn(),
+        moveRoom: fn(),
         onSectionOrRoomDragStart: fn(),
         onSectionOrRoomDragEnd: fn(),
     },

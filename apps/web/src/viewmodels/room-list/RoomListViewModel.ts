@@ -1178,9 +1178,15 @@ export class RoomListViewModel
         void this.updateRoomListData(false, null, sourceTag);
     };
 
-    public onSectionOrRoomDragStart = (): void => {
+    public onSectionOrRoomDragStart = (draggedRoomId?: string): void => {
+        // Holonet: a dragged room's own section stays open, so the room can be dropped between its neighbours
+        const keepOpenTag = draggedRoomId
+            ? this.roomsResult.sections.find((section) => section.rooms.some((room) => room.roomId === draggedRoomId))
+                  ?.tag
+            : undefined;
         this.savedExpansionStates.clear();
         for (const [tag, sectionVM] of this.roomSectionHeaderViewModels) {
+            if (tag === keepOpenTag) continue;
             this.savedExpansionStates.set(tag, sectionVM.isExpanded);
             sectionVM.isExpanded = false;
         }
@@ -1194,6 +1200,15 @@ export class RoomListViewModel
         }
         this.savedExpansionStates.clear();
         void this.updateRoomListData();
+    };
+
+    /**
+     * Holonet: moves a room next to the room it was dropped on, switching the list to the custom order.
+     * @param roomId - The room being moved.
+     * @param targetRoomId - The room it was dropped on.
+     */
+    public moveRoom = (roomId: string, targetRoomId: string): void => {
+        void RoomListStoreV3.instance.moveRoom(roomId, targetRoomId);
     };
 
     public changeRoomSection = (roomId: string, tag: string): void => {

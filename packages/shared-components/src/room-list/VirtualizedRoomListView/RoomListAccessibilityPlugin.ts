@@ -87,6 +87,18 @@ function createInstructions(id: string, text: string): HTMLDivElement {
 }
 
 /**
+ * Holonet: whether the dragged item lands before the target (true), after it (false), or neither
+ * (undefined, when a room is dropped on a section header).
+ */
+function getDroppedBefore(
+    source: RoomListDragData | undefined,
+    target: RoomListDragData | undefined,
+): boolean | undefined {
+    if (source?.type !== target?.type || source?.index === undefined || target?.index === undefined) return undefined;
+    return source.index > target.index;
+}
+
+/**
  * A dnd-kit plugin that manages the room list's drag-and-drop accessibility:
  * - announces drag progress to screen readers via an `aria-live` region, and
  * - exposes the keyboard drag instructions, wiring them to every draggable through
@@ -202,8 +214,9 @@ export function useRoomListAccessibilityPlugin(
 
     // Get the display name of a draggable source: the section title for a section, or the
     // room name for a room. Returns undefined if the source can't be resolved.
+    // Holonet: also used for drop targets, which can be rooms as well as sections
     const getDragSourceName = useCallback(
-        (source: Draggable<RoomListDragData>): string | undefined => {
+        (source: Pick<Draggable<RoomListDragData>, "id" | "data">): string | undefined => {
             if (isSectionDragData(source.data)) {
                 return vm.getSectionHeaderViewModel(source.id as string).getSnapshot().title;
             }
@@ -229,10 +242,10 @@ export function useRoomListAccessibilityPlugin(
                     return _t("room_list|a11y|drag_over_original", { source: sourceName });
                 }
                 if (!target) return;
-                const targetTitle = vm.getSectionHeaderViewModel(target.id as string).getSnapshot().title;
-                if (isSectionDragData(source.data) && isSectionDragData(target.data)) {
-                    const droppedBefore = source.data.index > target.data.index;
-
+                const targetTitle = getDragSourceName(target);
+                if (targetTitle === undefined) return;
+                const droppedBefore = getDroppedBefore(source.data, target.data);
+                if (droppedBefore !== undefined) {
                     return droppedBefore
                         ? _t("room_list|a11y|drag_over_before", { source: sourceName, target: targetTitle })
                         : _t("room_list|a11y|drag_over_after", { source: sourceName, target: targetTitle });
@@ -250,9 +263,10 @@ export function useRoomListAccessibilityPlugin(
                 }
 
                 if (!target) return;
-                const targetTitle = vm.getSectionHeaderViewModel(target.id as string).getSnapshot().title;
-                if (isSectionDragData(source.data) && isSectionDragData(target.data)) {
-                    const droppedBefore = source.data.index > target.data.index;
+                const targetTitle = getDragSourceName(target);
+                if (targetTitle === undefined) return;
+                const droppedBefore = getDroppedBefore(source.data, target.data);
+                if (droppedBefore !== undefined) {
                     return droppedBefore
                         ? _t("room_list|a11y|drag_end_before", { source: sourceName, target: targetTitle })
                         : _t("room_list|a11y|drag_end_after", { source: sourceName, target: targetTitle });

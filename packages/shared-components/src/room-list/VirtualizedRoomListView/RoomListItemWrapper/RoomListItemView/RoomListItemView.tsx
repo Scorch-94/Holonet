@@ -176,6 +176,8 @@ export interface RoomListItemViewProps extends Omit<React.HTMLAttributes<HTMLBut
     renderAvatar: (room: Room) => ReactNode;
     /** Whether this item is the source of an active drag operation */
     isDragSource?: boolean;
+    /** Holonet: while another room is dragged over this one, the side it will land on */
+    dropPosition?: "top" | "bottom";
     ref?: Ref<Element>;
 }
 
@@ -192,6 +194,7 @@ export const RoomListItemView = memo(function RoomListItemView({
     isLastItem,
     renderAvatar,
     isDragSource = false,
+    dropPosition,
     ref,
     ...props
 }: RoomListItemViewProps): JSX.Element {
@@ -256,6 +259,8 @@ export const RoomListItemView = memo(function RoomListItemView({
                         [styles.firstItem]: isFirstItem,
                         [styles.lastItem]: isLastItem,
                         [styles.dragSource]: isDragSource,
+                        [styles.dropTargetTop]: dropPosition === "top",
+                        [styles.dropTargetBottom]: dropPosition === "bottom",
                         mx_RoomListItemView_selected: isSelected,
                     })}
                     gap="var(--cpd-space-3x)"
