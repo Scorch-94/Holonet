@@ -57,7 +57,7 @@ Please see LICENSE files in the repository root for full details.
 | `apps/web/src/holonet/voiceRooms.ts`                                                     | Voice room marker: `isVoiceRoom`, `setVoiceRoom`                                                  |
 | `apps/web/src/holonet/memberGroups.ts`                                                   | Splits the member list into Online / Away / Offline                                               |
 | `apps/web/src/holonet/voiceControls.ts`                                                  | Mute / deafen state shared by the status bar and calls                                            |
-| `apps/web/src/holonet/callDock.ts`, `.../right_panel/HolonetCallDock*.tsx`                | Where the call window docks in the right sidebar, and its compact/expanded view                   |
+| `apps/web/src/holonet/callDock.ts`, `.../right_panel/HolonetCallDock*.tsx`               | Where the call window docks in the right sidebar, and its compact/expanded view                   |
 | `apps/web/src/holonet/sounds.ts`                                                         | Soundboard sounds: list, add (link, file, YouTube), remove, play, permissions                     |
 | `apps/web/src/holonet/soundboardRoom.ts`                                                 | Finds, joins or creates the shared soundboard room                                                |
 | `apps/web/src/holonet/soundFavourites.ts`                                                | Starred sounds in account data                                                                    |
