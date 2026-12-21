@@ -810,7 +810,8 @@ export const SETTINGS: Settings = {
     "showJoinLeaves": {
         supportedLevels: LEVELS_ROOM_SETTINGS_WITH_ROOM,
         displayName: _td("settings|show_join_leave"),
-        default: true,
+        // Holonet: "joined/left the room" messages are hidden by default (invites, removals and bans still show)
+        default: false,
         invertedSettingName: "hideJoinLeaves",
     },
     "showAvatarChanges": {
