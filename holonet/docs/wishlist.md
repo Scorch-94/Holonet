@@ -6,7 +6,7 @@ and it is updated whenever the doc changes.
 
 Statuses: **New idea** · **Waiting on Scorch** · **Needs server setup** · **Shelved** · **In progress** · **Done**
 
-Last updated: 2026-12-16
+Last updated: 2026-12-21
 
 ## Open and shelved ideas
 
@@ -16,7 +16,7 @@ Last updated: 2026-12-16
 | Built-in achievement system     | Needs server setup | Bot and app code merged in PR 19 (GIFs-sent badges first). The bot account still needs creating, deploying on the Mac Studio and inviting to rooms. Call-minute badges not built.                                                   |
 | GIF picker in chat              | Shelved            | Tenor's API shut down on 30 June 2026. KLIPY is the free replacement; an untested draft is on branch `claude/project-thread-hsjxxy`. Needs a free KLIPY key, styling and tests. The GIF achievements depend on people sending GIFs. |
 | iOS version outline             | Shelved            | Started 13 Dec (no YouTube downloads), stopped partway.                                                                                                                                                                             |
-| Separate room description field | New idea           | The hover bar (PR 44) shows the room topic. A separate description would need its own field in room settings. Not started.                                                                                                          |
+| Separate room description field | In progress        | Started 21 Dec. A Room Description field in room settings, shown in the hover bar instead of the topic (rooms without one keep showing the topic). In review.                                                                       |
 
 ## New ideas
 
