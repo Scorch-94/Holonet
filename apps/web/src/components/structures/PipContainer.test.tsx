@@ -247,6 +247,8 @@ describe("PipContainer", () => {
                 expect(slot.querySelector("[data-testid='widget-pip-container']")).not.toBeNull();
                 expect(document.querySelector(".mx_PictureInPictureDragger")).toBeNull();
                 expect(callDock.hasCall).toBe(true);
+                // The docked call has a button to switch between the compact and expanded view.
+                expect(slot.querySelector("[data-testid='holonet-call-dock-mode']")).not.toBeNull();
             });
         } finally {
             act(() => callDock.setSlot(null, slot));
