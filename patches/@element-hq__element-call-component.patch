@@ -1,8 +1,59 @@
 diff --git a/dist/element-call.js b/dist/element-call.js
-index 7942463..2dcd2d6 100644
+index 7942463056f1796a6129f7b534fccd7128e0addc..fe3d7df9a752a3a5824c365c55809775c05d02dd 100644
 --- a/dist/element-call.js
 +++ b/dist/element-call.js
-@@ -24778,7 +24778,7 @@ var TH = async (e) => Promise.resolve(e), EH = class {
+@@ -22067,25 +22067,28 @@ var OB = (e) => {
+ 	let { t: p } = P(), m = wt(), h = GA(() => new Gt(null)), g = JI(Mn((e) => h.next(e), [h]), e), _ = L(t.maximised$), v = L(t.background$), y = L(t.media$), [b, x] = U(y[0]?.id), S = rt(y), C = rt(b), w = y.findIndex((e) => e.id === b), T = y.at(w), E = w > 0, D = w !== -1 && w < y.length - 1, O = Mn(() => !!(m && document.fullscreenElement), [m]), k = O() ? _B : gB, A = Mn(() => {
+ 		m && (O() ? document?.exitFullscreen() : m.requestFullscreen());
+ 	}, [O, m]), j = GA(() => h.pipe(R((e) => new IntersectionObserver((e) => {
+-		let t = e.find((e) => e.isIntersecting);
++		let t;
++		for (let n of e) n.isIntersecting ? t = n : t?.target === n.target && (t = void 0);
+ 		t !== void 0 && x(t.target.getAttribute("data-id"));
+ 	}, {
+ 		root: e,
+ 		threshold: .5
+-	})))), [ee, te] = yB((e) => e == null || e === b || y.every((t) => t.id !== e) ? null : e, [b]), ne = Mn(() => {
+-		let e = S.current, t = e.findIndex((e) => e.id === C.current);
+-		t > 0 && te(e[t - 1].id);
++	})))), [ee, te] = yB((e) => e == null || e === b || y.every((t) => t.id !== e) ? null : e, [b]), holonetTarget = (C.holonetTarget = ee, w = y.findIndex((e) => e.id === (ee ?? b)), E = w > 0, D = w !== -1 && w < y.length - 1, ee), ne = Mn(() => {
++		let e = S.current, t = e.findIndex((e) => e.id === (C.holonetTarget ?? C.current));
++		t > 0 && (C.holonetTarget = e[t - 1].id, te(C.holonetTarget), holonetScrollToSpotlightItem(h.value, C.holonetTarget));
+ 	}, [
+ 		C,
+ 		S,
+-		te
++		te,
++		h
+ 	]), M = Mn(() => {
+-		let e = S.current, t = e.findIndex((e) => e.id === C.current);
+-		t !== -1 && t !== e.length - 1 && te(e[t + 1].id);
++		let e = S.current, t = e.findIndex((e) => e.id === (C.holonetTarget ?? C.current));
++		t !== -1 && t !== e.length - 1 && (C.holonetTarget = e[t + 1].id, te(C.holonetTarget), holonetScrollToSpotlightItem(h.value, C.holonetTarget));
+ 	}, [
+ 		C,
+ 		S,
+-		te
++		te,
++		h
+ 	]), N = n ? Pr : zr;
+ 	return /* @__PURE__ */ K(zI.div, {
+ 		ref: g,
+@@ -22171,6 +22174,13 @@ var OB = (e) => {
+ 	});
+ };
+ kB.displayName = "SpotlightTile";
++function holonetScrollToSpotlightItem(e, t) {
++	let n = e?.querySelector(`[data-id="${CSS.escape(t)}"]`), r = n?.parentElement;
++	r && r.scrollBy({
++		left: n.getBoundingClientRect().left - r.getBoundingClientRect().left,
++		behavior: "instant"
++	});
++}
+ var AB = {
+ 	fixed: "_fixed_1s6z9_8",
+ 	scrolling: "_scrolling_1s6z9_9",
+@@ -24778,7 +24788,7 @@ var TH = async (e) => Promise.resolve(e), EH = class {
  		this.handler$.next(TH);
  	}
  	constructor(e, t, n, r) {
@@ -11,7 +62,7 @@ index 7942463..2dcd2d6 100644
  			if (W.info(`MuteState: canControlDevices: ${e}, enabled by default: ${this.enabledByDefault}`), !e) return W.info(`MuteState: devices connected: ${e}, disabling`), this.handler$.value(!1).catch((e) => {
  				W.error("MuteState-disable: handler error", e);
  			}), {
-@@ -24787,7 +24787,11 @@ var TH = async (e) => Promise.resolve(e), EH = class {
+@@ -24787,7 +24797,11 @@ var TH = async (e) => Promise.resolve(e), EH = class {
  				set: null,
  				toggle: null
  			};
@@ -24,7 +75,7 @@ index 7942463..2dcd2d6 100644
  			return {
  				set: (e) => n.next(e),
  				toggle: () => {
-@@ -24795,7 +24799,7 @@ var TH = async (e) => Promise.resolve(e), EH = class {
+@@ -24795,7 +24809,7 @@ var TH = async (e) => Promise.resolve(e), EH = class {
  				},
  				enabled$: new Tt((e) => {
  					e.next(t);
@@ -33,7 +84,7 @@ index 7942463..2dcd2d6 100644
  						if (t === n) i.next(!1);
  						else {
  							let a = t;
-@@ -24803,12 +24807,14 @@ var TH = async (e) => Promise.resolve(e), EH = class {
+@@ -24803,12 +24817,14 @@ var TH = async (e) => Promise.resolve(e), EH = class {
  								W.error("MuteState: handler error", e);
  							}));
  						}
@@ -52,7 +103,7 @@ index 7942463..2dcd2d6 100644
  						o.unsubscribe(), i.complete();
  					};
  				}),
-@@ -24842,7 +24848,7 @@ function OH(e, t, n) {
+@@ -24842,7 +24858,7 @@ function OH(e, t, n) {
  		videoEnabled: !1
  	} : {
  		audioEnabled: !0,
