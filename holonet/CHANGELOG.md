@@ -10,6 +10,28 @@ Versions are `2.<CI run number>.0`, so gaps between versions are normal (see
 
 ## Unreleased
 
+## 2.131.0 (2026-12-24)
+
+### Calls
+- Pick your own push-to-talk, mute and deafen keys in Settings > Voice & Video. They work while a game or another app is in front, and can be a key, a combination or a side mouse button (Windows desktop app).
+- Turn on push to talk to keep your microphone off except while you hold its key.
+
+### Profile
+- Write a custom status with an emoji, like "⚔️ raiding until 9": click your name at the bottom left and pick **Custom
+  status**. Everyone sees it under your name in the member list and on your profile, until you clear it.
+
+### Room list
+- Hovering over a room now shows a phone at the right that starts a call there, in the same spot as the phone that joins a call already going on.
+- The phone on a room with a call going on now slowly pulses, so active calls are easier to spot.
+
+### Themes
+- New theme: Holonet Sanctum. An old stone hall by lantern light, with bronze trim, woven cloth behind the room list and
+  columns leading to a lit archway behind the chat. Pick it in Quick settings → Theme.
+- New theme: Holonet Spellbook, for trading card game fans. Warm black with gold card frames, and a ring of five colored
+  gems behind the chat. Pick it in Quick settings → Theme.
+- New optional **Holonet Titanic** theme in Quick settings → Theme: midnight navy and brass, with the lit ship and an
+  iceberg on a starry sea behind the chat, and a porthole ring around the open room's picture.
+
 ## 2.120.0 (2026-12-21)
 
 ### Element update
