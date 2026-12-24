@@ -31,6 +31,7 @@ import ContextMenu, { alwaysAboveRightOf, ChevronFace } from "../../../structure
 import { HolonetSoundboardPanel } from "./HolonetSoundboardPanel";
 import { HolonetSoundboardIcon } from "./HolonetSoundboardIcon";
 import { HolonetPresenceMenu, presenceChoiceLabel } from "./HolonetPresenceMenu";
+import { useSettingValue } from "../../../../hooks/useSettings";
 import { useAccountData } from "../../../../hooks/useAccountData";
 import {
     getPresenceChoice,
@@ -51,7 +52,13 @@ import Modal from "../../../../Modal";
 import ErrorDialog from "../../dialogs/ErrorDialog";
 
 /** Re-renders when the mute, deafen or call state changes. */
-function useVoiceControls(controls: VoiceControls): { muted: boolean; deafened: boolean; inCall: boolean } {
+function useVoiceControls(controls: VoiceControls): {
+    muted: boolean;
+    deafened: boolean;
+    inCall: boolean;
+    pushToTalk: boolean;
+    talking: boolean;
+} {
     const subscribe = useCallback(
         (onChange: () => void) => {
             controls.on(VoiceControlsEvent.Change, onChange);
@@ -61,12 +68,11 @@ function useVoiceControls(controls: VoiceControls): { muted: boolean; deafened: 
         },
         [controls],
     );
-    const snapshot = useSyncExternalStore(
-        subscribe,
-        () => `${controls.microphoneOff}|${controls.deafened}|${controls.inCall}`,
+    const snapshot = useSyncExternalStore(subscribe, () =>
+        [controls.microphoneOff, controls.deafened, controls.inCall, controls.pushToTalk, controls.talking].join("|"),
     );
-    const [muted, deafened, inCall] = snapshot.split("|").map((v) => v === "true");
-    return { muted, deafened, inCall };
+    const [muted, deafened, inCall, pushToTalk, talking] = snapshot.split("|").map((v) => v === "true");
+    return { muted, deafened, inCall, pushToTalk, talking };
 }
 
 /**
@@ -79,7 +85,7 @@ export function HolonetStatusBar(): JSX.Element {
     const client = useMatrixClientContext();
     const userId = client.getSafeUserId();
     const controls = VoiceControls.instance;
-    const { muted, deafened, inCall } = useVoiceControls(controls);
+    const { muted, deafened, inCall, pushToTalk, talking } = useVoiceControls(controls);
 
     const displayName = useEventEmitterState(
         OwnProfileStore.instance,
@@ -144,6 +150,13 @@ export function HolonetStatusBar(): JSX.Element {
     let presenceLabel = "";
     if (choice !== "online") presenceLabel = presenceChoiceLabel(choice);
     else if (presence) presenceLabel = _t(`holonet_status_bar|${presence === "unavailable" ? "away" : presence}`);
+    // With push-to-talk on, the voice row says which key to hold and whether people can hear you
+    const pushToTalkKey = useSettingValue("Holonet.callHotkeys").pushToTalk?.label;
+    let voiceTitle = _t("holonet_status_bar|voice_connected");
+    if (talking) voiceTitle = _t("holonet_status_bar|talking");
+    else if (pushToTalk && !muted && pushToTalkKey) {
+        voiceTitle = _t("holonet_status_bar|push_to_talk_hold", { key: pushToTalkKey });
+    }
     const muteLabel = muted ? _t("holonet_status_bar|unmute") : _t("holonet_status_bar|mute");
     const deafenLabel = deafened ? _t("holonet_status_bar|undeafen") : _t("holonet_status_bar|deafen");
 
@@ -152,9 +165,7 @@ export function HolonetStatusBar(): JSX.Element {
             {inCall && (
                 <div className="mx_HolonetStatusBar_voice">
                     <div className="mx_HolonetStatusBar_voiceText">
-                        <span className="mx_HolonetStatusBar_voiceTitle">
-                            {_t("holonet_status_bar|voice_connected")}
-                        </span>
+                        <span className="mx_HolonetStatusBar_voiceTitle">{voiceTitle}</span>
                         <span className="mx_HolonetStatusBar_voiceRoom">{connectedRoom}</span>
                     </div>
                     <div ref={hologramRef}>

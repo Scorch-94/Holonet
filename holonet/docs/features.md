@@ -282,6 +282,26 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
 - Files: `apps/web/src/holonet/voiceControls.ts`, `HolonetStatusBar.tsx`, `models/Call.ts`.
 - Not verified on a real multi-person call in CI (no LiveKit there).
 
+## Call hotkeys (push-to-talk, mute, deafen)
+
+- Settings > Voice & Video > **Call hotkeys**: a key for push-to-talk, mute and deafen. Each can be changed or removed,
+  and can be a key, a combination (Ctrl + Shift + M) or a middle/side mouse button. None are set to begin with. Kept
+  per device (settings `Holonet.callHotkeys` and `Holonet.pushToTalk`).
+- They work while another app or game is in front, and the other app still gets the key. **Windows desktop app only**;
+  elsewhere the section says so. They don't work while an app running as administrator is in front, because Windows
+  hides its keys from normal apps.
+- **Push to talk** is a separate switch, off by default, so calls still start with the mic on. With it on and a key set,
+  the mic is off except while the key is held (plus 0.2 s, so word endings aren't cut). The status bar says "Hold V to
+  talk" or "Talking". Mute and deafen win over it, and the call's own mic button can't open the mic. Soundboard sounds
+  go through the mic, so others only hear them while the key is held.
+- The mute and deafen keys play two quiet notes, falling for off and rising for on, that only you hear.
+- **Privacy:** there is no keyboard hook. The desktop app asks Windows `GetAsyncKeyState` about just the chosen keys,
+  every 15 ms, and only during a call. The page can only name these three hotkeys. The function is called through
+  [koffi](https://koffi.dev) (MIT), a dependency of `apps/desktop`.
+- Files: `apps/desktop/src/holonet-hotkeys.ts` (reads keys), `apps/web/src/holonet/callHotkeys.ts` (applies them during
+  calls), `callHotkey.ts` (names and codes), `voiceControls.ts`, `HolonetCallHotkeys.tsx`. They talk over the
+  `holonetHotkeys` IPC channel. The Windows build job presses a real key to check it's read.
+
 ## Soundboard
 
 One shared soundboard for the whole server. Sounds play **into the call**, so everyone in it hears them.

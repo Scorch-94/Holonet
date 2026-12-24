@@ -63,6 +63,7 @@ import {
     type SectionExpansionState,
 } from "../stores/room-list-v3/section.ts";
 import { type NotificationSound } from "../Notifier.ts";
+import { type CallHotkeys } from "../holonet/callHotkey.ts";
 import VideoRoomsBetaImage from "../../res/img/betas/video_rooms.png";
 
 export const defaultWatchManager = new WatchManager();
@@ -289,6 +290,9 @@ export interface Settings {
     "systemFont": IBaseSetting<string>;
     "webRtcAllowPeerToPeer": IBaseSetting<boolean>;
     "enableLegacyCallsVoip": IBaseSetting<boolean>;
+    // Holonet: call hotkeys, see holonet/callHotkeys.ts
+    "Holonet.callHotkeys": IBaseSetting<CallHotkeys>;
+    "Holonet.pushToTalk": IBaseSetting<boolean>;
     "webrtc_audiooutput": IBaseSetting<string>;
     "webrtc_audioinput": IBaseSetting<string>;
     "webrtc_videoinput": IBaseSetting<string>;
@@ -1003,6 +1007,15 @@ export const SETTINGS: Settings = {
         displayName: _td("settings|voip|enable_legacy_calls"),
         description: _td("settings|voip|enable_legacy_calls_description"),
         // Holonet: Matrix (Element Call) calls are the default. Legacy calls are opt-in.
+        default: false,
+    },
+    // Holonet: call hotkeys. Per device, since keyboards and mice differ.
+    "Holonet.callHotkeys": {
+        supportedLevels: LEVELS_DEVICE_ONLY_SETTINGS,
+        default: {},
+    },
+    "Holonet.pushToTalk": {
+        supportedLevels: LEVELS_DEVICE_ONLY_SETTINGS,
         default: false,
     },
     "webRtcAllowPeerToPeer": {

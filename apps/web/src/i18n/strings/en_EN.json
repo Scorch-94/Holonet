@@ -1361,6 +1361,25 @@
         "switch_to_compact": "Switch to compact call view",
         "switch_to_expanded": "Switch to expanded call view"
     },
+    "holonet_call_hotkeys": {
+        "clear": "Remove the %(action)s key",
+        "deafen": "Deafen or undeafen",
+        "description": "These work during calls even while a game or another app is in front, and the game still gets the key too. Click a key to change it, then press a key, a combination such as Ctrl + Shift + M, or a side or middle mouse button. Pick something you don't type with.",
+        "error_in_use": "%(key)s is already used for “%(action)s”. Pick another one.",
+        "heading": "Call hotkeys",
+        "mouse_back": "Mouse back button",
+        "mouse_forward": "Mouse forward button",
+        "mouse_middle": "Middle mouse button",
+        "mute": "Mute or unmute",
+        "not_set": "Not set",
+        "push_to_talk": "Push to talk",
+        "push_to_talk_description": "Your microphone is only on while you hold the push-to-talk key. Soundboard sounds are only heard while you hold it too.",
+        "push_to_talk_needs_key": "Set a push-to-talk key to start using this. Until then your microphone works as usual.",
+        "push_to_talk_toggle": "Use push to talk",
+        "recording": "Press a key…",
+        "set": "Change the %(action)s key, now %(key)s",
+        "unavailable": "Call hotkeys need the Holonet desktop app for Windows."
+    },
     "holonet_hologram": {
         "button": "Hologram color: %(colour)s",
         "colour_blue": "Blue",
@@ -1468,8 +1487,10 @@
         "offline": "Offline",
         "online": "Online",
         "set_status": "Set status",
+        "push_to_talk_hold": "Hold %(key)s to talk",
         "soundboard": "Soundboard",
         "status_and_profile": "Set status or edit profile",
+        "talking": "Talking",
         "undeafen": "Undeafen",
         "unmute": "Unmute",
         "voice_connected": "Voice connected"

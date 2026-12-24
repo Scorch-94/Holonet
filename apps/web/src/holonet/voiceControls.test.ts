@@ -131,6 +131,60 @@ describe("VoiceControls", () => {
         expect(controls.microphoneOff).toBe(false);
     });
 
+    describe("with push-to-talk", () => {
+        beforeEach(() => controls.setPushToTalk(true));
+
+        it("joins with the microphone off and turns it on only while talking", () => {
+            const call = makeCall(true);
+            store.connect(call);
+            expect(call.setMicrophoneEnabled).toHaveBeenLastCalledWith(false);
+            controls.setTalking(true);
+            expect(controls.talking).toBe(true);
+            expect(call.setMicrophoneEnabled).toHaveBeenLastCalledWith(true);
+            controls.setTalking(false);
+            expect(call.setMicrophoneEnabled).toHaveBeenLastCalledWith(false);
+            expect(call.setMicrophoneEnabled).toHaveBeenCalledTimes(3);
+        });
+
+        it("turns the microphone off after a press too quick for the call to report", () => {
+            const call = makeCall(false);
+            store.connect(call);
+            controls.setTalking(true);
+            controls.setTalking(false);
+            expect(call.setMicrophoneEnabled).toHaveBeenLastCalledWith(false);
+        });
+
+        it("stays off while muted or deafened", () => {
+            const call = makeCall(true);
+            store.connect(call);
+            controls.toggleMute();
+            controls.setTalking(true);
+            expect(controls.talking).toBe(false);
+            expect(call.setMicrophoneEnabled).not.toHaveBeenCalledWith(true);
+            controls.toggleMute();
+            expect(call.setMicrophoneEnabled).toHaveBeenLastCalledWith(true);
+        });
+
+        it("turns the microphone back off when the call opens it by itself", () => {
+            const call = makeCall(true);
+            store.connect(call);
+            call.setMicrophoneEnabled.mockClear();
+            call.emit(CallEvent.MicrophoneChanged, true);
+            expect(call.setMicrophoneEnabled).toHaveBeenCalledWith(false);
+            call.setMicrophoneEnabled.mockClear();
+            call.emit(CallEvent.MicrophoneChanged, false);
+            expect(call.setMicrophoneEnabled).not.toHaveBeenCalled();
+            expect(controls.muted).toBe(false);
+        });
+
+        it("goes back to an open microphone when switched off", () => {
+            const call = makeCall(true);
+            store.connect(call);
+            controls.setPushToTalk(false);
+            expect(call.setMicrophoneEnabled).toHaveBeenLastCalledWith(true);
+        });
+    });
+
     it("reports whether you're in a call", () => {
         expect(controls.inCall).toBe(false);
         store.connect(makeCall());
