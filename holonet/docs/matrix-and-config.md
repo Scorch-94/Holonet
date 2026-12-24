@@ -37,18 +37,18 @@ Notes:
 
 Standard Element keys are documented in [docs/config.md](../../docs/config.md). Holonet sets these notable ones:
 
-| Key                                                | Value                                        | Why                                                              |
-| -------------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------- |
-| `default_server_config`                            | `matrix.trevors.cloud` / `trevors.cloud`     | The community server                                             |
-| `brand`                                            | `Holonet`                                    |                                                                  |
-| `disable_custom_urls`, `disable_guests`            | `true`                                       | Only trevors.cloud accounts                                      |
-| `force_verification`                               | `true`                                       | New sessions must verify                                         |
-| `default_theme` + `setting_defaults.custom_themes` | `custom-Holonet Dark` (+ Kyber, Empire)      | Holonet themes; a theme's `holonet_style` turns on its extra CSS |
-| `setting_defaults.useCompactLayout`                | `true`                                       | Compact messages                                                 |
-| `show_labs_settings`                               | `false`                                      |                                                                  |
-| `element_call`                                     | enabled, not exclusive                       | Matrix calls                                                     |
-| `branding`, `help_url`, `feedback`                 | signup site and `#holonethelp:trevors.cloud` | No element.io links                                              |
-| `desktop_builds`, `update_base_url`                | this repo's GitHub Releases                  | Downloads and auto-update                                        |
+| Key                                                | Value                                                         | Why                                                              |
+| -------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `default_server_config`                            | `matrix.trevors.cloud` / `trevors.cloud`                      | The community server                                             |
+| `brand`                                            | `Holonet`                                                     |                                                                  |
+| `disable_custom_urls`, `disable_guests`            | `true`                                                        | Only trevors.cloud accounts                                      |
+| `force_verification`                               | `true`                                                        | New sessions must verify                                         |
+| `default_theme` + `setting_defaults.custom_themes` | `custom-Holonet Dark` (+ Kyber, Empire, Broadcast, Spellbook) | Holonet themes; a theme's `holonet_style` turns on its extra CSS |
+| `setting_defaults.useCompactLayout`                | `true`                                                        | Compact messages                                                 |
+| `show_labs_settings`                               | `false`                                                       |                                                                  |
+| `element_call`                                     | enabled, not exclusive                                        | Matrix calls                                                     |
+| `branding`, `help_url`, `feedback`                 | signup site and `#holonethelp:trevors.cloud`                  | No element.io links                                              |
+| `desktop_builds`, `update_base_url`                | this repo's GitHub Releases                                   | Downloads and auto-update                                        |
 
 Holonet-only keys (typed in `apps/web/src/IConfigOptions.ts`):
 

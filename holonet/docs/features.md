@@ -17,16 +17,20 @@ Each section: what members see, how it works, and where the code is. Event types
 - **Holonet Dark** is the default. Members can switch to **Holonet Kyber** (Star Wars: deep space, purple kyber glow,
   a lightsaber blade on the open room) or **Holonet Empire** (Imperial: black panels, gunmetal hull-plate lines, square corners,
   Imperial red) or **Holonet Broadcast** (cyan and sky-blue hologram
-  lines on black: broadcast grid, test-pattern rings, HUD corner brackets) from Quick settings → Theme, or Settings → Appearance. Element's Light and Dark stay available.
+  lines on black: broadcast grid, test-pattern rings, HUD corner brackets) or **Holonet Spellbook** (trading card game: warm black, gold card frames, a ring
+  of five coloured gems behind the chat) from Quick settings → Theme, or Settings → Appearance. Element's Light and Dark stay available.
 - Themes are Element custom themes in `setting_defaults.custom_themes`. A theme can also set `holonet_style`; the
   app then puts `data-holonet-theme="<style>"` on `<body>` and the matching rules in `_HolonetThemes.pcss` add what a
-  colour list can't (star fields, glows, header type). Only styles listed in `HOLONET_THEME_STYLES` are applied.
+  colour list can't (star fields, glows, header type). Spellbook has its own file, `_HolonetThemeSpellbook.pcss`. Only styles listed in `HOLONET_THEME_STYLES` are applied.
 - Each style also sets a display font for headings, room names and usernames (Kyber: Orbitron, Empire: Audiowide, Broadcast:
-  Oxanium);
+  Oxanium, Spellbook: Cinzel);
   message text keeps Inter. The fonts are bundled in `apps/web/res/fonts/Holonet/` (SIL Open Font License, licence
   files alongside, from @fontsource 5.3.1) so nothing is fetched from the web.
+- Spellbook also recolours usernames and default avatars, by setting `--cpd-color-text-decorative-1` to `-6` and
+  `--cpd-color-bg-decorative-1` to `-6` in its `compound` section. The other themes keep Compound's colours there.
 - To add a theme: add an entry to `custom_themes` in `holonet/config.json`; for extra CSS, add its style name to
-  `HOLONET_THEME_STYLES` and a `body[data-holonet-theme="<style>"]` block to the CSS file.
+  `HOLONET_THEME_STYLES` and a `body[data-holonet-theme="<style>"]` block to the CSS file or a new
+  `_HolonetTheme<Style>.pcss` next to it.
 - Files: `holonet/config.json`, `apps/web/src/holonet/themeStyle.ts`, `apps/web/src/theme.ts` (one call in
   `setTheme`), `apps/web/res/css/holonet/_HolonetThemes.pcss`, `apps/web/res/fonts/Holonet/`.
 
@@ -183,7 +187,7 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   already heading to, and read the newest entry for each share. Redo this when bumping Element Call.
 - **Hologram avatars.** In a call, a camera-off avatar sits over a small projector that shines a cone of light up over
   it; the avatar is tinted the hologram colour, with scanlines, a slight flicker and the odd tiny jitter. The colour
-  follows the Holonet theme: cyan by default and with Broadcast, purple with Kyber, red with Empire, and changes live
+  follows the Holonet theme: cyan by default and with Broadcast, purple with Kyber, red with Empire, gold with Spellbook, and changes live
   when the theme changes. Animations stop under `prefers-reduced-motion`. Camera-on tiles and the translucent
   "ringing" avatar are left alone. How: `webpack.config.ts` copies `res/holonet/holonet-hologram.css` and `.js` next
   to the bundled Element Call page and links them at the end of its `<head>` (`injectHologram.ts`). The CSS keys only
