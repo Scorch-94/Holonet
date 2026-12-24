@@ -291,6 +291,9 @@
             "home": "Space home",
             "space_settings": "Space settings"
         },
+        "start_call": "Start call",
+        "start_call_in_call": "You're already in a call",
+        "start_call_no_permission": "You don't have permission to start calls here",
         "unread_messages": "Unread messages"
     },
     "status": {

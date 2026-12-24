@@ -49,6 +49,7 @@ const RoomListItemWrapperImpl = ({
     onRemoveFromSection,
     onJoinCall,
     onStartCall,
+    onShowHoverMenu,
     isSelected,
     isFocused,
     onFocus,
@@ -73,6 +74,7 @@ const RoomListItemWrapperImpl = ({
         onRemoveFromSection,
         onJoinCall,
         onStartCall,
+        onShowHoverMenu,
     });
     return (
         <RoomListItemView
@@ -258,6 +260,12 @@ export const NoMessagePreview: Story = {
 export const WithHoverMenu: Story = {
     args: {
         showMoreOptionsMenu: true,
+    },
+};
+
+export const WithStartCall: Story = {
+    args: {
+        startCallState: "available",
     },
 };
 

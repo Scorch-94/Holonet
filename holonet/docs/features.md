@@ -140,12 +140,18 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
 - **Join button shows a phone icon** for an ongoing call, whatever kind of session it is.
 - **Join from the room list.** A room with a call going on shows a phone in the room list. Clicking it ("Join call"
   on hover) joins the call straight away without the lobby, and the phone stays visible while hovering the row.
+  The phone slowly pulses while the call is going on, unless the system asks for reduced motion.
   Files: `RoomListItemContent.tsx` (view, `onJoinCall` action), `RoomListItemViewModel.ts`.
+- **Call button on hover.** Hovering a room without a call (or reaching it with the keyboard) shows a phone in the
+  same spot, last in the row. Clicking it ("Start call") does the same as double-clicking the room, below. It is greyed
+  out, with the reason on hover, while you're in a call in another room or aren't allowed to start calls there, and
+  absent on invites. Files: `holonet/roomListCall.ts` (`getStartCallState`), `RoomListItemViewModel.ts`
+  (`onShowHoverMenu`), `RoomListItemContent.tsx`.
 - **Double-click to call.** Double-clicking a room in the room list, or a person under People, joins the call going on
   there or starts one, with the microphone only and no lobby, docked beside the chat (like clicking a voice room).
   It follows the header's rules: Matrix calls, unless legacy calls are turned on (then a DM gets a legacy voice call);
   nothing happens while you're already in a call in another room, or when you aren't allowed to start a call there.
-  Double-clicks on the buttons inside the row (menus, Join call) don't count. Files: `holonet/roomListCall.ts`,
+  Double-clicks on the buttons inside the row (menus, Join call, Start call) don't count. Files: `holonet/roomListCall.ts`,
   `RoomListItemViewModel.ts` (`onStartCall`), `RoomListItemView.tsx` (`onDoubleClick`).
 - **Calls are always shown with a phone, never a camera:** the call indicator on rooms in the room list, the call
   tiles in the timeline (ongoing, ended and declined), the incoming call toast and the "call in progress" summary.

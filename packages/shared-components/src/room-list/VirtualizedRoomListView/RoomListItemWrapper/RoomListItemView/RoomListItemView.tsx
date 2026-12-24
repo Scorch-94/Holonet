@@ -61,6 +61,14 @@ export interface Section {
 }
 
 /**
+ * Holonet: whether a call can be started in a room from the room list, or why it can't.
+ * - `"available"`: a call can be started.
+ * - `"in_call"`: the user is already in a call in another room.
+ * - `"no_permission"`: the user isn't allowed to start calls in the room.
+ */
+export type StartCallState = "available" | "in_call" | "no_permission";
+
+/**
  * Snapshot for a room list item.
  * Contains all the data needed to render a room in the list.
  */
@@ -114,6 +122,11 @@ export interface RoomListItemViewSnapshot {
     callBannerUrl?: string;
     /** Holonet: what the room is for (its topic), shown in a bar beside the room while it is hovered */
     description?: string;
+    /**
+     * Holonet: state of the start call button, shown on hover while the room has no call. No button when undefined.
+     * Only brought up to date by {@link RoomListItemViewActions.onShowHoverMenu}.
+     */
+    startCallState?: StartCallState;
 }
 
 /**
@@ -147,8 +160,10 @@ export interface RoomListItemViewActions {
     onRemoveFromSection: () => void;
     /** Holonet: called when the room's call icon is clicked, to join the call going on in the room */
     onJoinCall: () => void;
-    /** Holonet: called when the room is double-clicked, to join the room's call or start one */
+    /** Holonet: called when the room is double-clicked or its start call button is clicked, to join or start a call */
     onStartCall: () => void;
+    /** Holonet: called when the hover menu is about to show, to work out whether a call can be started */
+    onShowHoverMenu: () => void;
 }
 
 /**
@@ -225,7 +240,11 @@ export const RoomListItemView = memo(function RoomListItemView({
         }
     }, [isFocused]);
 
-    const onMouseMove = (): void => setPointerOver(true);
+    const onMouseMove = (): void => {
+        if (pointerOver) return;
+        vm.onShowHoverMenu();
+        setPointerOver(true);
+    };
     const onMouseLeave = (): void => setPointerOver(false);
 
     const onItemFocus = (e: React.FocusEvent<HTMLButtonElement>): void => {
@@ -233,6 +252,7 @@ export const RoomListItemView = memo(function RoomListItemView({
         // Tab can reach a menu button from a mouse-focused row. Focus events from the
         // portaled menu also bubble here, so check that the focus target is in the row.
         if (e.currentTarget.contains(e.target) && e.target.matches(":focus-visible")) {
+            if (!keyboardActive) vm.onShowHoverMenu();
             setKeyboardActive(true);
         }
     };

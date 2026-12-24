@@ -667,7 +667,7 @@ exports[`<RoomListItemView /> > renders WithVideoCall story 1`] = `
           <button
             aria-label="Join call"
             aria-labelledby="react-use-id-1"
-            class="_icon-button_1215g_8 RoomListItemView-module_joinCallButton"
+            class="_icon-button_1215g_8 RoomListItemView-module_joinCallButton RoomListItemView-module_activeCallButton"
             data-kind="primary"
             data-testid="room-list-item-join-call"
             role="button"
@@ -761,7 +761,7 @@ exports[`<RoomListItemView /> > renders WithVoiceCall story 1`] = `
           <button
             aria-label="Join call"
             aria-labelledby="react-use-id-1"
-            class="_icon-button_1215g_8 RoomListItemView-module_joinCallButton"
+            class="_icon-button_1215g_8 RoomListItemView-module_joinCallButton RoomListItemView-module_activeCallButton"
             data-kind="primary"
             data-testid="room-list-item-join-call"
             role="button"

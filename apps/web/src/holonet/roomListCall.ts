@@ -5,7 +5,8 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
 Please see LICENSE files in the repository root for full details.
 */
 
-import { EventType, type Room } from "matrix-js-sdk/src/matrix";
+import { type StartCallState } from "@element-hq/web-shared-components";
+import { EventType, KnownMembership, type Room } from "matrix-js-sdk/src/matrix";
 import { isUnstableLivekitTransport } from "matrix-js-sdk/src/matrixrtc";
 import { CallType } from "matrix-js-sdk/src/webrtc/call";
 import { logger } from "matrix-js-sdk/src/logger";
@@ -28,6 +29,19 @@ import { ensureSlotOpen } from "../utils/room/rtcSlot";
  */
 export type RoomListCallAction = "join" | "legacy" | "none";
 
+/** Whether the user is in a call (Matrix or legacy) in another room than this one. */
+function isInCallElsewhere(room: Room): boolean {
+    return (
+        [...CallStore.instance.connectedCalls].some((call) => call.roomId !== room.roomId) ||
+        SDKContextClass.instance.legacyCallHandler.getAllActiveCallsNotInRoom(room.roomId).length > 0
+    );
+}
+
+/** Whether the server has the voice backend that Matrix calls need. */
+function hasVoiceBackend(): boolean {
+    return CallStore.instance.getConfiguredRTCTransports().some(isUnstableLivekitTransport);
+}
+
 /**
  * Works out what double-clicking a room in the room list should do, following the same rules as the
  * room header's call button: Matrix calls unless the member turned on legacy calls, and no second call
@@ -35,11 +49,8 @@ export type RoomListCallAction = "join" | "legacy" | "none";
  */
 export function getRoomListCallAction(room: Room): RoomListCallAction {
     const legacyCallHandler = SDKContextClass.instance.legacyCallHandler;
-    // Already in a call in another room (Matrix or legacy): don't start a second one by accident.
-    const inCallElsewhere =
-        [...CallStore.instance.connectedCalls].some((call) => call.roomId !== room.roomId) ||
-        legacyCallHandler.getAllActiveCallsNotInRoom(room.roomId).length > 0;
-    if (inCallElsewhere) return "none";
+    // Already in a call in another room: don't start a second one by accident.
+    if (isInCallElsewhere(room)) return "none";
     // A legacy call is already going on in this room; there is nothing to join.
     if (legacyCallHandler.getCallForRoom(room.roomId)) return "none";
 
@@ -54,13 +65,26 @@ export function getRoomListCallAction(room: Room): RoomListCallAction {
 
     const client = room.client;
     const mayStartMatrixCall =
-        room.currentState.mayClientSendStateEvent(ElementCallMemberEventType.name, client) &&
-        CallStore.instance.getConfiguredRTCTransports().some(isUnstableLivekitTransport);
+        room.currentState.mayClientSendStateEvent(ElementCallMemberEventType.name, client) && hasVoiceBackend();
     return mayStartMatrixCall ? "join" : "none";
 }
 
 /**
- * Holonet: double-clicking a room in the room list joins the call going on there, or starts one.
+ * Works out how the start call button on a hovered room looks: usable, greyed out with the reason why, or
+ * absent (undefined) where calls make no sense, such as in an invite or without a voice backend.
+ */
+export function getStartCallState(room: Room): StartCallState | undefined {
+    if (room.getMyMembership() !== KnownMembership.Join) return undefined;
+    if (getRoomListCallAction(room) !== "none") return "available";
+    if (isInCallElsewhere(room)) return "in_call";
+    // A legacy call is already going on in this room
+    if (SDKContextClass.instance.legacyCallHandler.getCallForRoom(room.roomId)) return undefined;
+    if (SdkConfig.get("element_call").disable || !hasVoiceBackend()) return undefined;
+    return "no_permission";
+}
+
+/**
+ * Holonet: double-clicking a room in the room list, or clicking its start call button, joins the call going on there, or starts one.
  * The call starts with the microphone only and skips the lobby, docked beside the room's chat, the
  * same as clicking a voice room.
  */

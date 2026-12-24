@@ -111,4 +111,5 @@ export class PreviewRoomListItemViewModel
     public onRemoveFromSection = (): void => {};
     public onJoinCall = (): void => {};
     public onStartCall = (): void => {};
+    public onShowHoverMenu = (): void => {};
 }
