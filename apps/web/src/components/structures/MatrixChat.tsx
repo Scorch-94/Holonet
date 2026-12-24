@@ -59,6 +59,7 @@ import SettingsStore from "../../settings/SettingsStore";
 import { startHelpSectionSeeder } from "../../holonet/HelpSectionSeeder";
 import { startAchievementWatcher } from "../../holonet/achievementWatcher";
 import { startAvatarRotation } from "../../holonet/avatarRotation";
+import { startCallHotkeys } from "../../holonet/callHotkeys";
 import { startPhonePushPause } from "../../holonet/phonePushPause";
 import { startAvatarStyles } from "../../holonet/avatarStyle";
 import { UpdatePrompt } from "../../holonet/UpdatePrompt";
@@ -233,6 +234,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
     private stopAchievementWatcher?: () => void;
     private stopAvatarRotation?: () => void;
     private stopPhonePushPause?: () => void;
+    // Holonet: stops listening for push-to-talk, mute and deafen keys
+    private stopCallHotkeys?: () => void;
     // Holonet: draws avatars in their owners' shape and framing
     private stopAvatarStyles?: () => void;
 
@@ -1585,6 +1588,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
         this.stopAvatarRotation = undefined;
         this.stopPhonePushPause?.();
         this.stopPhonePushPause = undefined;
+        this.stopCallHotkeys?.();
+        this.stopCallHotkeys = undefined;
         this.stopAvatarStyles?.();
         this.stopAvatarStyles = undefined;
         this.viewWelcome({
@@ -1861,6 +1866,9 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
             // Holonet: no phone notifications while you're using the desktop app.
             this.stopPhonePushPause?.();
             this.stopPhonePushPause = startPhonePushPause(cli, () => CallStore.instance.connectedCalls.size > 0);
+            // Holonet: push-to-talk, mute and deafen keys during calls (desktop app).
+            this.stopCallHotkeys?.();
+            this.stopCallHotkeys = startCallHotkeys();
             this.stopAvatarStyles?.();
             this.stopAvatarStyles = startAvatarStyles(cli);
         });
