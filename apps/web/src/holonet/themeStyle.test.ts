@@ -18,6 +18,7 @@ describe("isHolonetThemeStyle", () => {
         expect(isHolonetThemeStyle("broadcast")).toBe(true);
         expect(isHolonetThemeStyle("titanic")).toBe(true);
         expect(isHolonetThemeStyle("spellbook")).toBe(true);
+        expect(isHolonetThemeStyle("sanctum")).toBe(true);
     });
 
     it("rejects anything else", () => {

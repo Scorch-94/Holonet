@@ -38,6 +38,12 @@ Please see LICENSE files in the repository root for full details.
     --holonet-holo-beam: 255 74 74;
 }
 
+:root[data-holonet-theme="sanctum"] {
+    --holonet-holo: #f0b878;
+    --holonet-holo-glow: rgb(240 184 120 / 45%);
+    --holonet-holo-beam: 240 184 120;
+}
+
 :root[data-holonet-theme="spellbook"] {
     --holonet-holo: #e3bd74;
     --holonet-holo-glow: rgb(227 189 116 / 45%);
