@@ -68,6 +68,11 @@ Please see LICENSE files in the repository root for full details.
     }
 }
 
+/* While a shared YouTube video is on, the compact call is taller, to fit the video above the call. */
+.mx_HolonetWatching .mx_HolonetCallDock:not([data-mode="expanded"]) [data-testid="widget-pip-container"] {
+    height: min(560px, 75vh);
+}
+
 /* With the right panel closed, the sidebar holds only the call. */
 .mx_HolonetCallDock_panel .mx_HolonetCallDock {
     border-bottom: none;

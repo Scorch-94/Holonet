@@ -40,7 +40,7 @@ pnpm vitest run apps/web/src/holonet apps/web/src/viewmodels/room-list/RoomListI
 (cd packages/shared-components && pnpm exec vitest run --project unit src/room-list/VirtualizedRoomListView/RoomListItemWrapper)
 
 # Desktop
-(cd apps/desktop && pnpm exec vitest run src/holonet-update-feed.test.ts src/holonet-zoom.test.ts src/holonet-app-user-model-id.test.ts src/holonet-hotkeys.test.ts)
+(cd apps/desktop && pnpm exec vitest run src/holonet-update-feed.test.ts src/holonet-zoom.test.ts src/holonet-app-user-model-id.test.ts src/holonet-hotkeys.test.ts src/holonet-youtube.test.ts)
 ```
 
 Other Holonet tests outside `apps/web/src/holonet/` that are worth running when touching those areas:
@@ -94,6 +94,10 @@ Upstream's full suites (`pnpm test:unit`, Playwright e2e) still exist but are no
 - **`eslint-plugin-element-call` is a GitHub tarball dependency.** Networks that block GitHub codeload break
   `pnpm install`; without it oxlint can't load its config. Type checks and oxfmt still work.
 - **Presence must be enabled on Synapse** or the member list groups and badges show everyone offline.
+- **Real calls can be tested locally**, though CI doesn't: run Synapse (`pip install matrix-synapse`) with
+  `matrix_rtc.transports` pointing at a small token service, `livekit-server --dev` (build it from the Go module), and a
+  web build, then join from two Playwright browsers started with `--use-fake-device-for-media-stream`. Watch together
+  was tested this way, with a stand-in for YouTube's player.
 - **Voice can't be tested end-to-end in CI** (no LiveKit). Mute/deafen and soundboard playback have only been tested
   by hand on real calls. For screenshots, a local Synapse (`pip install matrix-synapse`, shared-secret registration)
   plus a web build pointed at `http://localhost:8008` works; call participants can be faked with `call.member` state

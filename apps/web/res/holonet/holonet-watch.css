@@ -1,0 +1,319 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+/*
+ * Holonet's shared YouTube player, loaded into the embedded Element Call page (see holonet-watch.js). While a video is
+ * on, it takes the top of the window (or the left, in a wide one) and Element Call gets the rest. Element Call lays
+ * itself out by the size of its root element, so it adapts as if the window were smaller.
+ */
+
+body.holonet-watching {
+    --holonet-watch-bar: 84px;
+    /* The video at 16:9 with its controls, but always leaving room for the call. YouTube needs at least 200px. */
+    --holonet-watch-size: max(
+        calc(200px + var(--holonet-watch-bar)),
+        min(calc(100vw * 9 / 16 + var(--holonet-watch-bar)), 62vh)
+    );
+}
+
+.holonet-watch {
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--holonet-watch-size);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: var(--cpd-color-bg-canvas-default, #101317);
+    color: var(--cpd-color-text-primary, #ebeef2);
+    font: var(--cpd-font-body-sm-regular, 14px sans-serif);
+}
+
+html body.holonet-watching #root {
+    /* Element Call places its large tile against the nearest positioned parent, which would be the whole window */
+    position: relative;
+    height: calc(100% - var(--holonet-watch-size)) !important;
+    margin-top: var(--holonet-watch-size);
+}
+
+/* Wide windows: the video on the left, the call in a column on the right */
+@media (min-width: 900px) and (min-aspect-ratio: 5 / 4) {
+    .holonet-watch {
+        inset: 0 auto 0 0;
+        width: calc(100% - 340px);
+        height: auto;
+    }
+
+    html body.holonet-watching #root {
+        width: 340px;
+        height: 100% !important;
+        margin: 0 0 0 auto;
+    }
+}
+
+.holonet-watch-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #000;
+}
+
+.holonet-watch-player {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.holonet-watch-bar {
+    flex: 0 0 auto;
+    min-height: var(--holonet-watch-bar);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--cpd-space-1x, 4px);
+    padding: var(--cpd-space-2x, 8px) var(--cpd-space-3x, 12px);
+    background: var(--cpd-color-bg-subtle-secondary, #1d1f24);
+}
+
+.holonet-watch-heading,
+.holonet-watch-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--cpd-space-2x, 8px);
+    min-width: 0;
+}
+
+.holonet-watch-title,
+.holonet-watch-starter {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.holonet-watch-title {
+    font-weight: 600;
+}
+
+.holonet-watch-starter {
+    flex: 0 1 auto;
+    min-width: 5em;
+    color: var(--cpd-color-text-secondary, #9ba2ac);
+}
+
+.holonet-watch-clock {
+    flex: 0 0 auto;
+    font-variant-numeric: tabular-nums;
+    color: var(--cpd-color-text-secondary, #9ba2ac);
+}
+
+.holonet-watch input[type="range"] {
+    min-width: 0;
+    margin: 0;
+    accent-color: var(--holonet-watch-accent, #a594ff);
+    cursor: pointer;
+}
+
+.holonet-watch-seek {
+    flex: 1 1 40px;
+}
+
+.holonet-watch-volume {
+    flex: 0 1 110px;
+    display: flex;
+    align-items: center;
+    gap: var(--cpd-space-1x, 4px);
+    min-width: 60px;
+    color: var(--cpd-color-icon-secondary, #9ba2ac);
+}
+
+.holonet-watch-volume svg {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+}
+
+.holonet-watch-volume input {
+    flex: 1 1 auto;
+}
+
+.holonet-watch-button,
+.holonet-watch-vote,
+.holonet-watch-open,
+.holonet-watch-dialog button {
+    flex: 0 0 auto;
+    border: 1px solid var(--cpd-color-border-interactive-secondary, #6f7882);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.holonet-watch-button:hover,
+.holonet-watch-vote:hover,
+.holonet-watch-open:hover,
+.holonet-watch-secondary:hover {
+    background: var(--cpd-color-bg-action-secondary-hovered, #2a2d33);
+}
+
+.holonet-watch :focus-visible,
+.holonet-watch-open:focus-visible,
+.holonet-watch-dialog :focus-visible {
+    outline: 2px solid var(--cpd-color-border-focused, #a594ff);
+    outline-offset: 2px;
+}
+
+.holonet-watch-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+}
+
+.holonet-watch-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.holonet-watch-vote {
+    padding: 5px 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Someone else voted and is waiting for one more */
+.holonet-watch-vote[data-asked="true"] {
+    border-color: var(--cpd-color-border-critical-primary, #ff5a67);
+    color: var(--cpd-color-text-critical-primary, #ff5a67);
+}
+
+.holonet-watch-vote[aria-pressed="true"] {
+    border-color: transparent;
+    background: var(--cpd-color-bg-critical-primary, #ff5a67);
+    color: var(--cpd-color-text-on-solid-primary, #101317);
+}
+
+.holonet-watch-problem {
+    margin: 0;
+    color: var(--cpd-color-text-critical-primary, #ff5a67);
+}
+
+.holonet-watch-problem:empty {
+    display: none;
+}
+
+/* The button in Element Call's controls, the size of its neighbours */
+.holonet-watch-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: var(--cpd-color-bg-canvas-default, #101317);
+    color: var(--cpd-color-icon-primary, #ebeef2);
+}
+
+.holonet-watch-dialog {
+    box-sizing: border-box;
+    width: min(420px, calc(100vw - 24px));
+    max-height: calc(100vh - 16px);
+    padding: var(--cpd-space-5x, 20px);
+    border: 1px solid var(--cpd-color-border-interactive-secondary, #6f7882);
+    border-radius: 16px;
+    background: var(--cpd-color-bg-canvas-default, #101317);
+    color: var(--cpd-color-text-primary, #ebeef2);
+    font: var(--cpd-font-body-md-regular, 16px sans-serif);
+}
+
+.holonet-watch-dialog::backdrop {
+    background: rgb(0 0 0 / 60%);
+}
+
+.holonet-watch-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cpd-space-3x, 12px);
+}
+
+.holonet-watch-dialog h2,
+.holonet-watch-dialog p {
+    margin: 0;
+}
+
+.holonet-watch-dialog h2 {
+    font: var(--cpd-font-heading-sm-semibold, 600 20px sans-serif);
+}
+
+.holonet-watch-dialog p {
+    font: var(--cpd-font-body-sm-regular, 14px sans-serif);
+}
+
+.holonet-watch-dialog input {
+    padding: 10px 12px;
+    border: 1px solid var(--cpd-color-border-interactive-primary, #818a95);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.holonet-watch-dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--cpd-space-2x, 8px);
+}
+
+.holonet-watch-dialog button {
+    padding: 8px 16px;
+    font-weight: 600;
+}
+
+.holonet-watch-dialog .holonet-watch-primary {
+    border-color: transparent;
+    background: var(--cpd-color-bg-action-primary-rest, #ebeef2);
+    color: var(--cpd-color-text-on-solid-primary, #101317);
+}
+
+.holonet-watch-dialog button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Small windows, such as the compact call docked in the sidebar */
+@media (max-width: 480px) {
+    body.holonet-watching {
+        --holonet-watch-bar: 112px;
+    }
+
+    .holonet-watch-controls {
+        flex-wrap: wrap;
+    }
+
+    /* The two sliders share the first row */
+    .holonet-watch-seek {
+        order: -2;
+        flex-basis: calc(100% - 110px);
+    }
+
+    .holonet-watch-volume {
+        order: -1;
+        flex-basis: 90px;
+    }
+
+    .holonet-watch-clock {
+        font-size: 12px;
+    }
+
+    .holonet-watch-vote {
+        margin-left: auto;
+        padding: 5px 9px;
+    }
+}

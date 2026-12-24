@@ -65,6 +65,7 @@ import { emoticon } from "./emoticon";
 import { statusCommand } from "./status";
 import { callBannerCommand } from "./callbanner";
 import { voiceRoomCommand } from "./voiceroom";
+import { watchCommand } from "./watch";
 import { soundCommand } from "./sound";
 import { SDKContextClass } from "../contexts/SDKContextClass.ts";
 
@@ -842,6 +843,7 @@ export const Commands = [
     statusCommand,
     callBannerCommand,
     voiceRoomCommand,
+    watchCommand,
     soundCommand,
 
     // Command definitions for autocompletion ONLY:

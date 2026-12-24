@@ -7,6 +7,8 @@ Please see LICENSE files in the repository root for full details.
 
 import { type BrowserWindow, ipcMain, session } from "electron";
 
+import { withYouTubeReferer } from "./holonet-youtube.js";
+
 /**
  * Check for feature support from the server.
  * This requires asking the renderer process for supported versions.
@@ -77,6 +79,10 @@ export function setupMediaAuth(window: BrowserWindow): void {
 
     session.defaultSession.webRequest.onBeforeSendHeaders(async (req, callback) => {
         try {
+            // Holonet: this is here because Electron only keeps one listener for these events
+            const youTubeHeaders = withYouTubeReferer(req);
+            if (youTubeHeaders) return callback({ requestHeaders: youTubeHeaders });
+
             const url = new URL(req.url);
             if (!url.pathname.startsWith("/_matrix/client/v1/media")) {
                 return callback({}); // invoke unmodified

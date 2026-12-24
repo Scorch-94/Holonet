@@ -81,7 +81,7 @@ jobs:
 
             - name: Run Holonet desktop unit tests
               working-directory: apps/desktop
-              run: pnpm exec vitest run src/holonet-update-feed.test.ts src/holonet-zoom.test.ts src/holonet-app-user-model-id.test.ts src/holonet-hotkeys.test.ts
+              run: pnpm exec vitest run src/holonet-update-feed.test.ts src/holonet-zoom.test.ts src/holonet-app-user-model-id.test.ts src/holonet-hotkeys.test.ts src/holonet-youtube.test.ts
 
     web:
         name: Build web app

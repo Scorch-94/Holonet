@@ -241,6 +241,29 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   `holonet/callControls.test.ts` checks the bundled Element Call still uses them. The compact view (Element Call's
   picture-in-picture layout) has no reaction button at all; that is unchanged.
 
+- **Watch together.** The "Watch together" button in the call's controls (next to screen sharing), or `/watch <link>` in
+  the room's chat, plays a YouTube video for everyone in the call at the same time.
+    - _Shared:_ play, pause and skipping, by anyone, with the controls under the video or by clicking the video.
+      People who join later land on the same spot. _Yours only:_ the volume (localStorage `holonet_watch_volume`);
+      deafening yourself silences the video too.
+    - _Ending it early takes two votes_ from people who are in the call at that moment ("Vote to end 1/2"). A vote can be
+      taken back, and stops counting when its voter leaves. When you're the only one in the call, your vote is enough.
+      Only one video plays at a time, so starting another can't be used to get around the vote. A video also ends when
+      it finishes, or when YouTube won't play it for whoever started it. Like the soundboard's rules, this is checked by
+      Holonet, not the server.
+    - _How it stays in step:_ everything is a `cloud.trevors.holonet.watch` event in the call's room, so nothing is
+      needed on the server and encrypted rooms keep it private. Everyone works out the same state from the same events
+      (`reduceWatchEvents` in `holonet/watchTogether.ts`). `holonet/watchTogetherBridge.ts` sends and receives them for
+      the calls you're in, reads back recent messages when you join, and hands the result to the call page as
+      `window.holonetWatch`. `res/holonet/holonet-watch.js` and `.css`, linked into the Element Call page by
+      `injectWatchTogether.ts`, show the player and move it when it's more than a second off, for example after an
+      advert.
+    - _The player_ is YouTube's own embed (`www.youtube-nocookie.com`), controlled with messages, so no YouTube code runs
+      in Holonet's pages. YouTube's rules don't allow anything drawn over it, which is why the controls sit underneath.
+      YouTube refuses to play (error 153) in apps that don't say who they are; the desktop app's pages have a
+      `vector://` address, so `apps/desktop/src/holonet-youtube.ts` adds the `Referer` YouTube asks for.
+    - _Limits:_ some videos can only be watched on YouTube, and adverts can differ from person to person.
+
 ## Voice rooms
 
 - Any room can be made a voice room with `/voiceroom on` (and back with `/voiceroom off`). Element video rooms also
