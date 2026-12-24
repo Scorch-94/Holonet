@@ -12,7 +12,8 @@ Please see LICENSE files in the repository root for full details.
  * This script does the things CSS can't do on its own:
  *  - adds the SVG filter that tints the avatar in the hologram colour,
  *  - copies Holonet's theme style (body[data-holonet-theme] in the parent window, same origin) onto this page's
- *    <html> element, so the hologram follows the theme (cyan by default, purple for Kyber, red for Empire, gold for Spellbook), and
+ *    <html> element, so the hologram follows the theme (cyan by default, purple for Kyber, red for Empire,
+ *    brass for Titanic, gold for Spellbook), and
  *  - gives each person's hologram the colour they picked. It asks Holonet (window.parent.holonetHologramColours,
  *    see src/holonet/hologramColours.ts) for the colour of everyone whose avatar is showing, again every 20 seconds
  *    and whenever Holonet calls window.holonetHologram.refresh(). Holonet answers with { hex: "#rrggbb", tint }, where

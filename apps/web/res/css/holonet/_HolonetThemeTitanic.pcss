@@ -1,0 +1,201 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+@font-face {
+    font-family: "Holonet Cinzel";
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("/res/fonts/Holonet/Cinzel-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Holonet Cinzel";
+    font-weight: 700;
+    font-display: swap;
+    src: url("/res/fonts/Holonet/Cinzel-Bold.woff2") format("woff2");
+}
+
+/*
+ * "titanic": a calm night on the North Atlantic in 1912. Midnight navy panels with brass trim, a riveted rail under the
+ * header, portholes around what's open, and the lit ship and an iceberg on the sea behind the timeline.
+ */
+body[data-holonet-theme="titanic"] {
+    --holonet-titanic-brass: #d4a95a;
+    --holonet-titanic-brass-dark: #6b4d1c;
+    --holonet-titanic-lamp: #ffe3a3;
+    --holonet-display-font: "Holonet Cinzel";
+
+    /* A brass ring with a darker outer edge, like a ship's porthole */
+    --holonet-titanic-porthole:
+        0 0 0 2px #0a1322, 0 0 0 4px var(--holonet-titanic-brass), 0 0 0 5px var(--holonet-titanic-brass-dark),
+        0 0 12px 4px rgb(212 169 90 / 25%);
+
+    /* Two star tiles of different sizes laid over each other, so the repeat doesn't show as a grid. */
+    --holonet-titanic-stars-near:
+        radial-gradient(1.5px 1.5px at 41px 67px, rgb(255 255 255 / 65%), transparent 100%),
+        radial-gradient(1px 1px at 173px 109px, rgb(223 233 255 / 50%), transparent 100%),
+        radial-gradient(1.5px 1.5px at 307px 223px, rgb(255 236 203 / 55%), transparent 100%),
+        radial-gradient(1px 1px at 97px 331px, rgb(255 255 255 / 45%), transparent 100%);
+    --holonet-titanic-stars-far:
+        radial-gradient(1px 1px at 19px 31px, rgb(255 255 255 / 30%), transparent 100%),
+        radial-gradient(1px 1px at 127px 83px, rgb(255 236 203 / 30%), transparent 100%),
+        radial-gradient(1px 1px at 61px 163px, rgb(223 233 255 / 30%), transparent 100%),
+        radial-gradient(1px 1px at 199px 211px, rgb(255 255 255 / 25%), transparent 100%);
+
+    /*
+     * Behind the timeline, front to back: ship and iceberg, sea, eight stars, night sky. Both pictures sit on the
+     * bottom edge and are drawn so that their waterlines meet 110px above it. This goes on the timeline column rather
+     * than the whole room, so an open right panel doesn't cover the ship.
+     */
+    .mx_RoomView_body {
+        background-image:
+            url("/res/img/holonet/titanic-ship.svg"), url("/res/img/holonet/titanic-sea.svg"),
+            var(--holonet-titanic-stars-near), var(--holonet-titanic-stars-far),
+            linear-gradient(#060b16, #0a1629 55%, #14304a calc(100% - 110px));
+        background-position:
+            right bottom,
+            right bottom,
+            0 0,
+            0 0,
+            0 0,
+            0 0,
+            0 0,
+            0 0,
+            0 0,
+            0 0,
+            0 0;
+        background-size:
+            680px 296px,
+            1000px 110px,
+            389px 389px,
+            389px 389px,
+            389px 389px,
+            389px 389px,
+            241px 241px,
+            241px 241px,
+            241px 241px,
+            241px 241px,
+            100% 100%;
+        background-repeat:
+            no-repeat, repeat-x, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
+    }
+
+    /* Messages can run over the ship, so lift them off it a little */
+    .mx_EventTile_body,
+    .mx_DisambiguatedProfile {
+        text-shadow: 0 1px 3px #050a13;
+    }
+
+    .mx_SpacePanel {
+        background-color: #040811;
+        box-shadow: inset -1px 0 0 0 rgb(212 169 90 / 35%);
+    }
+
+    .mx_RoomListPanel {
+        background-image: linear-gradient(#081120, #0a1728);
+    }
+
+    .mx_RoomListPanel h1 {
+        color: #f3e3bd;
+    }
+
+    /* Header: engraved brass type over a riveted rail */
+    .mx_RoomHeader {
+        border-bottom: none;
+        background-color: #060c18;
+        background-image:
+            linear-gradient(var(--holonet-titanic-brass), var(--holonet-titanic-brass)),
+            linear-gradient(var(--holonet-titanic-brass), var(--holonet-titanic-brass)),
+            radial-gradient(circle at 12px 2.5px, #e9c987 1.4px, transparent 1.8px), linear-gradient(#2a2010, #2a2010);
+        background-position:
+            0 100%,
+            0 calc(100% - 6px),
+            0 calc(100% - 1px),
+            0 100%;
+        background-size:
+            100% 1px,
+            100% 1px,
+            24px 5px,
+            100% 7px;
+        background-repeat: no-repeat, no-repeat, repeat-x, no-repeat;
+    }
+
+    .mx_RoomHeader_heading {
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        color: #f0d08c;
+    }
+
+    /* The open room: its picture sits in a porthole, with a lamp-lit marker beside it */
+    .mx_RoomListItemView_selected > div:first-child {
+        background: linear-gradient(90deg, rgb(212 169 90 / 22%), rgb(212 169 90 / 5%));
+        box-shadow: inset 0 0 0 1px rgb(212 169 90 / 30%);
+
+        /* Element's selected marker, as a lit lamp */
+        &::before {
+            left: 4px;
+            width: 3px;
+            border-radius: 2px;
+            background: var(--holonet-titanic-lamp);
+            box-shadow: 0 0 8px 1px var(--holonet-titanic-brass);
+        }
+    }
+
+    /* On the list's wrapper, as the picture itself is masked to make room for its badge */
+    .mx_RoomListItemView_selected .mx_RoomAvatarView {
+        border-radius: 50%;
+        box-shadow: var(--holonet-titanic-porthole);
+    }
+
+    /* Keeps the picture's own corners, as people can pick other shapes than a circle */
+    .mx_RoomHeader > .mx_BaseAvatar:first-child {
+        box-shadow: var(--holonet-titanic-porthole);
+    }
+
+    .mx_SpaceButton_active.mx_SpaceButton_narrow .mx_SpaceButton_selectionWrapper {
+        border-color: var(--holonet-titanic-brass) !important; /* beats the deeper rule in _SpacePanel.pcss */
+        border-radius: 50%;
+        box-shadow:
+            0 0 0 1px var(--holonet-titanic-brass-dark),
+            0 0 12px 0 rgb(212 169 90 / 35%);
+    }
+
+    /* Date lines between messages */
+    .mx_TimelineSeparator {
+        font-family: var(--holonet-display-font), var(--cpd-font-family-sans);
+        color: #e9c987;
+    }
+
+    /* Composer: a double brass frame */
+    .mx_MessageComposer_wrapper {
+        border-top: none;
+    }
+
+    .mx_MessageComposer_row {
+        border: 1px solid var(--holonet-titanic-brass);
+        outline: 1px solid rgb(212 169 90 / 35%);
+        outline-offset: 3px;
+        border-radius: 6px;
+        background-color: rgb(5 10 19 / 90%);
+        box-sizing: border-box;
+        padding-inline: var(--cpd-space-3x);
+
+        &:focus-within {
+            outline-color: var(--holonet-titanic-brass);
+        }
+    }
+
+    .mx_MessagePanel_myReadMarker hr {
+        border-top-color: var(--holonet-titanic-brass);
+        box-shadow: 0 0 6px 0 rgb(212 169 90 / 70%);
+    }
+
+    .mx_HolonetStatusBar {
+        background: linear-gradient(180deg, rgb(212 169 90 / 11%), transparent);
+        border-top: 1px solid rgb(212 169 90 / 40%);
+    }
+}
