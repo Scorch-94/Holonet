@@ -181,6 +181,8 @@
 
 /* Holonet: the phone slowly pulses while the room has a call. Only the icon, so its click area stays put */
 .activeCallButton svg {
+    /* The icon button's own colour rule would turn the phone grey */
+    fill: var(--cpd-color-icon-accent-primary);
     animation: activeCallPulse 2.4s ease-in-out infinite;
 
     @media (prefers-reduced-motion: reduce) {
