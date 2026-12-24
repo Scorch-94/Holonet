@@ -81,7 +81,7 @@ jobs:
 
             - name: Run Holonet desktop unit tests
               working-directory: apps/desktop
-              run: pnpm exec vitest run src/holonet-update-feed.test.ts src/holonet-zoom.test.ts src/holonet-app-user-model-id.test.ts
+              run: pnpm exec vitest run src/holonet-update-feed.test.ts src/holonet-zoom.test.ts src/holonet-app-user-model-id.test.ts src/holonet-hotkeys.test.ts
 
     web:
         name: Build web app
@@ -184,6 +184,13 @@ jobs:
               env:
                   VARIANT_PATH: ../../holonet/build.json
               run: pnpm run build --publish never -w squirrel
+
+            # Call hotkeys read keys through a Windows function, so they can only be tested here
+            - name: Check call hotkeys work on Windows
+              working-directory: apps/desktop
+              run: |
+                  pnpm exec vitest run src/holonet-hotkeys.test.ts
+                  find dist/win-unpacked/resources/app.asar.unpacked -name 'koffi.node' | grep .
 
             - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
               with:
