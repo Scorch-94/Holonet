@@ -1361,6 +1361,15 @@
         "switch_to_compact": "Switch to compact call view",
         "switch_to_expanded": "Switch to expanded call view"
     },
+    "holonet_custom_status": {
+        "choose_emoji": "Choose an emoji",
+        "clear": "Clear status",
+        "description": "Everyone you share a room with sees it next to your name until you clear it.",
+        "error": "Your status couldn't be saved. Try again in a moment.",
+        "text_label": "What are you up to?",
+        "text_placeholder": "Raiding until 9",
+        "title": "Custom status"
+    },
     "holonet_hologram": {
         "button": "Hologram color: %(colour)s",
         "colour_blue": "Blue",
@@ -1459,6 +1468,7 @@
     "holonet_status_bar": {
         "away": "Away",
         "busy": "Do not disturb",
+        "custom_status": "Custom status",
         "deafen": "Deafen",
         "disconnect": "Disconnect",
         "edit_profile": "Edit profile",

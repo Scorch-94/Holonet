@@ -24,6 +24,7 @@ import {
 } from "../../../../viewmodels/memberlist/MemberListViewModel";
 import { RoomMemberTileView } from "./RoomMemberTileView";
 import { ThreePidInviteTileView } from "./ThreePidInviteTileView";
+import * as userStatusUtils from "../../../../../utils/userStatus";
 import { type ThreePIDInvite } from "../../../../../models/rooms/ThreePIDInvite";
 
 describe("MemberTileView", () => {
@@ -47,6 +48,19 @@ describe("MemberTileView", () => {
             const e2eIcon = container.querySelector(".mx_E2EIconView");
             expect(e2eIcon).toBeNull();
             expect(container).toMatchSnapshot();
+        });
+
+        it("shows the member's custom status under their name", async () => {
+            vi.spyOn(userStatusUtils, "fetchUserStatus").mockResolvedValue({ emoji: "⚔️", text: "raiding until 9" });
+            matrixClient.doesServerSupportExtendedProfiles = vi.fn().mockResolvedValue(true);
+            render(
+                <RoomMemberTileView item={item} member={member} index={0} memberCount={1} onFocus={vi.fn()} />,
+                TestUtils.withClientContextRenderOptions(matrixClient),
+            );
+            expect(await screen.findByText("raiding until 9")).toBeInTheDocument();
+            // Once, not again after the name
+            expect(screen.getAllByText("⚔️")).toHaveLength(1);
+            expect(screen.getByRole("option")).toHaveAccessibleName(`${member.name}, ⚔️ raiding until 9`);
         });
 
         it("should display an warning E2EIcon when the e2E status = Warning", async () => {

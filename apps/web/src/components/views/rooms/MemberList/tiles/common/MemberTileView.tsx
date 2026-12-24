@@ -20,6 +20,8 @@ interface Props {
     presenceJsx?: JSX.Element;
     userLabel?: React.ReactNode;
     iconJsx?: JSX.Element;
+    /** Holonet: the member's custom status, on its own line under the name. */
+    statusJsx?: JSX.Element;
     tabIndex?: number;
     focused?: boolean;
     /** Holonet: fade the tile, for members who are offline. */
@@ -57,7 +59,10 @@ export function MemberTileView(props: Props): JSX.Element {
                         {props.avatarJsx}
                         <div className="mx_MemberTileView_presence">{props.presenceJsx}</div>
                     </div>
-                    <div className="mx_MemberTileView_name">{props.nameJsx}</div>
+                    <div className="mx_MemberTileView_name">
+                        {props.nameJsx}
+                        {props.statusJsx}
+                    </div>
                 </div>
                 <div aria-hidden className="mx_MemberTileView_right">
                     {userLabelJsx}

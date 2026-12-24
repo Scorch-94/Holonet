@@ -19,6 +19,11 @@ import { findSoundboardRoom } from "../../../../holonet/soundboardRoom";
 import dis from "../../../../dispatcher/dispatcher";
 import { Action } from "../../../../dispatcher/actions";
 import { UserTab } from "../../dialogs/UserTab";
+import { HolonetCustomStatusDialog } from "../../dialogs/HolonetCustomStatusDialog";
+import { OwnProfileStore } from "../../../../stores/OwnProfileStore";
+import SettingsStore from "../../../../settings/SettingsStore";
+import { SettingLevel } from "../../../../settings/SettingLevel";
+import Modal from "../../../../Modal";
 
 vi.mock("../../../../holonet/soundboardRoom", () => ({
     findSoundboardRoom: vi.fn(),
@@ -95,6 +100,33 @@ describe("<HolonetStatusBar />", () => {
         expect(spy).toHaveBeenCalledWith({ action: Action.ViewUserSettings, initialTabId: UserTab.Account });
         expect(screen.queryByRole("menu")).not.toBeInTheDocument();
         spy.mockRestore();
+    });
+
+    it("shows your custom status instead of the presence text", () => {
+        const spy = vi
+            .spyOn(OwnProfileStore.instance, "userStatus", "get")
+            .mockReturnValue({ emoji: "⚔️", text: "raiding until 9" });
+        renderBar();
+        expect(screen.getByText("raiding until 9")).toBeInTheDocument();
+        expect(screen.getByText("⚔️")).toBeInTheDocument();
+        spy.mockRestore();
+    });
+
+    it("opens the custom status window from your name", async () => {
+        const spy = vi.spyOn(Modal, "createDialog").mockReturnValue({} as ReturnType<typeof Modal.createDialog>);
+        await SettingsStore.setValue("feature_user_status", null, SettingLevel.DEVICE, true);
+        renderBar();
+        await userEvent.click(screen.getByRole("button", { name: "Set status or edit profile" }));
+        await userEvent.click(screen.getByRole("menuitem", { name: "Custom status" }));
+        expect(spy).toHaveBeenCalledWith(HolonetCustomStatusDialog, { client });
+        spy.mockRestore();
+    });
+
+    it("hides custom status when it's off or the homeserver can't do it", async () => {
+        await SettingsStore.setValue("feature_user_status", null, SettingLevel.DEVICE, false);
+        renderBar();
+        await userEvent.click(screen.getByRole("button", { name: "Set status or edit profile" }));
+        expect(screen.queryByRole("menuitem", { name: "Custom status" })).not.toBeInTheDocument();
     });
 
     it("offers Do not disturb when the homeserver supports it", async () => {

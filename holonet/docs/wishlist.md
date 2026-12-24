@@ -6,7 +6,7 @@ and it is updated whenever the doc changes.
 
 Statuses: **New idea** · **Waiting on Scorch** · **Needs server setup** · **Shelved** · **In progress** · **Done**
 
-Last updated: 2026-12-21
+Last updated: 2026-12-23
 
 ## Open and shelved ideas
 
@@ -28,3 +28,4 @@ Last updated: 2026-12-21
 | Skip phone notifications while active on PC    | In progress | Asked 16 Dec. If you're actively using Holonet on your PC, don't send the mobile push notification. Started 21 Dec: the desktop app switches your phone's notifications off while you're using it and back on after 5 idle minutes (a call counts as using it). Switch in Settings > Notifications. Needs `msc3881_enabled` on the server. In review.                                                                           |
 | Compact or expanded call in the sidebar        | Done        | Asked 16 Dec. When a call is docked in the sidebar, choose between the compact view (shared screen plus controls) and the expanded view (participant tiles and full controls). In compact view, leave the empty space under the call window instead of filling it with the room info panel. Merged 21 Dec in PR 69, not in a release yet (button in the docked call's corner, choice remembered). Needs a check in a real call. |
 | Switch between several screen shares in a call | Done        | Reported 16 Dec. When several people share their screens, clicking to switch to another person's stream sometimes did nothing. The cause was in Element Call's screen share arrows, which dropped a click made before the previous switch had finished, or while the call was busy. Fixed in PR 71 (merged 21 Dec, unreleased). Still worth a check in a real call with several screen shares.                                  |
+| Custom status text and emoji                   | In progress | Asked 23 Dec. A short message and emoji beside Online or Away, such as "raiding until 9", that other people can see. Started 23 Dec: built and in review. Needs `include_profile_updates_in_sync: true` on the server.                                                                                                                                                                                                          |

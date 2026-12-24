@@ -75,6 +75,7 @@ Please see LICENSE files in the repository root for full details.
 | `holonet/scripts/make_notification_sounds.py`                                             | Makes the bundled notification sounds in `apps/web/res/media/holonet/`                            |
 | `apps/web/src/holonet/avatarStyle.ts`                                                     | Profile picture shape and framing: profile field, page stylesheet, bridge for the call page       |
 | `apps/web/src/components/views/rooms/RoomListPanel/HolonetStatusBar.tsx`                  | Bottom-left bar: presence, voice connected, hologram colour, mute, deafen, disconnect, soundboard |
+| `apps/web/src/components/views/dialogs/HolonetCustomStatusDialog.tsx`                     | Window for writing a custom status (message and emoji)                                            |
 | `apps/web/src/components/views/rooms/RoomListPanel/HolonetSoundboardPanel.tsx`            | The soundboard panel                                                                              |
 | `apps/web/src/components/views/rooms/RoomListPanel/HolonetSoundboardIcon.tsx`             | Custom mixing-desk icon                                                                           |
 | `apps/web/src/components/views/avatars/PresenceBadge.tsx`                                 | Presence badge drawn on avatar corners                                                            |
@@ -117,7 +118,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/web/src/viewmodels/room-list/RoomListViewModel.ts`, `RoomListHeaderViewModel.ts`             | `moveRoom`; a dragged room's section stays open; the sort menu follows the setting                                     |
 | `packages/shared-components/.../VirtualizedRoomListView`, `RoomListHeaderView/menu`                | Rooms are drop targets for rooms of their section, with a line; "Custom order" in the sort menu                        |
 | `apps/web/src/viewmodels/room-list/RoomListItemViewModel.ts` (+ section header / list VMs)         | Call participants and banner under rooms; room description; voice room click / double-click join a call                |
-| `apps/web/src/components/viewmodels/memberlist/MemberListViewModel.ts`, `views/rooms/MemberList/*` | Presence-grouped member list with headings                                                                             |
+| `apps/web/src/components/viewmodels/memberlist/MemberListViewModel.ts`, `views/rooms/MemberList/*` | Presence-grouped member list with headings, custom status under the name                                               |
 | `apps/web/src/components/views/avatars/MemberAvatar.tsx`                                           | `animated` prop: loads the original image so GIF avatars play                                                          |
 | `apps/web/src/components/views/avatars/BaseAvatar.tsx`                                             | Marks people's avatars with `data-holonet-user` for shapes and framing                                                 |
 | `.../right_panel/user_info/UserInfoHeaderView.tsx`, `.../EventTile/EventTileAvatarAdapter.tsx`     | Use `animated` avatars                                                                                                 |

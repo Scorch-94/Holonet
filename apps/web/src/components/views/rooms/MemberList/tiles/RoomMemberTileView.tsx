@@ -6,7 +6,11 @@ Please see LICENSE files in the repository root for full details.
 */
 
 import React, { type JSX, useEffect } from "react";
-import { useCreateAutoDisposedViewModel, DisambiguatedProfileView } from "@element-hq/web-shared-components";
+import {
+    useCreateAutoDisposedViewModel,
+    DisambiguatedProfileView,
+    StatusTextView,
+} from "@element-hq/web-shared-components";
 
 import { type RoomMember } from "../../../../../models/rooms/RoomMember";
 import { useMemberTileViewModel } from "../../../../viewmodels/memberlist/tiles/MemberTileViewModel";
@@ -59,19 +63,20 @@ export function RoomMemberTileView(props: IProps): JSX.Element {
                 fallbackName: name,
                 member,
                 withTooltip: true,
-                userStatus,
             }),
     );
     useEffect(() => {
         disambiguatedProfileVM.setMember(name, member);
     }, [disambiguatedProfileVM, member, name]);
-    useEffect(() => {
-        disambiguatedProfileVM.setUserStatus(userStatus);
-    }, [disambiguatedProfileVM, userStatus]);
     const nameJSX = (
         <DisambiguatedProfileView vm={disambiguatedProfileVM} className="mx_DisambiguatedProfile">
             {ModuleApi.instance.customComponents.renderUserNameDecoration(member.userId)}
         </DisambiguatedProfileView>
+    );
+
+    // Holonet: the whole status goes under the name, instead of only its emoji after the name
+    const statusJsx = userStatus && (
+        <StatusTextView status={userStatus} className="mx_MemberTileView_status" title={userStatus.text} />
     );
 
     const presenceState = member.presenceState;
@@ -96,7 +101,8 @@ export function RoomMemberTileView(props: IProps): JSX.Element {
             presenceJsx={presenceJSX}
             nameJsx={nameJSX}
             userLabel={vm.userLabel}
-            ariaLabel={name}
+            ariaLabel={userStatus ? `${name}, ${userStatus.emoji} ${userStatus.text}` : name}
+            statusJsx={statusJsx}
             iconJsx={iconJsx}
             focused={props.focused}
             tabIndex={props.tabIndex}

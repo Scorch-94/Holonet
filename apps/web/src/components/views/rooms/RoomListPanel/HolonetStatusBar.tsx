@@ -8,6 +8,7 @@ Please see LICENSE files in the repository root for full details.
 import React, { type JSX, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import classNames from "classnames";
 import { IconButton, Tooltip } from "@vector-im/compound-web";
+import { StatusTextView } from "@element-hq/web-shared-components";
 import {
     EndCallIcon,
     HeadphonesOffSolidIcon,
@@ -71,7 +72,8 @@ function useVoiceControls(controls: VoiceControls): { muted: boolean; deafened: 
 
 /**
  * Holonet: the bar at the bottom of the room list with your avatar, name and presence, plus buttons
- * to mute, deafen and open the soundboard. Clicking your name lets you pick your status or edit your profile.
+ * to mute, deafen and open the soundboard. A custom status takes the place of the presence text; the badge on your
+ * avatar still shows the presence. Clicking your name lets you pick your status, write a custom one or edit your profile.
  * (Settings is the gear at the bottom of the space bar.) While you're in a call it also says which room you're connected
  * to, with a button to pick the colour of your hologram in calls and a button to leave.
  */
@@ -90,6 +92,11 @@ export function HolonetStatusBar(): JSX.Element {
         OwnProfileStore.instance,
         UPDATE_EVENT,
         () => OwnProfileStore.instance.getHttpAvatarUrl(64) ?? undefined,
+    );
+    const customStatus = useEventEmitterState(
+        OwnProfileStore.instance,
+        UPDATE_EVENT,
+        () => OwnProfileStore.instance.userStatus,
     );
     const user = client.getUser(userId) ?? undefined;
     const livePresence = toPresenceBadgeState(useEventEmitterState(user, UserEvent.Presence, () => user?.presence));
@@ -198,7 +205,15 @@ export function HolonetStatusBar(): JSX.Element {
                     </div>
                     <div className="mx_HolonetStatusBar_names">
                         <span className="mx_HolonetStatusBar_name">{displayName}</span>
-                        <span className="mx_HolonetStatusBar_presenceText">{presenceLabel}</span>
+                        {customStatus ? (
+                            <StatusTextView
+                                status={customStatus}
+                                className="mx_HolonetStatusBar_customStatus"
+                                title={customStatus.text}
+                            />
+                        ) : (
+                            <span className="mx_HolonetStatusBar_presenceText">{presenceLabel}</span>
+                        )}
                     </div>
                 </AccessibleButton>
                 <div className="mx_HolonetStatusBar_buttons">

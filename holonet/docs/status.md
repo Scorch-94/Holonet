@@ -24,6 +24,7 @@ After that release, the owner needs to open the soundboard panel and click **Set
 | YouTube sounds  | Deploy `holonet/server/sound-clipper` on the Mac Studio, route it, then set `holonet_sound_clipper_url` in `holonet/config.json`                                             |
 | Voice rooms     | Run `/voiceroom on` in the chosen rooms (Imperial Ruling Council, Outlander Club, The Executor)                                                                              |
 | Web app hosting | Serve the `holonet-webapp` tarball over HTTPS (e.g. `holonet.trevors.cloud`)                                                                                                 |
+| Custom status   | Set `include_profile_updates_in_sync: true` on Synapse 1.159+ (see [servers.md](servers.md)); hidden in the app until then                                                   |
 | Presence        | Confirm `presence: enabled: true` on Synapse, or member groups/badges show everyone offline                                                                                  |
 
 ## Open branches (not merged)
