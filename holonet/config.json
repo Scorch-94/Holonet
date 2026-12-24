@@ -341,6 +341,55 @@
                     "--cpd-color-bg-decorative-5": "#23804a",
                     "--cpd-color-bg-decorative-6": "#c4964c"
                 }
+            },
+            {
+                "name": "Holonet Sanctum",
+                "is_dark": true,
+                "holonet_style": "sanctum",
+                "fonts": {
+                    "general": "Inter, \"Segoe UI\", sans-serif",
+                    "monospace": "\"Fira Code\", Consolas, monospace"
+                },
+                "colors": {
+                    "accent-color": "#c98f4e",
+                    "primary-color": "#c98f4e",
+                    "warning-color": "#ff6a52",
+                    "sidebar-color": "#0f0c09",
+                    "roomlist-background-color": "#1b1611",
+                    "roomlist-text-color": "#bbac92",
+                    "roomlist-text-secondary-color": "#f7f0e2",
+                    "roomlist-highlights-color": "#2a2118",
+                    "roomlist-separator-color": "#3d3226",
+                    "timeline-background-color": "#17120d",
+                    "timeline-text-color": "#f0e8da",
+                    "timeline-text-secondary-color": "#a99a84",
+                    "timeline-highlights-color": "#241c14",
+                    "username-colors": ["#e6ad6c", "#a9bcd6", "#e79a86", "#7cc4aa", "#e8d9b8", "#cfa6c4"],
+                    "avatar-background-colors": ["#4a2f1a", "#333a48", "#4b2420", "#1f3d33", "#4a4232", "#43293d"]
+                },
+                "compound": {
+                    "--cpd-color-text-action-accent": "#e3b478",
+                    "--cpd-color-icon-accent-primary": "#e3b478",
+                    "--cpd-color-icon-accent-tertiary": "#e3b478",
+                    "--cpd-color-bg-accent-rest": "#c98f4e",
+                    "--cpd-color-bg-accent-hovered": "#dba562",
+                    "--cpd-color-bg-accent-pressed": "#ad783c",
+                    "--cpd-color-bg-canvas-default": "#17120d",
+                    "--cpd-color-bg-subtle-secondary": "#1b1611",
+                    "--cpd-color-border-interactive-primary": "#8a6c45",
+                    "--cpd-color-text-decorative-1": "#e6ad6c",
+                    "--cpd-color-text-decorative-2": "#a9bcd6",
+                    "--cpd-color-text-decorative-3": "#e79a86",
+                    "--cpd-color-text-decorative-4": "#7cc4aa",
+                    "--cpd-color-text-decorative-5": "#e8d9b8",
+                    "--cpd-color-text-decorative-6": "#cfa6c4",
+                    "--cpd-color-bg-decorative-1": "#4a2f1a",
+                    "--cpd-color-bg-decorative-2": "#333a48",
+                    "--cpd-color-bg-decorative-3": "#4b2420",
+                    "--cpd-color-bg-decorative-4": "#1f3d33",
+                    "--cpd-color-bg-decorative-5": "#4a4232",
+                    "--cpd-color-bg-decorative-6": "#43293d"
+                }
             }
         ],
         "useCompactLayout": true

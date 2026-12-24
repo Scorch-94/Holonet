@@ -1,0 +1,9 @@
+<!--
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<path d="M0 0L12 8L24 0M0 8L12 16L24 8M0 16L12 24L24 16M0 24L12 32L24 24M0 -8L12 0L24 -8" fill="none" stroke="#d9c29a" stroke-opacity="0.11" stroke-width="2"/>
+</svg>

@@ -1,0 +1,147 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+@font-face {
+    font-family: "Holonet Marcellus";
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/res/fonts/Holonet/Marcellus-Regular.woff2") format("woff2");
+}
+
+/*
+ * "sanctum": an old stone hall by lantern light. Dark leather browns with bronze trim, woven cloth behind the room list,
+ * and columns leading to a lit archway behind the timeline.
+ */
+body[data-holonet-theme="sanctum"] {
+    --holonet-sanctum-bronze: #c98f4e;
+    --holonet-sanctum-linen: #f3ddb5;
+    --holonet-sanctum-verdigris: #7cc4aa;
+    --holonet-display-font: "Holonet Marcellus";
+
+    /*
+     * The hall, darker towards the bottom where the newest messages are. On the timeline column rather than the whole
+     * room, so the archway stays centred when the right panel is open.
+     */
+    .mx_RoomView_body {
+        background-image:
+            linear-gradient(rgb(20 16 12 / 20%), rgb(20 16 12 / 60%) 55%, rgb(20 16 12 / 69%)),
+            url("/res/img/holonet/sanctum-hall.svg");
+        background-position: center;
+        background-size:
+            100% 100%,
+            cover;
+        background-repeat: no-repeat;
+    }
+
+    /* Messages run over the columns, so lift them off the picture a little */
+    .mx_EventTile_body,
+    .mx_DisambiguatedProfile {
+        text-shadow: 0 1px 3px #0f0c09;
+    }
+
+    .mx_SpacePanel {
+        box-shadow: inset -1px 0 0 0 #3d3226;
+    }
+
+    .mx_RoomListPanel {
+        background-image:
+            linear-gradient(rgb(27 22 17 / 93%), rgb(27 22 17 / 73%) 45%, rgb(27 22 17 / 33%)),
+            url("/res/img/holonet/sanctum-weave.svg");
+        background-size:
+            100% 100%,
+            24px 24px;
+    }
+
+    /* Header: a bronze line that weathers to green */
+    .mx_RoomHeader {
+        border-bottom: none;
+        background-color: #14100c;
+        background-image: linear-gradient(
+            90deg,
+            var(--holonet-sanctum-bronze),
+            var(--holonet-sanctum-verdigris) 45%,
+            rgb(124 196 170 / 20%) 75%,
+            transparent
+        );
+        background-size: 100% 2px;
+        background-position: bottom left;
+        background-repeat: no-repeat;
+    }
+
+    .mx_RoomHeader_heading {
+        letter-spacing: 0.05em;
+        color: #f6e9da;
+    }
+
+    .mx_RoomListItemView > div:first-child {
+        border-radius: 3px;
+    }
+
+    /* The open room: a bronze plate held by a clasp */
+    .mx_RoomListItemView_selected > div:first-child {
+        background: linear-gradient(90deg, rgb(201 143 78 / 25%), rgb(201 143 78 / 7%));
+        box-shadow: inset 0 0 0 1px rgb(201 143 78 / 33%);
+
+        /* Element's selected marker, as the clasp */
+        &::before {
+            left: 4px;
+            width: 5px;
+            border-radius: 1px;
+            background: linear-gradient(var(--holonet-sanctum-linen), var(--holonet-sanctum-bronze));
+            box-shadow: 0 0 6px 0 var(--holonet-sanctum-bronze);
+        }
+    }
+
+    /* Unread counts in weathered green, so they stand out from the bronze */
+    .mx_RoomListItemView {
+        --cpd-color-icon-accent-primary: var(--holonet-sanctum-verdigris);
+        --cpd-color-bg-accent-rest: var(--holonet-sanctum-verdigris);
+    }
+
+    .mx_SpaceButton_active .mx_SpaceButton_selectionWrapper {
+        border-radius: 4px;
+        box-shadow:
+            0 0 0 1px var(--holonet-sanctum-bronze),
+            0 0 14px 0 rgb(201 143 78 / 40%);
+    }
+
+    /* Composer: a square bronze frame with a double top edge */
+    .mx_MessageComposer_wrapper {
+        border-top: none;
+    }
+
+    .mx_MessageComposer_row {
+        border: 1px solid rgb(201 143 78 / 50%);
+        border-top: 3px double var(--holonet-sanctum-bronze);
+        border-radius: 3px;
+        background-color: rgb(20 16 12 / 91%);
+        box-sizing: border-box;
+        padding-inline: var(--cpd-space-3x);
+        transition: box-shadow 0.2s;
+
+        &:focus-within {
+            box-shadow: 0 0 16px 0 rgb(201 143 78 / 30%);
+        }
+    }
+
+    .mx_MessagePanel_myReadMarker hr {
+        border-top-color: var(--holonet-sanctum-bronze);
+        box-shadow: 0 0 6px 0 rgb(201 143 78 / 70%);
+    }
+
+    .mx_HolonetStatusBar {
+        background: rgb(27 22 17 / 95%);
+        border-top: 1px solid rgb(201 143 78 / 40%);
+    }
+}
+
+/* People who ask for less motion also get no glow transitions */
+@media (prefers-reduced-motion: reduce) {
+    body[data-holonet-theme="sanctum"] .mx_MessageComposer_row {
+        transition: none;
+    }
+}
