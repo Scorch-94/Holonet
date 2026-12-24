@@ -99,6 +99,8 @@ allowBuilds:
     workerd: true
     # Builds native bindings, which we do not need as they are handled by `electron-builder install-app-deps`
     pkcs11js: false
+    # Holonet: ships prebuilt binaries as optional packages, so its install script has nothing to do
+    koffi: false
 
 patchedDependencies:
     # Workaround for missing types export

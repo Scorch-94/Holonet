@@ -37,6 +37,8 @@ const CHANNELS = [
     "showToast",
     "widgetPermissionRequest",
     "widgetPermissionResponse",
+    // Holonet: call hotkeys, see holonet-hotkeys.ts
+    "holonetHotkeys",
 ];
 
 contextBridge.exposeInMainWorld("electron", {

@@ -40,7 +40,7 @@ pnpm vitest run apps/web/src/holonet apps/web/src/viewmodels/room-list/RoomListI
 (cd packages/shared-components && pnpm exec vitest run --project unit src/room-list/VirtualizedRoomListView/RoomListItemWrapper)
 
 # Desktop
-(cd apps/desktop && pnpm exec vitest run src/holonet-update-feed.test.ts src/holonet-zoom.test.ts src/holonet-app-user-model-id.test.ts)
+(cd apps/desktop && pnpm exec vitest run src/holonet-update-feed.test.ts src/holonet-zoom.test.ts src/holonet-app-user-model-id.test.ts src/holonet-hotkeys.test.ts)
 ```
 
 Other Holonet tests outside `apps/web/src/holonet/` that are worth running when touching those areas:
@@ -50,7 +50,7 @@ Other Holonet tests outside `apps/web/src/holonet/` that are worth running when 
 - `apps/web/src/slash-commands/sound.test.ts`
 - `apps/web/src/components/views/settings/HolonetAvatarRotation.test.tsx`, `UserProfileSettings.test.tsx`
 - `apps/web/src/components/views/settings/HolonetNotificationSound.test.tsx`, `apps/web/src/Notifier.test.ts`
-- `apps/web/src/components/views/settings/HolonetPhonePushPause.test.tsx`
+- `apps/web/src/components/views/settings/HolonetPhonePushPause.test.tsx`, `HolonetCallHotkeys.test.tsx`
 - `apps/web/src/components/structures/auth/Login.test.tsx`
 - `apps/web/src/components/views/rooms/RoomHeader/RoomHeader.test.tsx`, `apps/web/src/hooks/useRoomCall.test.ts`
 - `apps/web/src/components/views/avatars/PresenceBadge.test.tsx`, `MemberAvatar.test.tsx`

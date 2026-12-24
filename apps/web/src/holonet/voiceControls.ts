@@ -28,6 +28,8 @@ const DEAFEN_RESCAN_MS = 1000;
  * - mute turns your microphone off;
  * - deafen silences everyone else in the call and turns your microphone off too. Undeafening turns the
  *   microphone back on unless you had muted it yourself, and pressing mute while deafened undoes both.
+ *
+ * With push-to-talk on, the microphone is also off whenever the push-to-talk key isn't held.
  */
 export class VoiceControls extends TypedEventEmitter<VoiceControlsEvent, EventMap> {
     private static internalInstance: VoiceControls | null = null;
@@ -39,6 +41,8 @@ export class VoiceControls extends TypedEventEmitter<VoiceControlsEvent, EventMa
 
     private mutedState = false;
     private deafenedState = false;
+    private pushToTalkState = false;
+    private talkingState = false;
     private watchedCalls = new Set<Call>();
     private rescanTimer: number | undefined;
 
@@ -63,6 +67,21 @@ export class VoiceControls extends TypedEventEmitter<VoiceControlsEvent, EventMa
         return this.mutedState || this.deafenedState;
     }
 
+    /** Whether the microphone is only on while the push-to-talk key is held. */
+    public get pushToTalk(): boolean {
+        return this.pushToTalkState;
+    }
+
+    /** Whether the push-to-talk key is held and people can hear you. */
+    public get talking(): boolean {
+        return this.pushToTalkState && this.microphoneWanted;
+    }
+
+    /** Whether the microphone of the calls you're in should be on right now. */
+    private get microphoneWanted(): boolean {
+        return !this.microphoneOff && (!this.pushToTalkState || this.talkingState);
+    }
+
     /** Whether you're connected to any call. */
     public get inCall(): boolean {
         return this.callStore.connectedCalls.size > 0;
@@ -82,6 +101,27 @@ export class VoiceControls extends TypedEventEmitter<VoiceControlsEvent, EventMa
     public toggleDeafen(): void {
         this.deafenedState = !this.deafenedState;
         this.apply();
+    }
+
+    /**
+     * Turns push-to-talk on or off.
+     * @param enabled - Whether the microphone should only be on while talking.
+     */
+    public setPushToTalk(enabled: boolean): void {
+        if (this.pushToTalkState === enabled) return;
+        this.pushToTalkState = enabled;
+        this.talkingState = false;
+        this.apply();
+    }
+
+    /**
+     * The push-to-talk key was pressed or let go.
+     * @param talking - Whether it's held.
+     */
+    public setTalking(talking: boolean): void {
+        if (this.talkingState === talking) return;
+        this.talkingState = talking;
+        if (this.pushToTalkState) this.apply();
     }
 
     /** Disconnects from every call you're in. */
@@ -105,9 +145,11 @@ export class VoiceControls extends TypedEventEmitter<VoiceControlsEvent, EventMa
 
     private applyMicrophone(call: Call): void {
         if (!(call instanceof ElementCall)) return;
-        const enabled = !this.microphoneOff;
-        if (call.microphoneEnabled === enabled) return;
-        call.setMicrophoneEnabled(enabled).catch((e) => logger.warn("Holonet: could not change the microphone", e));
+        // Always sent, even when the call last reported this state: after a quick press and release its report can be
+        // out of date, and skipping the "off" would leave the microphone on.
+        call.setMicrophoneEnabled(this.microphoneWanted).catch((e) =>
+            logger.warn("Holonet: could not change the microphone", e),
+        );
     }
 
     private applySound(): void {
@@ -136,15 +178,22 @@ export class VoiceControls extends TypedEventEmitter<VoiceControlsEvent, EventMa
             if (this.watchedCalls.has(call)) continue;
             this.watchedCalls.add(call);
             call.on(CallEvent.MicrophoneChanged, this.onMicrophoneChanged);
-            // A call joined while muted or deafened starts that way
-            if (this.microphoneOff) this.applyMicrophone(call);
+            // A call joined while muted, deafened or with push-to-talk on starts that way
+            if (!this.microphoneWanted) this.applyMicrophone(call);
         }
         this.applySound();
         this.emit(VoiceControlsEvent.Change);
     };
 
-    /** The microphone was switched in the call itself: follow it, unless deafened. */
+    /** The microphone was switched in the call itself: follow it, unless deafened or using push-to-talk. */
     private readonly onMicrophoneChanged = (enabled: boolean): void => {
+        if (this.pushToTalkState) {
+            // Only the key opens the microphone, so turn it back off if the call opened it by itself
+            if (enabled && !this.microphoneWanted) {
+                for (const call of this.callStore.connectedCalls) this.applyMicrophone(call);
+            }
+            return;
+        }
         if (this.deafenedState) return;
         if (this.mutedState === !enabled) return;
         this.mutedState = !enabled;

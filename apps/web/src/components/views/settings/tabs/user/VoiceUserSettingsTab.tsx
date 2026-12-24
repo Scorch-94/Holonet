@@ -26,6 +26,7 @@ import { SettingsSection } from "../../shared/SettingsSection";
 import { SettingsSubsection } from "../../shared/SettingsSubsection";
 import MatrixClientContext from "../../../../../contexts/MatrixClientContext";
 import SdkConfig from "../../../../../SdkConfig";
+import { HolonetCallHotkeys } from "../../HolonetCallHotkeys";
 
 interface IState {
     mediaDevices: IMediaDevices | null;
@@ -264,6 +265,8 @@ export default class VoiceUserSettingsTab extends React.Component<EmptyObject, I
                         {requestButton}
                         {microphoneDropdown}
                     </SettingsSection>
+                    {/* Holonet: push-to-talk, mute and deafen keys */}
+                    <HolonetCallHotkeys />
                     {allowLegacyCalls && (
                         <SettingsSection heading={_t("common|legacy_voice_and_video_settings")}>
                             {elementCallEnabled && (

@@ -58,7 +58,9 @@ type ElectronChannel =
     | "serverSupportedVersions"
     | "showToast"
     | "widgetPermissionRequest"
-    | "widgetPermissionResponse";
+    | "widgetPermissionResponse"
+    // Holonet: call hotkeys that work while another app is in front
+    | "holonetHotkeys";
 
 declare global {
     /**

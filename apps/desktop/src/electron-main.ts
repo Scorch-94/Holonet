@@ -53,6 +53,8 @@ import { getIconPath } from "./icon.js";
 import { getArgs } from "./args.js";
 // Holonet: Ctrl + scroll zoom
 import { setupHolonetZoom } from "./holonet-zoom.js";
+// Holonet: call hotkeys that work while another app is in front
+import { isSideButtonHotkey, setupHolonetHotkeys } from "./holonet-hotkeys.js";
 // Holonet: group the window under the pinned taskbar icon
 import { getHolonetAppUserModelId, setupHolonetTaskbarPins } from "./holonet-app-user-model-id.js";
 import { configureSpellChecker } from "./spellcheck.js";
@@ -386,6 +388,8 @@ app.on("ready", async () => {
     if (process.platform === "win32") {
         // Handle forward/backward mouse buttons in Windows
         global.mainWindow.on("app-command", (e, cmd) => {
+            // Holonet: a side button used as a call hotkey doesn't navigate
+            if (isSideButtonHotkey(cmd)) return;
             if (cmd === "browser-backward" && global.mainWindow?.webContents.canGoBack()) {
                 global.mainWindow.webContents.goBack();
             } else if (cmd === "browser-forward" && global.mainWindow?.webContents.canGoForward()) {
@@ -397,6 +401,8 @@ app.on("ready", async () => {
     webContentsHandler(global.mainWindow.webContents);
     // Holonet: scale the app with Ctrl + scroll and remember the zoom level
     setupHolonetZoom(global.mainWindow, store);
+    // Holonet: push-to-talk, mute and deafen keys that work while another app is in front
+    setupHolonetHotkeys(global.mainWindow);
     // Holonet: give taskbar pins made with an older ID the current one, so the window opens on them
     setupHolonetTaskbarPins(holonetAppUserModelId);
 
