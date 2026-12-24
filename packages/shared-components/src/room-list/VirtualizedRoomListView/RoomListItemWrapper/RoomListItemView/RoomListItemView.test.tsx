@@ -27,6 +27,7 @@ const {
     UnsentMessage,
     NoMessagePreview,
     WithHoverMenu,
+    WithStartCall,
     WithoutHoverMenu,
     WithDescription,
 } = composeStories(stories);
@@ -295,5 +296,72 @@ describe("<RoomListItemView />", () => {
         await browserUser.keyboard("{Tab}");
         expect(screen.getByRole("button", { name: "Next control" })).toHaveFocus();
         await waitFor(() => expect(notificationButton).not.toBeInTheDocument());
+    });
+
+    // These use the real mouse, after the tests above that need the last input to be the keyboard
+    describe("Holonet: start call phone", () => {
+        it("shows a phone last in the row on hover that starts a call without opening the room", async () => {
+            vi.mocked(WithStartCall.args.onStartCall!).mockClear();
+            vi.mocked(WithStartCall.args.onOpenRoom!).mockClear();
+            vi.mocked(WithStartCall.args.onShowHoverMenu!).mockClear();
+            render(<WithStartCall />);
+            expect(screen.queryByRole("button", { name: "Start call" })).not.toBeInTheDocument();
+
+            await browserUser.hover(screen.getByRole("option"));
+            const startCall = screen.getByRole("button", { name: "Start call" });
+            expect(startCall).toBeVisible();
+            expect(startCall.nextElementSibling).toBeNull();
+            expect(WithStartCall.args.onShowHoverMenu).toHaveBeenCalledTimes(1);
+
+            await browserUser.click(startCall);
+            expect(WithStartCall.args.onStartCall).toHaveBeenCalledTimes(1);
+            expect(WithStartCall.args.onOpenRoom).not.toHaveBeenCalled();
+        });
+
+        it("puts the start call phone in the same spot as the join call phone", async () => {
+            const { unmount } = render(<WithVideoCall />);
+            await browserUser.hover(screen.getByRole("option"));
+            const joinCall = screen.getByTestId("room-list-item-join-call").getBoundingClientRect();
+            unmount();
+
+            render(<WithStartCall />);
+            await browserUser.hover(screen.getByRole("option"));
+            const startCall = screen.getByTestId("room-list-item-start-call").getBoundingClientRect();
+            expect([startCall.x, startCall.y, startCall.width]).toEqual([joinCall.x, joinCall.y, joinCall.width]);
+        });
+
+        it.each([
+            ["in_call", "You're already in a call"],
+            ["no_permission", "You don't have permission to start calls here"],
+        ] as const)("greys out the start call phone and says why (%s)", async (startCallState, reason) => {
+            vi.mocked(WithStartCall.args.onStartCall!).mockClear();
+            vi.mocked(WithStartCall.args.onOpenRoom!).mockClear();
+            render(<WithStartCall startCallState={startCallState} />);
+
+            await browserUser.hover(screen.getByRole("option"));
+            const startCall = screen.getByRole("button", { name: reason });
+            expect(startCall).toHaveAttribute("aria-disabled", "true");
+
+            fireEvent.click(startCall);
+            expect(WithStartCall.args.onStartCall).not.toHaveBeenCalled();
+            expect(WithStartCall.args.onOpenRoom).not.toHaveBeenCalled();
+        });
+
+        it("marks the phone of a room with a call to pulse, but not the start call phone", async () => {
+            const { unmount } = render(<WithVideoCall />);
+            expect(screen.getByTestId("room-list-item-join-call").className).toMatch(/activeCallButton/);
+            unmount();
+
+            render(<WithStartCall />);
+            await userEvent.hover(screen.getByRole("option"));
+            expect(screen.getByTestId("room-list-item-start-call").className).not.toMatch(/activeCallButton/);
+        });
+
+        it("shows only the join call phone while the room has a call", async () => {
+            render(<WithVideoCall startCallState="available" />);
+            await userEvent.hover(screen.getByRole("option"));
+            expect(screen.getByRole("button", { name: "Join call" })).toBeInTheDocument();
+            expect(screen.queryByTestId("room-list-item-start-call")).not.toBeInTheDocument();
+        });
     });
 });

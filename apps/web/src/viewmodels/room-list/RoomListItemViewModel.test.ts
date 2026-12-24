@@ -45,7 +45,7 @@ import { EchoChamber } from "../../stores/local-echo/EchoChamber";
 import { RoomEchoChamber } from "../../stores/local-echo/RoomEchoChamber";
 import { RoomEchoContext } from "../../stores/local-echo/RoomEchoContext";
 import { getCallParticipants } from "../../holonet/callParticipants";
-import { startCallFromRoomList } from "../../holonet/roomListCall";
+import { getStartCallState, startCallFromRoomList } from "../../holonet/roomListCall";
 import { ROOM_DESCRIPTION_EVENT_TYPE } from "../../holonet/roomDescription";
 
 // Holonet: the call mocks below use plain user IDs as members, so the participant list is
@@ -53,7 +53,7 @@ import { ROOM_DESCRIPTION_EVENT_TYPE } from "../../holonet/roomDescription";
 vi.mock("../../holonet/callParticipants", () => ({ getCallParticipants: vi.fn() }));
 
 // Holonet: what a double-click does is tested in holonet/roomListCall.test.ts
-vi.mock("../../holonet/roomListCall", () => ({ startCallFromRoomList: vi.fn() }));
+vi.mock("../../holonet/roomListCall", () => ({ getStartCallState: vi.fn(), startCallFromRoomList: vi.fn() }));
 
 vi.mock("./utils", () => ({
     hasAccessToOptionsMenu: vi.fn().mockReturnValue(true),
@@ -871,6 +871,23 @@ describe("RoomListItemViewModel", () => {
             viewModel.onStartCall();
 
             expect(startCallFromRoomList).toHaveBeenCalledWith(room);
+        });
+
+        it("Holonet: works out whether a call can be started each time the row is hovered", () => {
+            viewModel = new RoomListItemViewModel({
+                room,
+                client: matrixClient,
+                roomListStore: SDKContextClass.instance.roomListStore,
+            });
+            expect(viewModel.getSnapshot().startCallState).toBeUndefined();
+
+            vi.mocked(getStartCallState).mockReturnValue("available");
+            viewModel.onShowHoverMenu();
+            expect(viewModel.getSnapshot().startCallState).toBe("available");
+
+            vi.mocked(getStartCallState).mockReturnValue("in_call");
+            viewModel.onShowHoverMenu();
+            expect(viewModel.getSnapshot().startCallState).toBe("in_call");
         });
 
         it("should return room object", () => {

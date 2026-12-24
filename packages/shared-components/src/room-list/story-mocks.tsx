@@ -139,6 +139,7 @@ export function createMockRoomItemViewModel(
         onRemoveFromSection: fn(),
         onJoinCall: fn(),
         onStartCall: fn(),
+        onShowHoverMenu: fn(),
     };
 }
 

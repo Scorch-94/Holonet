@@ -13,6 +13,7 @@ export type {
     RoomListItemViewActions,
     RoomListItemViewProps,
     Section,
+    StartCallState,
 } from "./RoomListItemView";
 export { RoomListItemContent } from "./RoomListItemContent";
 export type { RoomListItemContentProps } from "./RoomListItemContent";

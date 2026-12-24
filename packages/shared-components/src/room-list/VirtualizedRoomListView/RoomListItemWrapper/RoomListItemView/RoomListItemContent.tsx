@@ -15,7 +15,7 @@ import { _t } from "../../../../core/i18n/i18n";
 import { useViewModel } from "../../../../core/viewmodel";
 import { NotificationDecoration } from "./NotificationDecoration";
 import { RoomListItemHoverMenu } from "./RoomListItemHoverMenu";
-import { type Room, type RoomListItemViewModel } from "./RoomListItemView";
+import { type Room, type RoomListItemViewModel, type StartCallState } from "./RoomListItemView";
 import styles from "./RoomListItemView.module.css";
 
 /**
@@ -32,6 +32,20 @@ export interface RoomListItemContentProps {
     showHoverMenu?: boolean;
     /** Reports each hover menu popover opening and closing to the row */
     onMenuOpenChange?: (open: boolean) => void;
+}
+
+/**
+ * Holonet: what the start call button says: what it does, or why it can't be used.
+ */
+function getStartCallLabel(state: StartCallState): string {
+    switch (state) {
+        case "available":
+            return _t("room_list|start_call");
+        case "in_call":
+            return _t("room_list|start_call_in_call");
+        case "no_permission":
+            return _t("room_list|start_call_no_permission");
+    }
 }
 
 /**
@@ -54,6 +68,12 @@ export const RoomListItemContent = memo(function RoomListItemContent({
         // Don't also open the room through the row's own click
         e.stopPropagation();
         vm.onJoinCall();
+    };
+    // Holonet: without a call, the same spot shows a phone that starts one while the row is hovered
+    const startCallState = hasCall ? undefined : item.startCallState;
+    const onStartCall = (e: React.MouseEvent): void => {
+        e.stopPropagation();
+        if (startCallState === "available") vm.onStartCall();
     };
 
     return (
@@ -107,13 +127,28 @@ export const RoomListItemContent = memo(function RoomListItemContent({
                 {hasCall && !isDragging && (
                     <Tooltip label={_t("room_list|join_call")}>
                         <IconButton
-                            className={styles.joinCallButton}
+                            className={classNames(styles.joinCallButton, styles.activeCallButton)}
                             size="24px"
                             onClick={onJoinCall}
                             aria-label={_t("room_list|join_call")}
                             data-testid="room-list-item-join-call"
                         >
                             <VoiceCallSolidIcon color="var(--cpd-color-icon-accent-primary)" />
+                        </IconButton>
+                    </Tooltip>
+                )}
+                {startCallState && showHoverMenu && !isDragging && (
+                    <Tooltip label={getStartCallLabel(startCallState)}>
+                        <IconButton
+                            className={classNames(styles.joinCallButton, styles.startCallButton)}
+                            size="24px"
+                            onClick={onStartCall}
+                            // Not `disabled`, which would drop onClick and let the click open the room
+                            aria-disabled={startCallState !== "available"}
+                            aria-label={getStartCallLabel(startCallState)}
+                            data-testid="room-list-item-start-call"
+                        >
+                            <VoiceCallSolidIcon />
                         </IconButton>
                     </Tooltip>
                 )}

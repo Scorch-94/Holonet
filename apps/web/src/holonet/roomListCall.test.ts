@@ -6,10 +6,10 @@ Please see LICENSE files in the repository root for full details.
 */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { type Room } from "matrix-js-sdk/src/matrix";
+import { KnownMembership, type Room } from "matrix-js-sdk/src/matrix";
 import { CallType } from "matrix-js-sdk/src/webrtc/call";
 
-import { getRoomListCallAction, startCallFromRoomList } from "./roomListCall";
+import { getRoomListCallAction, getStartCallState, startCallFromRoomList } from "./roomListCall";
 import { CallStore } from "../stores/CallStore";
 import { SDKContextClass } from "../contexts/SDKContextClass";
 import SettingsStore from "../settings/SettingsStore";
@@ -49,10 +49,11 @@ const legacyCallHandler = (): typeof SDKContextClass.instance.legacyCallHandler 
 const ROOM_ID = "!room:trevors.cloud";
 const LIVEKIT = { type: "livekit", livekit_service_url: "https://livekit.trevors.cloud" };
 
-function makeRoom({ members = 5, mayCall = true, slotClosed = false } = {}): Room {
+function makeRoom({ members = 5, mayCall = true, slotClosed = false, membership = KnownMembership.Join } = {}): Room {
     return {
         roomId: ROOM_ID,
         getJoinedMemberCount: () => members,
+        getMyMembership: () => membership,
         currentState: { mayClientSendStateEvent: () => mayCall },
         client: { matrixRTC: { isSlotClosed: () => slotClosed } },
     } as unknown as Room;
@@ -140,6 +141,35 @@ describe("room list calls", () => {
             ecConfig.disable = true;
             expect(getRoomListCallAction(makeRoom({ members: 2 }))).toBe("legacy");
             expect(getRoomListCallAction(makeRoom())).toBe("none");
+        });
+    });
+
+    describe("getStartCallState", () => {
+        it("offers a call where one can be started", () => {
+            expect(getStartCallState(makeRoom())).toBe("available");
+        });
+
+        it("says so while already in a call in another room", () => {
+            CallStore.instance.connectedCalls.add({ roomId: "!other:trevors.cloud" } as Call);
+            expect(getStartCallState(makeRoom())).toBe("in_call");
+        });
+
+        it("says so when the member may not start calls in the room", () => {
+            expect(getStartCallState(makeRoom({ mayCall: false }))).toBe("no_permission");
+        });
+
+        it("shows no button in a room the user hasn't joined", () => {
+            expect(getStartCallState(makeRoom({ membership: KnownMembership.Invite }))).toBeUndefined();
+        });
+
+        it("shows no button while a legacy call is going on in the room", () => {
+            vi.mocked(legacyCallHandler().getCallForRoom).mockReturnValue({} as any);
+            expect(getStartCallState(makeRoom())).toBeUndefined();
+        });
+
+        it("shows no button when the server has no voice backend", () => {
+            vi.mocked(CallStore.instance.getConfiguredRTCTransports).mockReturnValue([]);
+            expect(getStartCallState(makeRoom())).toBeUndefined();
         });
     });
 

@@ -28,8 +28,9 @@
     letter-spacing: var(--cpd-font-letter-spacing-body-md);
     color: var(--cpd-color-text-secondary);
 
-    /* Hide the menu by default */
-    .hoverMenu {
+    /* Hide the menu by default. Holonet: and the phone that starts a call */
+    .hoverMenu,
+    .startCallButton {
         display: none;
     }
 }
@@ -57,6 +58,10 @@
 
     .hoverMenu {
         display: flex;
+    }
+
+    .startCallButton {
+        display: block;
     }
 
     /* When the menu is visible, hide the notification decoration to avoid clutter */
@@ -172,6 +177,37 @@
 /* Holonet: the phone that joins a room's call */
 .joinCallButton {
     flex-shrink: 0;
+}
+
+/* Holonet: the phone slowly pulses while the room has a call. Only the icon, so its click area stays put */
+.activeCallButton svg {
+    animation: activeCallPulse 2.4s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes activeCallPulse {
+    50% {
+        opacity: 0.45;
+        transform: scale(0.88);
+    }
+}
+
+/* Holonet: the phone that starts a call */
+.startCallButton {
+    svg {
+        fill: var(--cpd-color-icon-primary);
+    }
+
+    &[aria-disabled="true"] {
+        cursor: not-allowed;
+
+        svg {
+            fill: var(--cpd-color-icon-disabled);
+        }
+    }
 }
 
 /*

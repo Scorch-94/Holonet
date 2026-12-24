@@ -40,6 +40,7 @@ const RoomListItemDragOverlayWrapperImpl = ({
     onRemoveFromSection,
     onJoinCall,
     onStartCall,
+    onShowHoverMenu,
     renderAvatar: renderAvatarProp,
     ...rest
 }: RoomListItemDragOverlayProps): JSX.Element => {
@@ -58,6 +59,7 @@ const RoomListItemDragOverlayWrapperImpl = ({
         onRemoveFromSection,
         onJoinCall,
         onStartCall,
+        onShowHoverMenu,
     });
     return <RoomListItemDragOverlayView vm={vm} renderAvatar={renderAvatarProp} />;
 };

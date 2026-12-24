@@ -50,7 +50,7 @@ import { getCallParticipants } from "../../holonet/callParticipants";
 import { isVoiceRoom } from "../../holonet/voiceRooms";
 import { CALL_BANNER_EVENT_TYPE, getCallBannerUrl } from "../../holonet/callBanner";
 import { getRoomDescription, ROOM_DESCRIPTION_EVENT_TYPE } from "../../holonet/roomDescription";
-import { startCallFromRoomList } from "../../holonet/roomListCall";
+import { getStartCallState, startCallFromRoomList } from "../../holonet/roomListCall";
 
 /**
  * View section type without `isSelected` field
@@ -501,10 +501,18 @@ export class RoomListItemViewModel
     };
 
     /**
-     * Holonet: double-clicking the room joins its call or starts one, microphone only and without the lobby.
+     * Holonet: double-clicking the room, or clicking its start call button, joins its call or starts one, microphone only and without the lobby.
      */
     public onStartCall = (): void => {
         void startCallFromRoomList(this.props.room);
+    };
+
+    /**
+     * Holonet: works out whether a call can be started in the room. Done when the row is hovered rather than kept
+     * up to date for every room, because it depends on calls, permissions and server settings.
+     */
+    public onShowHoverMenu = (): void => {
+        this.snapshot.merge({ startCallState: getStartCallState(this.props.room) });
     };
 
     public onMarkAsRead = async (): Promise<void> => {

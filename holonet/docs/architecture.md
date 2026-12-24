@@ -138,7 +138,7 @@ Run `git diff 86e9d6c HEAD --stat -- apps packages` for the current list. As of 
 | `apps/desktop/src/preload.cts`, `apps/web/src/@types/global.d.ts`, `apps/desktop/package.json`     | `holonetHotkeys` IPC channel; koffi dependency                                                                                                   |
 | `apps/desktop/src/electron-main.ts`, `store.ts`                                                    | Calls `setupHolonetZoom`, `setupHolonetHotkeys`, `getHolonetAppUserModelId`, `setupHolonetTaskbarPins`; adds the `holonetZoomLevel` store key    |
 | `apps/desktop/build/icon.*`, `apps/web/res/vector-icons/*`                                         | Holonet icons                                                                                                                                    |
-| `packages/shared-components/.../RoomListItemView`, `RoomListItemWrapper`                           | Renders `CallParticipantsView`; room description bar on hover (`HolonetRoomDescriptionTooltip`); no full-name tooltip                            |
+| `packages/shared-components/.../RoomListItemView`, `RoomListItemWrapper`                           | Renders `CallParticipantsView`; room description bar (`HolonetRoomDescriptionTooltip`) and start call phone on hover; no full-name tooltip       |
 | `pnpm-workspace.yaml`                                                                              | Registers the Element Call patches                                                                                                               |
 
 ## How the web app and desktop app relate
