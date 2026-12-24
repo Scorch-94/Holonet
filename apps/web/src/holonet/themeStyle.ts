@@ -9,7 +9,7 @@ Please see LICENSE files in the repository root for full details.
  * Holonet theme styles.
  *
  * A custom theme in config.json can only set colours and fonts. A theme that also sets `holonet_style` gets the
- * extra Holonet CSS for that style (backgrounds, glows and the like, in `res/css/holonet/_HolonetThemes.pcss`).
+ * extra Holonet CSS for that style (backgrounds, glows and the like, in `res/css/holonet/_HolonetThemes.pcss` or a `_HolonetTheme<Style>.pcss` file).
  * The style is put on `<body data-holonet-theme="...">` so that CSS can target it, and taken off again when the
  * user switches to a theme without one.
  */
@@ -17,8 +17,8 @@ Please see LICENSE files in the repository root for full details.
 /** The body attribute the theme CSS keys on. */
 export const HOLONET_THEME_ATTRIBUTE = "data-holonet-theme";
 
-/** Styles that have CSS in `_HolonetThemes.pcss`. Anything else is ignored so a typo can't leave half a theme. */
-export const HOLONET_THEME_STYLES = ["kyber", "empire", "broadcast", "titanic"] as const;
+/** Styles that have CSS in `res/css/holonet/`. Anything else is ignored so a typo can't leave half a theme. */
+export const HOLONET_THEME_STYLES = ["kyber", "empire", "broadcast", "titanic", "spellbook"] as const;
 
 /** One of {@link HOLONET_THEME_STYLES}. */
 export type HolonetThemeStyle = (typeof HOLONET_THEME_STYLES)[number];

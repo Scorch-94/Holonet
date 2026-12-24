@@ -1,0 +1,161 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+/*
+ * "spellbook": the trading card game theme. Warm black with antique gold, double gold borders like a card frame around
+ * the open room and the composer, and the five colours of magic (white, blue, black, red, green; black is drawn as
+ * violet so it shows up) in a ring behind the timeline, under the room name, and on default avatars and usernames.
+ * The colours themselves come from the theme in config.json; see _HolonetThemes.pcss for how styles work.
+ */
+
+/* SIL Open Font License, see res/fonts/Holonet */
+@font-face {
+    font-family: "Holonet Cinzel";
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("/res/fonts/Holonet/Cinzel-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Holonet Cinzel";
+    font-weight: 700 800;
+    font-display: swap;
+    src: url("/res/fonts/Holonet/Cinzel-Bold.woff2") format("woff2");
+}
+
+body[data-holonet-theme="spellbook"] {
+    --holonet-spellbook-gold: #e3bd74;
+    --holonet-spellbook-gold-light: #f0d9a6;
+    --holonet-spellbook-gold-dark: #8a6a35;
+    --holonet-spellbook-ground: #0d0a08;
+    --holonet-display-font: "Holonet Cinzel";
+
+    /* A card frame: bright outer line, dark gap, dim inner line */
+    --holonet-spellbook-frame:
+        inset 0 0 0 1px var(--holonet-spellbook-gold), inset 0 0 0 3px var(--holonet-spellbook-ground),
+        inset 0 0 0 4px rgb(138 106 53 / 60%);
+
+    /* The ring of five gems sits to the right, where most messages don't reach */
+    .mx_RoomView {
+        background-image:
+            url("/res/img/holonet/spellbook-ring.svg"),
+            radial-gradient(ellipse 70% 60% at 73% 50%, rgb(43 28 16 / 53%), transparent);
+        background-position:
+            calc(100% + 90px) 50%,
+            0 0;
+        background-size:
+            min(720px, 80%) auto,
+            100% 100%;
+        background-repeat: no-repeat;
+    }
+
+    .mx_SpacePanel {
+        box-shadow: inset -1px 0 0 0 rgb(138 106 53 / 50%);
+    }
+
+    .mx_RoomListPanel {
+        background-image: radial-gradient(ellipse 120% 45% at 50% 100%, rgb(58 37 20 / 33%), transparent);
+    }
+
+    .mx_RoomListPanel h1,
+    .mx_NewRoomIntro h2 {
+        color: var(--holonet-spellbook-gold-light);
+    }
+
+    /* Header: gold type over a line that runs through the five colours */
+    .mx_RoomHeader {
+        border-bottom: none;
+        background-image:
+            linear-gradient(90deg, #f3e7b8 5% 15%, #4aa8ea 25% 35%, #b295d0 45% 55%, #f0603f 65% 75%, #4fb571 85% 95%),
+            linear-gradient(#1c140c, #120d08);
+        background-size:
+            100% 2px,
+            100% 100%;
+        background-position: bottom left;
+        background-repeat: no-repeat;
+    }
+
+    .mx_RoomHeader_heading {
+        letter-spacing: 0.05em;
+        color: var(--holonet-spellbook-gold-light);
+    }
+
+    /* The open room is the card in play */
+    .mx_RoomListItemView_selected > div:first-child {
+        background: linear-gradient(90deg, #5a4120, #2a1e11 70%, #1c140c);
+        box-shadow:
+            var(--holonet-spellbook-frame),
+            0 0 14px 0 rgb(217 179 106 / 20%);
+
+        /* The frame already marks the room, so Element's selected marker isn't needed */
+        &::before {
+            display: none;
+        }
+    }
+
+    .mx_SpaceButton_active .mx_SpaceButton_selectionWrapper {
+        box-shadow:
+            0 0 0 1px var(--holonet-spellbook-gold),
+            0 0 14px 0 rgb(217 179 106 / 40%);
+    }
+
+    /* Default avatars are lit like gems. Letters are white, or dark on the ivory and gold ones. */
+    .mx_BaseAvatar[data-color] {
+        --cpd-avatar-color: #fff;
+
+        background-image: radial-gradient(circle at 35% 28%, rgb(255 255 255 / 35%), transparent 70%);
+
+        &[data-color="4"],
+        &[data-color="6"] {
+            --cpd-avatar-color: #2a200c;
+        }
+    }
+
+    .mx_MessageComposer_wrapper {
+        border-top: none;
+    }
+
+    /* Composer: the card's text box */
+    .mx_MessageComposer_row {
+        border: none;
+        border-radius: var(--cpd-space-2x);
+        background-color: rgb(21 16 11 / 93%);
+        box-shadow: var(--holonet-spellbook-frame);
+        box-sizing: border-box;
+        padding-inline: var(--cpd-space-3x);
+        transition: box-shadow 0.2s;
+
+        &:focus-within {
+            box-shadow:
+                var(--holonet-spellbook-frame),
+                0 0 14px 0 rgb(217 179 106 / 30%);
+        }
+    }
+
+    .mx_MessagePanel_myReadMarker hr {
+        border-top-color: var(--holonet-spellbook-gold);
+        box-shadow: 0 0 6px 0 rgb(217 179 106 / 60%);
+    }
+
+    .mx_AccessibleButton_kind_primary {
+        color: #1a1208;
+        background-image: linear-gradient(#f3d797, #c4964c);
+        box-shadow: 0 0 12px 0 rgb(217 179 106 / 33%);
+    }
+
+    .mx_HolonetStatusBar {
+        background: linear-gradient(180deg, rgb(42 30 17 / 60%), transparent);
+        border-top: 1px solid var(--holonet-spellbook-gold-dark);
+    }
+}
+
+/* People who ask for less motion also get no glow transitions */
+@media (prefers-reduced-motion: reduce) {
+    body[data-holonet-theme="spellbook"] .mx_MessageComposer_row {
+        transition: none;
+    }
+}
