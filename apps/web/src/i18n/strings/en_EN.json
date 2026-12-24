@@ -1512,6 +1512,13 @@
         "restart": "Restart now",
         "title": "Update ready"
     },
+    "holonet_watch": {
+        "already_playing": "A video is already playing. Vote to end it first.",
+        "bad_link": "That isn't a link to a YouTube video.",
+        "not_in_call": "Join the call in this room first, then start the video.",
+        "nothing_playing": "The video has already ended.",
+        "send_failed": "That didn't reach the others in the call. Check your connection and try again."
+    },
     "holonet_whats_new": {
         "title": "What's new in %(brand)s",
         "title_version": "What's new in %(brand)s %(version)s"
@@ -3376,6 +3383,10 @@
         "holonet_voiceroom": {
             "description": "Makes this room a voice room (\"on\") or an ordinary room (\"off\"). Voice rooms have their own section in the room list, and clicking one joins its call.",
             "usage": "Use \"/voiceroom on\" to make this a voice room, or \"/voiceroom off\" to make it an ordinary room."
+        },
+        "holonet_watch": {
+            "description": "Plays a YouTube video for everyone in this room's call",
+            "usage": "Paste a YouTube link after the command, like \"/watch https://youtu.be/...\"."
         },
         "html": "Sends a message as html, without interpreting it as markdown",
         "ignore": "Ignores a user, hiding their messages from you",

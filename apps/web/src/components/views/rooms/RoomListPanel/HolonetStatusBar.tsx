@@ -47,6 +47,7 @@ import {
     setHologramColour,
 } from "../../../../holonet/hologramColours";
 import { installCallReactionsBridge } from "../../../../holonet/callReactions";
+import { installWatchBridge } from "../../../../holonet/watchTogetherBridge";
 import { HolonetHologramColourMenu, hologramColourLabel } from "./HolonetHologramColourMenu";
 import { HolonetHologramIcon } from "./HolonetHologramIcon";
 import Modal from "../../../../Modal";
@@ -124,6 +125,8 @@ export function HolonetStatusBar(): JSX.Element {
     useEffect(() => installHologramBridge(client), [client]);
     // Sound emojis in the call's reaction menu, and other people's floating up over the call
     useEffect(() => installCallReactionsBridge(client), [client]);
+    // YouTube videos played for everyone in the call
+    useEffect(() => installWatchBridge(client), [client]);
     const hologramRef = useRef<HTMLDivElement>(null);
     const [hologramMenuOpen, setHologramMenuOpen] = useState(false);
     const [ownHologram, setOwnHologram] = useState<HologramColourId | null>(null);
