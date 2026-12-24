@@ -237,6 +237,61 @@
                     "--cpd-color-bg-subtle-secondary": "#03080b",
                     "--cpd-color-border-interactive-primary": "#1f7f9c"
                 }
+            },
+            {
+                "name": "Holonet Titanic",
+                "is_dark": true,
+                "holonet_style": "titanic",
+                "fonts": {
+                    "general": "Inter, \"Segoe UI\", sans-serif",
+                    "monospace": "\"Fira Code\", Consolas, monospace"
+                },
+                "colors": {
+                    "accent-color": "#d4a95a",
+                    "primary-color": "#d4a95a",
+                    "warning-color": "#ff5a4d",
+                    "sidebar-color": "#040811",
+                    "roomlist-background-color": "#0a1322",
+                    "roomlist-text-color": "#b5ab96",
+                    "roomlist-text-secondary-color": "#fff3d6",
+                    "roomlist-highlights-color": "#16263b",
+                    "roomlist-separator-color": "#3a3220",
+                    "timeline-background-color": "#0a1524",
+                    "timeline-text-color": "#efe7d6",
+                    "timeline-text-secondary-color": "#a9a18f",
+                    "timeline-highlights-color": "#13243a",
+                    "username-colors": [
+                        "#e9c987",
+                        "#9ccbe8",
+                        "#f0a27a",
+                        "#a8d5a2",
+                        "#e58f8f",
+                        "#c9b6ff",
+                        "#f3e3bd",
+                        "#7fb0cc"
+                    ],
+                    "avatar-background-colors": [
+                        "#8a6420",
+                        "#2f6286",
+                        "#8f4a2a",
+                        "#3c6b45",
+                        "#7a2f2f",
+                        "#55448a",
+                        "#6b5a3a",
+                        "#31536e"
+                    ]
+                },
+                "compound": {
+                    "--cpd-color-text-action-accent": "#e9c987",
+                    "--cpd-color-icon-accent-primary": "#e9c987",
+                    "--cpd-color-icon-accent-tertiary": "#e9c987",
+                    "--cpd-color-bg-accent-rest": "#d4a95a",
+                    "--cpd-color-bg-accent-hovered": "#e2bd76",
+                    "--cpd-color-bg-accent-pressed": "#b98f43",
+                    "--cpd-color-bg-canvas-default": "#0a1524",
+                    "--cpd-color-bg-subtle-secondary": "#0a1322",
+                    "--cpd-color-border-interactive-primary": "#8a6f3c"
+                }
             }
         ],
         "useCompactLayout": true
@@ -248,11 +303,7 @@
     },
     "holonet_help_section": {
         "name": "Help",
-        "rooms": [
-            "#faq:trevors.cloud",
-            "#holonethelp:trevors.cloud",
-            "#support-empire:trevors.cloud"
-        ]
+        "rooms": ["#faq:trevors.cloud", "#holonethelp:trevors.cloud", "#support-empire:trevors.cloud"]
     },
     "holonet_achievements_room": "#achievements:trevors.cloud",
     "branding": {
