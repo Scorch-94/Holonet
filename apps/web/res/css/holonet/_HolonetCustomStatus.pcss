@@ -1,0 +1,51 @@
+/*
+Copyright 2026 Holonet contributors
+
+SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only
+Please see LICENSE files in the repository root for full details.
+*/
+
+/* Holonet: the window for writing a custom status */
+.mx_HolonetCustomStatusDialog {
+    width: 420px;
+    max-width: 100%;
+
+    .mx_HolonetCustomStatusDialog_fields {
+        display: flex;
+        align-items: center;
+        gap: var(--cpd-space-2x);
+
+        .mx_Field {
+            flex: 1;
+            min-width: 0;
+        }
+    }
+
+    .mx_HolonetCustomStatusDialog_emoji {
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: var(--cpd-border-width-1) solid var(--cpd-color-border-interactive-secondary);
+        border-radius: 50%;
+        background: var(--cpd-color-bg-canvas-default);
+        font-family: inherit;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+
+        &:hover,
+        &[aria-expanded="true"] {
+            background: var(--cpd-color-bg-subtle-secondary);
+        }
+    }
+
+    .mx_HolonetCustomStatusDialog_error {
+        color: var(--cpd-color-text-critical-primary);
+    }
+}
+
+/* The emoji picker brings its own padding */
+.mx_HolonetCustomStatusDialog_picker {
+    padding: 0;
+}

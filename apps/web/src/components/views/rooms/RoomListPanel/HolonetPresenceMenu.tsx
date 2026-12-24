@@ -10,7 +10,7 @@ import { type MatrixClient } from "matrix-js-sdk/src/matrix";
 import { logger } from "matrix-js-sdk/src/logger";
 
 import { _t } from "../../../../languageHandler";
-import { UserProfileIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
+import { ReactionIcon, UserProfileIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
 
 import IconizedContextMenu, {
     IconizedContextMenuOption,
@@ -23,6 +23,9 @@ import { type PresenceChoice, setPresenceChoice, supportsBusyPresence } from "..
 import dis from "../../../../dispatcher/dispatcher";
 import { Action } from "../../../../dispatcher/actions";
 import { UserTab } from "../../dialogs/UserTab";
+import { HolonetCustomStatusDialog } from "../../dialogs/HolonetCustomStatusDialog";
+import { useFeatureEnabled } from "../../../../hooks/useSettings";
+import Modal from "../../../../Modal";
 
 /**
  * The status bar's label for a status you can pick.
@@ -54,8 +57,8 @@ interface Props {
 
 /**
  * Holonet: the menu that opens from your name in the status bar, to pick Online, Away, Do not disturb
- * (when the homeserver supports it) or Invisible, or to open your profile settings (name, picture, shape,
- * rotating pictures, hologram colour).
+ * (when the homeserver supports it) or Invisible, to write a custom status (when the homeserver sends profile changes to
+ * other people), or to open your profile settings (name, picture, shape, rotating pictures, hologram colour).
  */
 export function HolonetPresenceMenu({ client, current, anchor, onFinished }: Props): JSX.Element {
     const [busySupported, setBusySupported] = useState(current === "busy");
@@ -74,6 +77,13 @@ export function HolonetPresenceMenu({ client, current, anchor, onFinished }: Pro
     const pick = (choice: PresenceChoice): void => {
         onFinished();
         setPresenceChoice(client, choice).catch((e) => logger.error("Failed to set presence", e));
+    };
+
+    // Off when the homeserver doesn't support it: see the setting's controller
+    const customStatusEnabled = useFeatureEnabled("feature_user_status");
+    const editCustomStatus = (): void => {
+        onFinished();
+        Modal.createDialog(HolonetCustomStatusDialog, { client });
     };
 
     const editProfile = (): void => {
@@ -100,6 +110,13 @@ export function HolonetPresenceMenu({ client, current, anchor, onFinished }: Pro
                 ))}
             </IconizedContextMenuOptionList>
             <IconizedContextMenuOptionList>
+                {customStatusEnabled && (
+                    <IconizedContextMenuOption
+                        label={_t("holonet_status_bar|custom_status")}
+                        icon={<ReactionIcon className="mx_HolonetPresenceMenu_icon" />}
+                        onClick={editCustomStatus}
+                    />
+                )}
                 <IconizedContextMenuOption
                     label={_t("holonet_status_bar|edit_profile")}
                     icon={<UserProfileIcon className="mx_HolonetPresenceMenu_icon" />}

@@ -46,6 +46,7 @@ pnpm vitest run apps/web/src/holonet apps/web/src/viewmodels/room-list/RoomListI
 Other Holonet tests outside `apps/web/src/holonet/` that are worth running when touching those areas:
 
 - `apps/web/src/components/views/rooms/RoomListPanel/HolonetStatusBar.test.tsx`, `HolonetSoundboardPanel.test.tsx`
+- `apps/web/src/components/views/dialogs/HolonetCustomStatusDialog.test.tsx`
 - `apps/web/src/slash-commands/sound.test.ts`
 - `apps/web/src/components/views/settings/HolonetAvatarRotation.test.tsx`, `UserProfileSettings.test.tsx`
 - `apps/web/src/components/views/settings/HolonetNotificationSound.test.tsx`, `apps/web/src/Notifier.test.ts`

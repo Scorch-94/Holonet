@@ -30,6 +30,13 @@ experimental_features:
     msc3881_enabled: true
 ```
 
+Custom statuses (and the automatic "On a call") need Synapse 1.159 or newer with this top-level line in
+`homeserver.yaml`, then a restart. Without it Holonet hides them:
+
+```yaml
+include_profile_updates_in_sync: true
+```
+
 ## Voice backend (MatrixRTC)
 
 - Runbook: [`holonet/server/matrixrtc/README.md`](../server/matrixrtc/README.md) (Steps 0–7), with

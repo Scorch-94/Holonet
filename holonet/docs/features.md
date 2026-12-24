@@ -76,6 +76,15 @@ A Discord-style layout, first built as a separate test app called Holocord and m
   The same menu has **Edit profile**, which opens Settings → Account (name, picture, shape, rotating pictures,
   hologram colour).
   Files: `apps/web/src/holonet/presenceChoice.ts`, `HolonetPresenceMenu.tsx`.
+- **Custom status:** the same menu has **Custom status**, a window to write a short message (up to 30 characters) with
+  an emoji, such as "⚔️ raiding until 9". It stays until you clear it. In the status bar it takes the place of the
+  presence text (the badge still shows the presence); in the member list it's a line under the name. Element's own
+  spots also show it: the profile panel and DM header (in full), and names in the timeline and DMs in the room list
+  (emoji only, the text on hover).
+  It is Element's user status (MSC4426, setting `feature_user_status`), so other Element clients can read it, and an
+  automatic "🎧 On a call" shows in the same places while you're in a call and have no custom one. Everything about it
+  is hidden until Synapse sends profile changes to other people; see [servers.md](servers.md).
+  Files: `apps/web/src/holonet/customStatus.ts`, `HolonetCustomStatusDialog.tsx`, `RoomMemberTileView.tsx`.
 
 ## Animated (GIF) avatars
 
