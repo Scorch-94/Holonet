@@ -97,7 +97,7 @@ Upstream's full suites (`pnpm test:unit`, Playwright e2e) still exist but are no
 - **Real calls can be tested locally**, though CI doesn't: run Synapse (`pip install matrix-synapse`) with
   `matrix_rtc.transports` pointing at a small token service, `livekit-server --dev` (build it from the Go module), and a
   web build, then join from two Playwright browsers started with `--use-fake-device-for-media-stream`. Watch together
-  was tested this way, with a stand-in for YouTube's player.
+  and the music queue were tested this way, with a stand-in for YouTube's player.
 - **Voice can't be tested end-to-end in CI** (no LiveKit). Mute/deafen and soundboard playback have only been tested
   by hand on real calls. For screenshots, a local Synapse (`pip install matrix-synapse`, shared-secret registration)
   plus a web build pointed at `http://localhost:8008` works; call participants can be faked with `call.member` state
