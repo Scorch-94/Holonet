@@ -6,9 +6,10 @@ Please see LICENSE files in the repository root for full details.
 */
 
 /*
- * Holonet's shared YouTube player, loaded into the embedded Element Call page (see holonet-watch.js). While a video is
- * on, it takes the top of the window (or the left, in a wide one) and Element Call gets the rest. Element Call lays
- * itself out by the size of its root element, so it adapts as if the window were smaller.
+ * Holonet's shared YouTube videos and music, loaded into the embedded Element Call page (see holonet-watch.js). While a
+ * video is on, it takes the top of the window (or the left, in a wide one) and Element Call gets the rest. The small
+ * music player takes the bottom right corner (or, in a narrow window, the top), and Element Call stays clear of it.
+ * Element Call lays itself out by the size of its root element, so it adapts as if the window were smaller.
  */
 
 body.holonet-watching {
@@ -110,7 +111,8 @@ html body.holonet-watching #root {
     color: var(--cpd-color-text-secondary, #9ba2ac);
 }
 
-.holonet-watch input[type="range"] {
+.holonet-watch input[type="range"],
+.holonet-music input[type="range"] {
     min-width: 0;
     margin: 0;
     accent-color: var(--holonet-watch-accent, #a594ff);
@@ -161,6 +163,7 @@ html body.holonet-watching #root {
 }
 
 .holonet-watch :focus-visible,
+.holonet-music :focus-visible,
 .holonet-watch-open:focus-visible,
 .holonet-watch-dialog :focus-visible {
     outline: 2px solid var(--cpd-color-border-focused, #a594ff);
@@ -223,7 +226,7 @@ html body.holonet-watching #root {
 
 .holonet-watch-dialog {
     box-sizing: border-box;
-    width: min(420px, calc(100vw - 24px));
+    width: min(760px, calc(100vw - 24px));
     max-height: calc(100vh - 16px);
     padding: var(--cpd-space-5x, 20px);
     border: 1px solid var(--cpd-color-border-interactive-secondary, #6f7882);
@@ -237,10 +240,36 @@ html body.holonet-watching #root {
     background: rgb(0 0 0 / 60%);
 }
 
-.holonet-watch-dialog form {
+/* Videos on the left, music on the right */
+.holonet-watch-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.holonet-watch-sections > section {
     display: flex;
     flex-direction: column;
     gap: var(--cpd-space-3x, 12px);
+    min-width: 0;
+}
+
+.holonet-watch-sections > section:first-child {
+    padding-right: var(--cpd-space-5x, 20px);
+    border-right: 1px solid var(--cpd-color-border-interactive-secondary, #6f7882);
+}
+
+.holonet-watch-sections > section:last-child {
+    padding-left: var(--cpd-space-5x, 20px);
+}
+
+.holonet-watch-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cpd-space-2x, 8px);
+}
+
+.holonet-watch-dialog [hidden] {
+    display: none;
 }
 
 .holonet-watch-dialog h2,
@@ -249,14 +278,27 @@ html body.holonet-watching #root {
 }
 
 .holonet-watch-dialog h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--cpd-space-2x, 8px);
     font: var(--cpd-font-heading-sm-semibold, 600 20px sans-serif);
+}
+
+.holonet-watch-dialog h2 svg {
+    color: var(--holonet-watch-accent, #a594ff);
 }
 
 .holonet-watch-dialog p {
     font: var(--cpd-font-body-sm-regular, 14px sans-serif);
 }
 
+.holonet-watch-dialog .holonet-watch-note {
+    color: var(--cpd-color-text-secondary, #9ba2ac);
+}
+
 .holonet-watch-dialog input {
+    box-sizing: border-box;
+    width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--cpd-color-border-interactive-primary, #818a95);
     border-radius: 8px;
@@ -265,10 +307,51 @@ html body.holonet-watching #root {
     font: inherit;
 }
 
+.holonet-music-list {
+    max-height: 240px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.holonet-music-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--cpd-space-2x, 8px);
+    padding: var(--cpd-space-2x, 8px) 0;
+    font: var(--cpd-font-body-sm-regular, 14px sans-serif);
+}
+
+.holonet-music-list li + li {
+    border-top: 1px solid var(--cpd-color-bg-subtle-primary, #26282d);
+}
+
+.holonet-music-song {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.holonet-watch-dialog .holonet-music-remove {
+    display: flex;
+    padding: 6px;
+    border-color: transparent;
+}
+
+.holonet-music-remove:hover {
+    background: var(--cpd-color-bg-action-secondary-hovered, #2a2d33);
+}
+
+.holonet-music-remove svg {
+    width: 16px;
+    height: 16px;
+}
+
 .holonet-watch-dialog-buttons {
     display: flex;
     justify-content: flex-end;
     gap: var(--cpd-space-2x, 8px);
+    margin-top: var(--cpd-space-4x, 16px);
 }
 
 .holonet-watch-dialog button {
@@ -285,6 +368,175 @@ html body.holonet-watching #root {
 .holonet-watch-dialog button:disabled {
     opacity: 0.6;
     cursor: default;
+}
+
+@media (max-width: 640px) {
+    .holonet-watch-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .holonet-watch-sections > section:first-child {
+        padding: 0 0 var(--cpd-space-4x, 16px);
+        border-right: 0;
+        border-bottom: 1px solid var(--cpd-color-border-interactive-secondary, #6f7882);
+    }
+
+    .holonet-watch-sections > section:last-child {
+        padding: var(--cpd-space-4x, 16px) 0 0;
+    }
+}
+
+/* The small music player: the bottom right corner, with Element Call to the left of it */
+.holonet-music {
+    --holonet-music-gap: 12px;
+    position: fixed;
+    right: var(--holonet-music-gap);
+    bottom: var(--holonet-music-gap);
+    width: 200px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--cpd-color-bg-subtle-secondary, #1d1f24);
+    color: var(--cpd-color-text-primary, #ebeef2);
+    font: var(--cpd-font-body-sm-regular, 14px sans-serif);
+}
+
+html body.holonet-music-playing #root {
+    position: relative;
+    width: calc(100% - 224px);
+}
+
+/* YouTube needs at least 200 by 200 pixels */
+.holonet-music-stage {
+    flex: 0 0 200px;
+    height: 200px;
+    background: #000;
+}
+
+.holonet-music-details {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--cpd-space-2x, 8px);
+    min-width: 0;
+    box-sizing: border-box;
+    padding: var(--cpd-space-2x, 8px) var(--cpd-space-3x, 12px) var(--cpd-space-3x, 12px);
+}
+
+.holonet-music-details > .holonet-watch-title + .holonet-watch-starter {
+    margin-top: calc(-1 * var(--cpd-space-2x, 8px));
+}
+
+.holonet-music .holonet-watch-controls {
+    justify-content: space-between;
+}
+
+.holonet-music .holonet-watch-volume {
+    flex: 0 0 auto;
+}
+
+.holonet-music-progress {
+    flex: 0 0 auto;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--cpd-color-border-interactive-secondary, #6f7882);
+}
+
+.holonet-music-progress > div {
+    height: 100%;
+    background: var(--holonet-watch-accent, #a594ff);
+}
+
+.holonet-music-queue {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cpd-color-text-secondary, #9ba2ac);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Narrow or short windows, such as a call docked in the sidebar: a strip at the top */
+@media (max-width: 639px), (max-height: 459px) {
+    .holonet-music {
+        inset: 0 0 auto;
+        display: flex;
+        width: auto;
+        height: 200px;
+        border-radius: 0;
+    }
+
+    html body.holonet-music-playing #root {
+        width: 100%;
+        height: calc(100% - 200px) !important;
+        margin-top: 200px;
+    }
+
+    .holonet-music-details {
+        justify-content: center;
+        padding: var(--cpd-space-2x, 8px);
+    }
+}
+
+/* Too narrow for that, such as the sidebar at its usual width: the essentials under the player */
+@media (max-width: 379px) {
+    .holonet-music {
+        flex-direction: column;
+        height: 280px;
+    }
+
+    html body.holonet-music-playing #root {
+        height: calc(100% - 280px) !important;
+        margin-top: 280px;
+    }
+
+    .holonet-music-details {
+        flex-flow: row wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px var(--cpd-space-2x, 8px);
+        padding: 4px var(--cpd-space-3x, 12px);
+    }
+
+    .holonet-music-details > .holonet-watch-title {
+        flex: 1 1 calc(100% - 100px);
+        width: 0;
+    }
+
+    .holonet-music .holonet-watch-controls {
+        display: contents;
+    }
+
+    /* The title and queue share the first row, the controls the second */
+    .holonet-music-queue {
+        order: 1;
+        align-self: auto;
+    }
+
+    .holonet-music .holonet-watch-button {
+        order: 2;
+        margin-right: auto;
+    }
+
+    .holonet-music .holonet-watch-volume {
+        order: 3;
+        flex: 1 1 80px;
+    }
+
+    .holonet-music .holonet-watch-vote {
+        order: 4;
+    }
+
+    .holonet-music-details > .holonet-watch-starter,
+    .holonet-music-progress {
+        display: none;
+    }
+
+    .holonet-music .holonet-watch-problem {
+        order: 5;
+    }
 }
 
 /* Small windows, such as the compact call docked in the sidebar */

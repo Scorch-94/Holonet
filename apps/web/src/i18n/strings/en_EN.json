@@ -1515,9 +1515,13 @@
     "holonet_watch": {
         "already_playing": "A video is already playing. Vote to end it first.",
         "bad_link": "That isn't a link to a YouTube video.",
+        "music_not_in_call": "Join the call in this room first, then add the song.",
+        "no_music": "The music has already ended.",
         "not_in_call": "Join the call in this room first, then start the video.",
         "nothing_playing": "The video has already ended.",
-        "send_failed": "That didn't reach the others in the call. Check your connection and try again."
+        "queue_full": "The music queue is full. Wait for a few songs to finish.",
+        "send_failed": "That didn't reach the others in the call. Check your connection and try again.",
+        "unplayable": "That video doesn't exist, or it only plays on YouTube itself. Try another version of the song."
     },
     "holonet_whats_new": {
         "title": "What's new in %(brand)s",
@@ -3353,6 +3357,10 @@
             "not_image": "That link isn't an image.",
             "too_large": "That image is too large. Use one under 8 MB.",
             "usage": "Give a link to a GIF or image (https:// or mxc://), or \"clear\" to remove the banner."
+        },
+        "holonet_music": {
+            "description": "Adds a song from YouTube to the music queue of this room's call",
+            "usage": "Paste a YouTube or YouTube Music link after the command, like \"/music https://youtu.be/...\"."
         },
         "holonet_sound": {
             "bad_length": "A YouTube clip can be up to %(max)s seconds long.",

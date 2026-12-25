@@ -85,7 +85,8 @@ export interface WatchLink {
     position: number;
 }
 
-function isVideoId(value: unknown): value is string {
+/** Whether something is a YouTube video ID. */
+export function isVideoId(value: unknown): value is string {
     return typeof value === "string" && /^[\w-]{11}$/.test(value);
 }
 
@@ -122,17 +123,31 @@ export function parseWatchLink(link: string): WatchLink | null {
  * @returns The video that's on, or null.
  */
 export function reduceWatchEvents(events: Iterable<WatchEvent>): WatchSession | null {
-    const ordered = [...events].sort((a, b) => a.ts - b.ts || (a.id < b.id ? -1 : 1));
-    const seen = new Set<string>();
-    let current: WatchSession | null = null;
-    for (const { sender, localTs, content } of ordered) {
+    const reducer = new WatchReducer();
+    for (const event of inOrder(events)) reducer.apply(event);
+    return reducer.current;
+}
+
+/** Sorts events into the order everyone agrees on. */
+export function inOrder<T extends WatchEvent>(events: Iterable<T>): T[] {
+    return [...events].sort((a, b) => a.ts - b.ts || (a.id < b.id ? -1 : 1));
+}
+
+/** Follows the watch events of a room one by one, oldest first. See {@link reduceWatchEvents}. */
+export class WatchReducer {
+    private readonly seen = new Set<string>();
+    /** The video that's on after the events so far */
+    public current: WatchSession | null = null;
+
+    public apply({ sender, localTs, content }: WatchEvent): void {
+        const { current, seen } = this;
         const { session, action, position_ms: positionMs } = content;
-        if (typeof session !== "string" || !session) continue;
+        if (typeof session !== "string" || !session) return;
         const position = typeof positionMs === "number" ? positionMs / 1000 : undefined;
         if (action === "start") {
-            if (current || seen.has(session) || !isVideoId(content.video_id) || !isPosition(position)) continue;
+            if (current || seen.has(session) || !isVideoId(content.video_id) || !isPosition(position)) return;
             seen.add(session);
-            current = {
+            this.current = {
                 id: session,
                 videoId: content.video_id,
                 startedBy: sender,
@@ -141,9 +156,9 @@ export function reduceWatchEvents(events: Iterable<WatchEvent>): WatchSession | 
                 anchorTs: localTs + START_DELAY_MS,
                 voters: new Set(),
             };
-            continue;
+            return;
         }
-        if (current?.id !== session) continue;
+        if (current?.id !== session) return;
         if (action === "playback" && isPosition(position) && typeof content.playing === "boolean") {
             current.playing = content.playing;
             current.position = position;
@@ -152,10 +167,9 @@ export function reduceWatchEvents(events: Iterable<WatchEvent>): WatchSession | 
             if (content.end === true) current.voters.add(sender);
             else current.voters.delete(sender);
         } else if (action === "end" && canEnd(current, sender, content.reason)) {
-            current = null;
+            this.current = null;
         }
     }
-    return current;
 }
 
 /** Whether an "end" event counts. Like the rest of these rules this is checked by Holonet, not the server. */
