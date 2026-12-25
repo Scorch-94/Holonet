@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { type WatchView } from "./watchTogetherBridge";
+import { type MusicView, type WatchView } from "./watchTogetherBridge";
 
 /*
  * res/holonet/holonet-watch.js runs inside the Element Call page. These tests run it in a page with Element Call's
@@ -38,6 +38,11 @@ describe("holonet-watch.js", () => {
         setPlayback: vi.fn(),
         vote: vi.fn(),
         ended: vi.fn(),
+        addSong: vi.fn(),
+        setMusicPlaying: vi.fn(),
+        voteSkip: vi.fn(),
+        removeSong: vi.fn(),
+        songEnded: vi.fn(),
     };
     let update: (view: WatchView) => void;
     let toPlayer: ReturnType<typeof vi.fn>;
@@ -55,8 +60,25 @@ describe("holonet-watch.js", () => {
         votesNeeded: 2,
         youVoted: false,
     };
+    const noMusic: MusicView = { current: null, waiting: false, upNext: [] };
+    const nothing: WatchView = { inCall: true, canStart: true, silenced: false, video: null, music: noMusic };
     const show = (changes: Partial<typeof video> = {}): void =>
-        update({ canStart: false, silenced: false, video: { ...video, ...changes } });
+        update({ ...nothing, canStart: false, video: { ...video, ...changes } });
+    const song: NonNullable<MusicView["current"]> = {
+        song: "m1",
+        videoId: "dQw4w9WgXcQ",
+        title: "Duel of the Fates",
+        addedBy: "Teeps",
+        addedByYou: false,
+        playing: true,
+        position: 10,
+        anchorTs: NOW,
+        votes: 0,
+        votesNeeded: 2,
+        youVoted: false,
+    };
+    const showMusic = (changes: Partial<typeof song> = {}, rest: Partial<MusicView> = {}): void =>
+        update({ ...nothing, music: { ...noMusic, current: { ...song, ...changes }, ...rest } });
     const get = <T extends Element = HTMLElement>(selector: string): T => document.querySelector<T>(selector)!;
     /** The commands sent to YouTube's player, such as ["seekTo", 60, true]. */
     const commands = (): unknown[][] =>
@@ -74,7 +96,7 @@ describe("holonet-watch.js", () => {
         for (const mock of Object.values(holonet)) mock.mockReset().mockResolvedValue(undefined);
         holonet.subscribe.mockImplementation((_room, onChange) => {
             update = onChange;
-            onChange({ canStart: true, silenced: false, video: null });
+            onChange(nothing);
             return () => {};
         });
 
@@ -109,13 +131,38 @@ describe("holonet-watch.js", () => {
         vi.advanceTimersByTime(500);
     }
 
-    it("adds a button next to screen sharing that asks for a link", async () => {
+    /** Pastes a link in the Videos or Music part of the window. */
+    async function paste(label: string, link: string): Promise<void> {
+        const input = get<HTMLInputElement>(`[aria-label="${label}"]`);
+        input.value = link;
+        input.closest("form")!.dispatchEvent(new Event("submit"));
+        await vi.advanceTimersByTimeAsync(0);
+    }
+
+    it("adds a button next to screen sharing for a window with separate places for videos and music", async () => {
         const button = get("._shareScreen_1 + .holonet-watch-open");
-        expect(button.getAttribute("aria-label")).toBe("Watch together");
+        expect(button.getAttribute("aria-label")).toBe("Videos and music");
         button.click();
-        get<HTMLInputElement>(".holonet-watch-dialog input").value = "https://youtu.be/jNQXAC9IVRw";
-        get(".holonet-watch-dialog form").dispatchEvent(new Event("submit"));
+        const headings = [...document.querySelectorAll(".holonet-watch-dialog h2")].map((h) => h.textContent);
+        expect(headings).toEqual(["Videos", "Music"]);
+
+        await paste("YouTube link for a song", "https://youtu.be/dQw4w9WgXcQ");
+        expect(holonet.addSong).toHaveBeenCalledWith("!voice:trevors.cloud", "https://youtu.be/dQw4w9WgXcQ");
+        expect(holonet.start).not.toHaveBeenCalled();
+        // Stays open to add more songs
+        expect(get<HTMLDialogElement>(".holonet-watch-dialog").open).toBe(true);
+
+        await paste("YouTube link for a video", "https://youtu.be/jNQXAC9IVRw");
         expect(holonet.start).toHaveBeenCalledWith("!voice:trevors.cloud", "https://youtu.be/jNQXAC9IVRw");
+        expect(document.querySelector(".holonet-watch-dialog")).toBeNull();
+    });
+
+    it("says what's wrong with a link in its own part of the window", async () => {
+        get(".holonet-watch-open").click();
+        holonet.addSong.mockRejectedValue(new Error("Not a link"));
+        await paste("YouTube link for a song", "nonsense");
+        const problems = [...document.querySelectorAll('.holonet-watch-dialog [role="alert"]')];
+        expect(problems.map((p) => p.textContent)).toEqual(["", "Not a link"]);
     });
 
     it("shows the video from the shared spot, and only one at a time", () => {
@@ -123,12 +170,15 @@ describe("holonet-watch.js", () => {
         const src = new URL(get<HTMLIFrameElement>(".holonet-watch-player").src);
         expect(src.origin + src.pathname).toBe(`${YOUTUBE}/embed/jNQXAC9IVRw`);
         expect(src.searchParams.get("start")).toBe("60");
-        expect(document.querySelector(".holonet-watch-open")).toBeNull();
         expect(document.body.classList.contains("holonet-watching")).toBe(true);
+        // Songs can still be added, but not another video
+        get(".holonet-watch-open").click();
+        expect(get(".holonet-watch-dialog form").hidden).toBe(true);
+        expect(get(".holonet-watch-dialog .holonet-watch-note").textContent).toContain("Teeps's video is on");
 
-        update({ canStart: true, silenced: false, video: null });
+        update(nothing);
         expect(document.querySelector(".holonet-watch")).toBeNull();
-        expect(document.querySelector(".holonet-watch-open")).not.toBeNull();
+        expect(get(".holonet-watch-dialog form").hidden).toBe(false);
         expect(document.body.classList.contains("holonet-watching")).toBe(false);
     });
 
@@ -187,7 +237,7 @@ describe("holonet-watch.js", () => {
         slider.dispatchEvent(new Event("input"));
         expect(commands()).toContainEqual(["setVolume", 20]);
         expect(localStorage.getItem("holonet_watch_volume")).toBe("20");
-        update({ canStart: false, silenced: true, video });
+        update({ ...nothing, canStart: false, silenced: true, video });
         expect(commands().at(-1)).toEqual(["mute"]);
         expect(holonet.setPlayback).not.toHaveBeenCalled();
     });
@@ -205,6 +255,86 @@ describe("holonet-watch.js", () => {
         show({ session: "s3", startedByYou: true });
         say("onError", 150);
         expect(holonet.ended).toHaveBeenLastCalledWith("!voice:trevors.cloud", "s3", "failed");
+    });
+
+    it("plays music in a small player, quietly, at the shared spot", () => {
+        showMusic();
+        const src = new URL(get<HTMLIFrameElement>(".holonet-music iframe").src);
+        expect(src.pathname).toBe("/embed/dQw4w9WgXcQ");
+        expect(src.searchParams.get("start")).toBe("10");
+        expect(get(".holonet-music .holonet-watch-title").textContent).toBe("Duel of the Fates");
+        say("infoDelivery", { playerState: 1, currentTime: 10, duration: 200 });
+        expect(commands()).toContainEqual(["setVolume", 25]);
+        expect(document.body.classList.contains("holonet-watching")).toBe(false);
+
+        get(".holonet-music .holonet-watch-button").click();
+        expect(holonet.setMusicPlaying).toHaveBeenCalledWith("!voice:trevors.cloud", false);
+        vi.advanceTimersByTime(3000);
+        say("onStateChange", 0);
+        expect(holonet.songEnded).toHaveBeenCalledWith("!voice:trevors.cloud", "m1", "finished");
+
+        update(nothing);
+        expect(document.querySelector(".holonet-music")).toBeNull();
+    });
+
+    it("never has two players: the music goes away while a video is on", () => {
+        showMusic();
+        update({ ...nothing, canStart: false, video, music: { current: song, waiting: true, upNext: [] } });
+        expect([...document.querySelectorAll("iframe")].map((i) => new URL(i.src).pathname)).toEqual([
+            "/embed/jNQXAC9IVRw",
+        ]);
+        showMusic();
+        expect([...document.querySelectorAll("iframe")].map((i) => new URL(i.src).pathname)).toEqual([
+            "/embed/dQw4w9WgXcQ",
+        ]);
+    });
+
+    it("votes to skip someone else's song, and skips your own straight away", () => {
+        showMusic({ votes: 1 });
+        const button = get(".holonet-music .holonet-watch-vote");
+        expect(button.textContent).toBe("Skip? 1/2");
+        button.click();
+        expect(holonet.voteSkip).toHaveBeenCalledWith("!voice:trevors.cloud", true);
+        showMusic({ addedByYou: true });
+        expect(button.textContent).toBe("Skip");
+        button.click();
+        expect(holonet.removeSong).toHaveBeenCalledWith("!voice:trevors.cloud", "m1");
+    });
+
+    it("lists the queue, with a way to take out only your own songs", () => {
+        const next = { videoId: "dQw4w9WgXcQ", addedBy: "Teeps", addedByYou: false };
+        showMusic(
+            {},
+            {
+                upNext: [
+                    { ...next, song: "m2", title: "" },
+                    { ...next, song: "m3", title: "<b>Mine</b>", addedByYou: true },
+                ],
+            },
+        );
+        const open = get(".holonet-music-queue");
+        expect(open.textContent).toBe("Up next: 2");
+        open.click();
+        const rows = [...document.querySelectorAll(".holonet-music-list li")].map((row) => row.textContent);
+        expect(rows).toEqual([
+            "Duel of the FatesNow playing · Added by Teeps",
+            "YouTube videoAdded by Teeps",
+            "<b>Mine</b>Added by you",
+        ]);
+        const buttons = document.querySelectorAll<HTMLElement>(".holonet-music-remove");
+        expect(buttons).toHaveLength(1);
+        buttons[0].click();
+        expect(holonet.removeSong).toHaveBeenCalledWith("!voice:trevors.cloud", "m3");
+    });
+
+    it("tells whoever added a song that it won't play", () => {
+        showMusic();
+        say("onError", 150);
+        expect(holonet.songEnded).toHaveBeenLastCalledWith("!voice:trevors.cloud", "m1", "failed");
+        expect(document.querySelector(".holonet-watch-dialog")).toBeNull();
+        showMusic({ song: "m2", addedByYou: true });
+        say("onError", 150);
+        expect(get(".holonet-watch-dialog").textContent).toContain("“Duel of the Fates”: This video can only");
     });
 
     it("ignores messages that aren't from the player", () => {

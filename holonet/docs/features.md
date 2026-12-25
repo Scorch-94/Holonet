@@ -241,7 +241,7 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
   `holonet/callControls.test.ts` checks the bundled Element Call still uses them. The compact view (Element Call's
   picture-in-picture layout) has no reaction button at all; that is unchanged.
 
-- **Watch together.** The "Watch together" button in the call's controls (next to screen sharing), or `/watch <link>` in
+- **Watch together.** The "Videos and music" button in the call's controls (next to screen sharing), or `/watch <link>` in
   the room's chat, plays a YouTube video for everyone in the call at the same time.
     - _Shared:_ play, pause and skipping, by anyone, with the controls under the video or by clicking the video.
       People who join later land on the same spot. _Yours only:_ the volume (localStorage `holonet_watch_volume`);
@@ -263,6 +263,25 @@ Calls use **Element Call (MatrixRTC)** with the LiveKit backend described in [se
       YouTube refuses to play (error 153) in apps that don't say who they are; the desktop app's pages have a
       `vector://` address, so `apps/desktop/src/holonet-youtube.ts` adds the `Referer` YouTube asks for.
     - _Limits:_ some videos can only be watched on YouTube, and adverts can differ from person to person.
+
+- **Music together.** The same "Videos and music" button opens one window with two separate places: Videos on one side,
+  Music on the other. Songs are YouTube or YouTube Music links (also `/music <link>`), and play one after another for
+  everyone in the call.
+    - _The player_ is small, in the bottom right corner of the call; in a narrow window, or a call docked in the sidebar,
+      it sits at the top. Element Call stays clear of it. It can't be hidden or smaller: YouTube requires its player to be
+      visible and at least 200 by 200 pixels.
+    - _Shared:_ anyone can add songs (up to 100 in the queue) and pause or play. _Yours only:_ the volume (localStorage
+      `holonet_music_volume`, starts lower than the video's); deafening yourself silences it.
+    - _Skipping:_ you can skip or remove the songs you added. Someone else's takes two votes, or just yours when you're
+      alone in the call. There's no position slider, so nobody can jump to the end to get around the vote. A song also
+      goes when it won't play for whoever added it, or for two people.
+    - _With a video:_ the music waits while a shared video is on, and picks up where it was. YouTube allows only one
+      player on a page that starts by itself.
+    - _How it stays in step:_ the same way as videos, with separate `cloud.trevors.holonet.music` events. The rules are
+      in `holonet/musicQueue.ts` (`reduceMusicEvents`); `watchTogetherBridge.ts` and `holonet-watch.js` handle both. The
+      person adding a song asks YouTube (`www.youtube.com/oembed`) for its name and whether it exists, and sends the name
+      along. A queue left behind in an empty call is cleared by the next person who joins.
+    - _Limits:_ playlist links add only the song they point at. The separate music bot idea is paused.
 
 ## Voice rooms
 
